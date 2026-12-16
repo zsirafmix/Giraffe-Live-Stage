@@ -14,12 +14,13 @@ A `hu.giraffeland.livestage.preview` csomag egyetlen Activityt indít. A minimum
 | src/Updates.java | Hálózati ellenőrzés, párbeszédablak, letöltés, ellenőrzés, telepítési szándék |
 | src/ApkProvider.java | A gyorsítótárazott APK átadása olvasási joggal egyetlen content URI-n |
 | assets/index.html | Stílus, rádiólista, kezelők, felületi állapot és időzítés |
+| assets/web.js | Webes böngészős futtatóréteg (`Native` híd pótlása Web Audio, HTMLAudioElement és Fullscreen API-val, ha nem Android WebView-ban fut) |
 | assets/stations.js | Beépített állomások |
 | assets/stage.js | Hangreakció, figurák, hangszerrajzolás, fények, közönség, fő képkockaciklus |
 | assets/show.js | Kijelző, hosszú haj, trükkök, állatok, feldobott rajongó |
 | catalog.py és rock-proba.txt | Katalógusgenerátor és egy korábbi hálózati próba nyers eredménye |
-| build.sh és scripts/ | Fordítás, függőség-ellenőrzés, tesztindítás |
-| IcyTest.java, ReleaseTest.java, test.cjs | Két JVM-teszt és egy Playwright-próba |
+| build.sh és scripts/ | Fordítás, webes csomag (`scripts/web.sh`), függőség-ellenőrzés, tesztindítás |
+| IcyTest.java, ReleaseTest.java, test.cjs, test-web.cjs | Két JVM-teszt és két Playwright-próba (Android-híd és böngészős webmód) |
 
 ## Lejátszás és események
 

@@ -9,3 +9,5 @@ for test in IcyTest ReleaseTest; do
 done
 for file in assets/*.js; do node --check "$file"; done
 npm test
+bash scripts/web.sh
+node test-web.cjs

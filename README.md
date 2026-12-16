@@ -30,12 +30,13 @@ A [fejlesztői környezet](docs/fejlesztes.md) előkészítése után a projekt 
 
 ```bash
 bash build.sh
+bash scripts/web.sh
 npm ci
 npx playwright install chromium
 bash scripts/test.sh
 ```
 
-A helyi APK az `out/` könyvtárba kerül. A mellékelt kiadás aláírókulcsa magánadat, a ZIP nem tartalmazza. A fejlesztői APK külön kulccsal készül, így a mellékelt kiadásra közvetlenül nem telepíthető rá.
+A helyi APK és a webes csomag (`out/web/`) az `out/` könyvtárba kerül. A mellékelt kiadás aláírókulcsa magánadat, a ZIP nem tartalmazza. A fejlesztői APK külön kulccsal készül, így a mellékelt kiadásra közvetlenül nem telepíthető rá.
 
 ## Felhasználás
 
