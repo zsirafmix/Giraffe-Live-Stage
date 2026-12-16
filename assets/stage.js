@@ -1,8 +1,47 @@
 const g = $('c').getContext('2d'), ink = '#161123', cream = '#fff5d8', colors = ['#fa604e', '#f5ba40', '#47d3bb', '#a088ff', '#fa80b3'], pick = a => a[Math.floor(Math.random() * a.length)];
-const stageBgImg = new Image();
-let stageBgReady = false;
-stageBgImg.onload = () => { stageBgReady = true; };
-stageBgImg.src = 'stage_bg.jpg';
+const STAGE_BG_FILES = {
+ rock: 'stage_bg.jpg',
+ electro: 'stage_bg_electro.jpg',
+ club: 'stage_bg_club.jpg',
+ fest: 'stage_bg_fest.jpg'
+};
+const stageBgCache = {};
+function getBackdrop(family) {
+ const key = STAGE_BG_FILES[family] ? family : 'rock';
+ if (!stageBgCache[key]) {
+  const img = new Image();
+  const entry = { img, ready: false };
+  img.onload = () => { entry.ready = true; };
+  img.src = STAGE_BG_FILES[key];
+  stageBgCache[key] = entry;
+ }
+ return stageBgCache[key];
+}
+getBackdrop('rock');
+function backdropFamily(styleId) {
+ if (['techno', 'trance', 'dnb', 'synthpop', 'disco'].includes(styleId)) return 'electro';
+ if (['jazz', 'blues', 'classical', 'acoustic', 'country'].includes(styleId)) return 'club';
+ if (['pop', 'reggae', 'latin', 'hiphop', 'hungarian_folk', 'mulatos', 'ska'].includes(styleId)) return 'fest';
+ return 'rock';
+}
+let bgStyleId = null, bgSongCount = 0, lastBgSongKey = '';
+function notifySongForBackdrop(songKey, styleId) {
+ if (!styleId) return;
+ if (!bgStyleId) {
+  bgStyleId = styleId;
+  lastBgSongKey = songKey || '';
+  bgSongCount = 0;
+  return;
+ }
+ if (songKey && songKey !== lastBgSongKey) {
+  lastBgSongKey = songKey;
+  bgSongCount++;
+  if (bgSongCount >= 3) {
+   bgStyleId = styleId;
+   bgSongCount = 0;
+  }
+ }
+}
 let band, beat = 0;
 let lastHit = -Infinity, average = 0, previous = 0, intervals = [], hit = 0, moves = [], fast = false, phase = 0, stamp = 0;
 let activeChoreo = null, nextChoreoAt = 16, recentMoveIds = [], shuffleCount = 0;
@@ -163,11 +202,15 @@ function computeMemberPose(c, idx, total, t, e, active, audio, intensityScale, t
   pose.rFoot = { x: 28, y: 96 - Math.max(0, -Math.cos(phase * 2 + idx)) * 10 };
   pose.headRoll = Math.sin(t * 6 + idx) * (audio.isSpeech ? 0.04 : 0.14 * e * intensityScale);
 
-  // Crowd surfer kick override
+  // Crowd surfer or occasional animal kick override
   if (fan && c.id === fan.kickerId) {
    const k = kickPose(t);
    pose.pelvisX = fan.x - c.slotX;
    pose.rFoot = { x: 32 + 54 * k, y: 96 - 68 * k };
+  } else if (guest && guest.kickerId === c.id && Math.abs(t - guest.kickTime) < 0.32) {
+   const k = animalKickPose(t);
+   pose.rFoot = { x: (guest.dir > 0 ? 32 : -32) + guest.dir * 54 * k, y: 96 - 68 * k };
+   pose.torsoLean = -guest.dir * 0.22 * k;
   } else if (activeChoreo && t < activeChoreo.end) {
    const cu = Math.min(1, Math.max(0, (t - activeChoreo.start) / activeChoreo.spec.duration));
    Object.assign(pose, activeChoreo.spec.evalMember(c, idx, total, cu));
@@ -227,21 +270,24 @@ function frame(ms) {
  else studioBlend += (wantStudio - studioBlend) * Math.min(1, dtFrame * 2.5);
 
  if (m === 0 && studioBlend < 0.98) {
-  // Genre-adaptive professional concert stage backdrop + dynamic lighting
+  // Genre-adaptive professional concert stage backdrop (updates at most every 3 songs)
+  const bgId = bgStyleId || (activeLineup && activeLineup.styleId) || 'hard_rock';
+  const bgSpec = (window.GLS_STYLES && window.GLS_STYLES.STYLES[bgId]) || styleSpec;
   const dj = typeof current !== 'undefined' && current && /house|techno|dance|trance|electro/i.test(current.t) && !current.r;
-  const topCol = styleSpec ? styleSpec.bgTop : '#1c1738';
-  const botCol = styleSpec ? styleSpec.bgBot : (dj ? '#0c7379' : '#863765');
-  if (stageBgReady && stageBgImg.naturalWidth > 0) {
-   g.drawImage(stageBgImg, 0, -46, 900, 476);
+  const topCol = bgSpec ? bgSpec.bgTop : '#1c1738';
+  const botCol = bgSpec ? bgSpec.bgBot : (dj ? '#0c7379' : '#863765');
+  const bgEntry = getBackdrop(backdropFamily(bgId));
+  if (bgEntry && bgEntry.ready && bgEntry.img.naturalWidth > 0) {
+   g.drawImage(bgEntry.img, 0, -46, 900, 476);
    g.save();
-   g.globalAlpha = detail === 'low' ? 0.24 : 0.30;
+   g.globalAlpha = detail === 'low' ? 0.22 : 0.28;
    box(0, 0, 900, 430, botCol);
    if (detail !== 'low') {
     g.globalCompositeOperation = 'screen';
     const glow = g.createRadialGradient(450, 360, 20, 450, 360, 420);
     glow.addColorStop(0, botCol);
     glow.addColorStop(1, 'transparent');
-    g.globalAlpha = 0.22 + e * 0.24;
+    g.globalAlpha = 0.20 + e * 0.22;
     box(0, 180, 900, 250, glow);
    }
    g.restore();
@@ -259,10 +305,10 @@ function frame(ms) {
   }
 
   if (effectsOn && detail !== 'low') {
-   const spotPalette = (styleSpec && styleSpec.shirts && styleSpec.shirts.length >= 2) ? styleSpec.shirts : colors;
+   const spotPalette = (bgSpec && bgSpec.shirts && bgSpec.shirts.length >= 2) ? bgSpec.shirts : colors;
    for (let i = 0; i < 5; i++) {
     const x = i * 188 + 75, b = x + 155 * Math.sin(t * 0.85 + i);
-    const col = styleSpec ? spotPalette[i % spotPalette.length] : colors[i];
+    const col = bgSpec ? spotPalette[i % spotPalette.length] : colors[i];
     g.save();
     g.globalAlpha = 0.11 + e * 0.16;
     path([x - 9, 15, x + 9, 15, b + 142, 375, b - 142, 375], col);
@@ -270,8 +316,8 @@ function frame(ms) {
     oval(x, 14, 18, 8, cream);
    }
   }
-  if (effectsOn && window.GLS_STYLES && styleSpec) {
-   window.GLS_STYLES.drawEffects(g, activeLineup.styleId, styleSpec, t, e, detail);
+  if (effectsOn && window.GLS_STYLES && bgSpec) {
+   window.GLS_STYLES.drawEffects(g, bgId, bgSpec, t, e, detail);
   }
 
   const tr = window.GLS_TRANSITION ? window.GLS_TRANSITION.update(t, (newRoster) => {

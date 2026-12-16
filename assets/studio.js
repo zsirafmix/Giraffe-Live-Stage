@@ -4,6 +4,8 @@
 
  let studioEvent = null;
  let nextStudioEvent = 10;
+ let lastClockAt = 0;
+ let cachedClockStr = '00:00:00';
 
  const STUDIO_EVENTS = [
   { id: 'giraffe_window', dur: 4.0, label: 'Zsiráf az ablakban!' },
@@ -221,9 +223,20 @@
   g.font = '900 18px sans-serif';
   g.fillText('● ON AIR', 796, 119);
 
-  // Digital Clock
+  // Digital Clock (prefer Android OS localTime() to bypass WebView UTC timezone quirks)
   rrect(g, 728, 142, 136, 36, 8, '#0c1018', '#353b4e', 3);
-  const clockStr = new Date().toTimeString().slice(0, 8);
+  const nowMs = Date.now();
+  if (!lastClockAt || nowMs - lastClockAt >= 200) {
+   lastClockAt = nowMs;
+   if (window.Native && window.Native.localTime) {
+    try { cachedClockStr = window.Native.localTime() || cachedClockStr; } catch (e) {}
+   } else {
+    const d = new Date(nowMs);
+    const pad = n => (n < 10 ? '0' : '') + n;
+    cachedClockStr = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+   }
+  }
+  const clockStr = cachedClockStr;
   g.fillStyle = '#47d3bb';
   g.font = 'bold 19px monospace';
   g.fillText(clockStr, 796, 166);
@@ -326,11 +339,6 @@
      ell(g, sx + (d - 2) * 10, 272 - Math.sin(u * Math.PI) * 35 + d * 4, 4, 4, '#6f3022');
     }
    }
-   rrect(g, 330, 396, 240, 26, 8, '#100d20dd');
-   g.textAlign = 'center';
-   g.fillStyle = '#ffd659';
-   g.font = 'bold 13px sans-serif';
-   g.fillText(studioEvent.spec.label, 450, 414);
   }
  }
 

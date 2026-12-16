@@ -337,6 +337,7 @@ public class Main extends Activity {
   @JavascriptInterface public void syncBands(){bandStore.syncRemoteDbAsync(true);}
   @JavascriptInterface public String cachedBands(){return bandStore.readCachedRemoteDb();}
   @JavascriptInterface public String cachedLookups(){return bandStore.readLookupCache();}
+  @JavascriptInterface public String localTime(){return new java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.US).format(new java.util.Date());}
  }
 
  public void onRequestPermissionsResult(int code,String[] a,int[] b){if(b.length>0&&b[0]==0)visual();else js("sync(false)");}

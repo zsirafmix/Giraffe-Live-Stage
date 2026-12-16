@@ -1,4 +1,4 @@
-let title = '', currentTrack = { artist: '', title: '', year: null }, guest = null, trick = null, nextGuest = 0, nextTrick = 0, bag = [];
+let title = '', currentTrack = { artist: '', title: '', year: null }, guest = null, trick = null, nextGuest = 0, nextTrick = 0, bag = [], lastAnimalKickAt = -Infinity;
 let activeLineup = null, activeRoster = [];
 
 function applyBandLineup(rawTitle, id3Meta) {
@@ -10,6 +10,8 @@ function applyBandLineup(rawTitle, id3Meta) {
  const key = (lineup.matched ? lineup.matched.n : lineup.artistName || '') + '|' + (lineup.styleId || '') + '|' + lineup.members.map(m => m.primaryRole).join(',');
  const newRoster = window.GLS_CHARS.buildRoster(lineup, 0);
  activeLineup = lineup;
+ const songKey = (rawTitle && rawTitle.trim()) ? rawTitle.trim() : (typeof current !== 'undefined' && current ? current.n : '');
+ if (typeof notifySongForBackdrop === 'function') notifySongForBackdrop(songKey, lineup.styleId);
 
  if (window.GLS_TRANSITION && activeRoster.length && window.GLS_TRANSITION.state.artistKey && window.GLS_TRANSITION.state.artistKey !== key) {
   const now = performance.now() / 1000;
@@ -38,6 +40,7 @@ function resetShow() {
  title = '';
  currentTrack = { artist: '', title: '', year: null };
  guest = trick = null;
+ lastAnimalKickAt = -Infinity;
  const now = performance.now() / 1000;
  fan = null;
  nextFan = now + 17 + Math.random() * 8;
@@ -80,9 +83,26 @@ function marquee(t) {
 function surprise(t) {
  const st = window.GLS_SETTINGS ? window.GLS_SETTINGS.state : {};
  const afreq = st.animalFreq !== undefined ? st.animalFreq : 1;
- if (t >= nextGuest && afreq > 0.05) {
+ if (t >= nextGuest && afreq > 0.05 && !fan) {
   if (!bag.length) bag = animals.slice();
-  guest = { kind: bag.splice(Math.floor(Math.random() * bag.length), 1)[0], start: t, dir: pick([-1, 1]), duration: 2.6 + Math.random() * 1.7 };
+  const kind = bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
+  const dir = pick([-1, 1]);
+  const duration = 2.6 + Math.random() * 1.7;
+  const humor = st.humorLevel !== undefined ? st.humorLevel : 1.0;
+  let kickerId = null, kickTime = Infinity, kickX = 450;
+  if (humor > 0.1 && (t - lastAnimalKickAt >= 55) && Math.random() < 0.22) {
+   const pool = (typeof activeRoster !== 'undefined' && activeRoster.length)
+    ? activeRoster.filter(c => (c.activeRole || c.role) !== 'drums' && c.slotX >= 140 && c.slotX <= 760)
+    : [];
+   const kicker = pool.length ? pick(pool) : null;
+   const targetX = kicker ? kicker.x : 363;
+   const uKick = Math.max(0.28, Math.min(0.72, 0.5 + (targetX - 450) / (dir * 1130)));
+   kickerId = kicker ? kicker.id : 1;
+   kickTime = t + uKick * duration;
+   kickX = 450 + dir * (uKick - 0.5) * 1130;
+   lastAnimalKickAt = t;
+  }
+  guest = { kind, start: t, dir, duration, kickerId, kickTime, kickX };
   nextGuest = t + (19 + Math.random() * 27) / Math.max(0.25, afreq);
  }
  if (t >= nextTrick) {
@@ -120,15 +140,43 @@ const animals = [
  ['croc', '#78bf60'], ['turtle', '#80cd73'], ['duck', '#ffdd50'], ['penguin', '#253146']
 ];
 
+function animalKickPose(t) {
+ if (!guest || guest.kickerId == null) return 0;
+ const elapsed = t - guest.kickTime;
+ return Math.pow(Math.max(0, 1 - Math.abs(elapsed) / 0.30), 1.4);
+}
+
 function crossing(t) {
  if (!guest) return;
+ const kicked = guest.kickerId != null && t >= guest.kickTime;
+ const kdt = kicked ? (t - guest.kickTime) : 0;
  const u = (t - guest.start) / guest.duration;
- if (u >= 1) { guest = null; return; }
+ if (!kicked && u >= 1) { guest = null; return; }
+ if (kicked && kdt > 1.2) { guest = null; return; }
  const [a, c] = guest.kind, dir = guest.dir, step = (t - guest.start) * 18, bob = Math.abs(Math.sin(step));
  const is = (...types) => types.includes(a), bird = is('duck', 'penguin'), long = is('horse', 'zebra', 'deer', 'giraffe');
- g.save(); g.translate(450 + dir * (u - 0.5) * 1130, 375); g.scale(dir, 1);
- oval(0, 0, 45, 6, '#110e23a0');
- g.translate(0, -bob * (a === 'rabbit' ? 28 : 7));
+ g.save();
+ if (kicked) {
+  const px = guest.kickX + dir * 720 * kdt;
+  const py = 375 - 520 * kdt + 340 * kdt * kdt;
+  if (px < -160 || px > 1060 || py > 520) { g.restore(); guest = null; return; }
+  if (kdt < 0.28) {
+   g.save(); g.globalAlpha = 1 - kdt / 0.28;
+   for (let k = 0; k < 10; k++) {
+    const angle = k * Math.PI / 5, r = 16 + kdt * 140;
+    oval(guest.kickX + Math.cos(angle) * r, 355 + Math.sin(angle) * r, 4, 4, colors[k % 5]);
+   }
+   g.restore();
+  }
+  g.translate(px, py);
+  g.scale(dir, 1);
+  g.rotate(kdt * 11);
+ } else {
+  g.translate(450 + dir * (u - 0.5) * 1130, 375);
+  g.scale(dir, 1);
+  oval(0, 0, 45, 6, '#110e23a0');
+  g.translate(0, -bob * (a === 'rabbit' ? 28 : 7));
+ }
  const y = long ? -42 : -27;
  for (const j of [-1, 1]) for (const f of bird ? [1] : [-1, 1]) {
   const x = bird ? 0 : j * 20, d = Math.sin(step) * j * f * 15;

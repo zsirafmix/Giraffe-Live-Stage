@@ -402,13 +402,6 @@
     ell(g, x, y, 7, 7, spec.fxColor);
    }
    g.restore();
-  } else if (spec.kind === 'crowd') {
-   g.save();
-   g.textAlign = 'center';
-   g.fillStyle = '#ffba67';
-   g.font = '900 20px sans-serif';
-   g.fillText(spec.label, 450, 396 - bell * 24);
-   g.restore();
   }
 
   // Target-attached miniature cartoon effects (Zzz, beer mug, cable loop)

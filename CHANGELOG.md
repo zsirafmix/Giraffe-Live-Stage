@@ -2,6 +2,13 @@
 
 [← Kezdőlap](README.md)
 
+## 0.2.0 • versionCode 11
+
+- Stúdióóra javítása: Androidon a rendszeróra közvetlen lekérdezése (`Native.localTime()`), így a digitális óra mindig a pontos helyi időt mutatja.
+- Négy tematikus koncertszínpad-háttér (`stage_bg.jpg`, `stage_bg_electro.jpg`, `stage_bg_club.jpg`, `stage_bg_fest.jpg`), amelyek maximum 3 dalonként váltanak az aktuális zenei stílushoz igazodva.
+- Eltávolítva az esemény-felirat szövege („Zsiráf-füles rajongók!” és a többi szöveges eseménycímke).
+- Az átszaladó állatokat néha (ritkán, humorosan) az egyik zenekari tag kirúgja a képből.
+
 ## 0.1.9 • versionCode 10
 
 - Megbízhatóbb androidos beszédfelismerés (`Main.java` 30 képkockás / 20 Hz-es gyűrűpufferes `speechProb()` detektor, csúcs-válogatott formáns-energia hígítás nélkül, `32–92 Hz` szub-basszus és beszédadó-prior).

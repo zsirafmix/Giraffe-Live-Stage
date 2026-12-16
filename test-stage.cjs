@@ -231,6 +231,23 @@ const fs = require('node:fs');
    handleBack();
    const backClosedModal = !document.getElementById('settingsModal').classList.contains('open');
 
+   // Verify backdrop updates at most every 3 songs
+   bgStyleId = null; bgSongCount = 0; lastBgSongKey = '';
+   notifySongForBackdrop('Song 1', 'hard_rock');
+   const bgAfter1 = bgStyleId;
+   notifySongForBackdrop('Song 2', 'techno');
+   const bgAfter2 = bgStyleId;
+   notifySongForBackdrop('Song 3', 'techno');
+   const bgAfter3 = bgStyleId;
+   notifySongForBackdrop('Song 4', 'techno');
+   const bgAfter4 = bgStyleId;
+
+   // Verify animal kick helper works cleanly
+   guest = { kind: animals[0], start: 10, dir: 1, duration: 3, kickerId: 1, kickTime: 11.5, kickX: 420 };
+   const animalKickVal = animalKickPose(11.5);
+   crossing(11.6);
+   guest = null;
+
    // Verify projectorMode (Wanbo Dali 1 optimization)
    GLS_SETTINGS.state.projectorMode = true;
    const projFps = GLS_SETTINGS.effectiveFps();
@@ -256,6 +273,11 @@ const fs = require('node:fs');
     acousticSingingStaysConcert,
     signalDeadTalkFallback,
     backClosedModal,
+    bgAfter1,
+    bgAfter2,
+    bgAfter3,
+    bgAfter4,
+    animalKickVal,
     projFps,
     projDetail,
     dbStats,
@@ -289,6 +311,11 @@ const fs = require('node:fs');
   assert.equal(audit.acousticSingingStaysConcert, true, 'Sustained acoustic singing should stay in concert');
   assert.equal(audit.signalDeadTalkFallback, true, 'Hardware-bypassed talk station should switch to studio');
   assert.equal(audit.backClosedModal, true, 'handleBack should close settings modal');
+  assert.equal(audit.bgAfter1, 'hard_rock');
+  assert.equal(audit.bgAfter2, 'hard_rock', 'Backdrop must not change on song 2');
+  assert.equal(audit.bgAfter3, 'hard_rock', 'Backdrop must not change before 3rd new song');
+  assert.equal(audit.bgAfter4, 'techno', 'Backdrop should switch on 3rd song change');
+  assert.equal(audit.animalKickVal, 1, 'Animal kick pose should peak at kickTime');
   assert.equal(audit.projFps, 30);
   assert.equal(audit.projDetail, 'low');
   assert.equal(audit.p1.artist, 'Tankcsapda');
