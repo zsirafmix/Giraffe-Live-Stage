@@ -1,0 +1,30 @@
+Droid Radio https://s41.radiolize.com/radio/8140/radio.mp3 502 text/html 150
+BDPST ROCK -  320 kbit/s http://s2.audiostream.hu/bdpstrock_320k 200 audio/mpeg 1000000
+BDPST ROCK -  192 kbit/s http://s2.audiostream.hu/bdpstrock_192k 200 audio/mpeg 309691
+BDPST ROCK -  96 kbit/s; http://s2.audiostream.hu/bdpstrock_96k 200 audio/mpeg 281968
+BDPST ROCK Rádió (Hi-Fi / Lossless / FLAC) http://s2.audiostream.hu:8091/bdpstrock_FLAC 200 audio/ogg 682371
+103.9 rock https://icast.connectmedia.hu/5301/live.mp3 200 audio/mpeg 176588
+COOLFM (Classic) Rock https://mediagw.e-tiger.net/stream/zc10 000  0
+BDPST ROCK http://s2.audiostream.hu/bdpstrock_FLAC 200 audio/ogg 522955
+COOLFM Acoustic https://mediagw.e-tiger.net/stream/zc12 000  0
+COOLFM Bside/Alternative https://mediagw.e-tiger.net/stream/zc16 000  0
+FM90 Campus Rádió http://stream.fm90.hu:8000/; 200 audio/mpeg 313470
+FM 103.9 A Rock https://stream.rockradio.hu/ 301 text/html 0
+Oxygen Indie https://oxygenmusic.hu:8443/oxygenindie 200 audio/mpeg 1000000
+Oxygen Magyar Zene https://oxygenmusic.hu:8443/oxygenmagyarzene 200 audio/mpeg 1000000
+Oxygen Classic Rock https://oxygenmusic.hu:8443/oxygenclassicrock 200 audio/mpeg 1000000
+Lépés Rádió http://stream.nmih.hu:4000/live.mp3 200 audio/mpeg 281400
+Passion Radió Hungary https://a9.asurahosting.com/listen/passion_radio_hungary/radio.mp3 200 audio/mpeg 165512
+Rábaköz Rádió https://radio.molnarkft.hu/rabakozradio 200 audio/mpeg 190968
+Poptarisznya Blues24 http://adas.poptarisznya.hu:8200/blues.mp3 200 audio/mpeg 307200
+Power FM - Rock FM http://s39.myradiostream.com:11590/listen/;.mp3 200 audio/mpeg 362997
+Radio-D - Pop Rock http://radio-d.hu:8000/poprock 200 audio/mpeg 131600
+Retro Rádió https://icast.connectmedia.hu/5001/live.mp3 200 audio/mpeg 144196
+ROCK FM: 103.9 https://icast.connectmedia.hu/5301/live.mp3/ 200 audio/mpeg 242416
+Rock Paradicsom http://stream1.virtualisan.net:6590/live.mp3 200 audio/mpeg 277200
+Rocker Rádió https://rockerradio.online/live.mp3 200 audio/mpeg 122491
+Rocker Rádió http://rockerradio.online/live.mp3 302 text/html; charset=UTF-8 0
+RockNet Rádió https://stream.zeno.fm/0ucrqn442rhvv 200 audio/mpeg 179304
+RockRadio32 https://rockradio32.com/listen/rockradio32/radio.mp3 200 audio/mpeg 134165
+Szent Korona Rádió https://szkrcast.ddns.net/radio/8000/radio.mp3 200 audio/mpeg 379925
+Tilos Rádió 32 kbit/sec http://stream.tilos.hu/tilos_32.mp3 200 audio/mpeg 78400

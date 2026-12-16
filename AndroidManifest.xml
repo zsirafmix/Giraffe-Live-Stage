@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="hu.giraffeland.livestage.preview" android:versionCode="4" android:versionName="0.1.3">
+<uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
+<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+<application android:label="Giraffe Live Stage" android:icon="@drawable/icon" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.Material.NoActionBar">
+<provider android:name=".ApkProvider" android:authorities="hu.giraffeland.livestage.preview.updates" android:exported="false" android:grantUriPermissions="true"/>
+<activity android:name=".Main" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity></application></manifest>
