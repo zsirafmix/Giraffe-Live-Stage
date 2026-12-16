@@ -31,7 +31,7 @@
  };
 
  let stamp = 0, average = 0, previous = 0, avgIntensity = 0.3;
- let silenceTime = 0, prevBpm = 112;
+ let silenceTime = 0, prevBpm = 112, histSampleAt = -1;
  let bassHist = [], midHist = [], highHist = [], rmsHist = [], zcrHist = [], vocalHist = [];
 
  function resetAudio() {
@@ -55,6 +55,7 @@
   A.intervals = [];
   A.hit = 0;
   stamp = average = previous = silenceTime = 0;
+  histSampleAt = -1;
   avgIntensity = 0.3;
   prevBpm = 112;
   bassHist = [];
@@ -162,37 +163,41 @@
    else silenceTime = Math.max(0, silenceTime - dt * 3);
    A.isSilence = silenceTime > 0.85;
 
-   bassHist.push(A.bass); if (bassHist.length > 24) bassHist.shift();
-   midHist.push(A.mid); if (midHist.length > 24) midHist.shift();
-   highHist.push(A.high); if (highHist.length > 24) highHist.shift();
-   rmsHist.push(A.rms); if (rmsHist.length > 24) rmsHist.shift();
-   zcrHist.push(A.zcr); if (zcrHist.length > 24) zcrHist.shift();
-   vocalHist.push(A.vocal); if (vocalHist.length > 24) vocalHist.shift();
+   // Sample history at fixed ~50ms intervals (1.4s window = 28 samples, independent of 30/60 FPS!)
+   if (histSampleAt < 0 || t - histSampleAt >= 0.048) {
+    histSampleAt = t;
+    bassHist.push(A.bass); if (bassHist.length > 28) bassHist.shift();
+    midHist.push(A.mid); if (midHist.length > 28) midHist.shift();
+    highHist.push(A.high); if (highHist.length > 28) highHist.shift();
+    rmsHist.push(A.rms); if (rmsHist.length > 28) rmsHist.shift();
+    zcrHist.push(A.zcr); if (zcrHist.length > 28) zcrHist.shift();
+    vocalHist.push(A.vocal); if (vocalHist.length > 28) vocalHist.shift();
+   }
 
    // Local acoustic speech vs singing vs music vs ad classifier (no cloud AI)
    const bMean = avg(bassHist), vMean = avg(vocalHist), rMean = avg(rmsHist);
-   const rMod = stdDev(rmsHist) / (rMean + 0.04);     // Syllable pause/burst modulation (high in speech)
+   const rMod = stdDev(rmsHist) / (rMean + 0.04);     // Syllable pause/burst modulation (high in speech over 2s)
    const zMod = stdDev(zcrHist);                      // Consonant/vowel alternation (high in speech)
-   const vRatio = vMean / (bMean + 0.08);             // Speech formant dominance over sub-bass/kick
-   const rhythmicBeats = A.intervals.length >= 3 && stdDev(A.intervals) < 0.12;
+   const vRatio = vMean / (bMean + 0.06);             // Speech formant dominance over sub-bass/kick
+   const rhythmicBeats = A.intervals.length >= 3 && stdDev(A.intervals) < 0.065 && bMean > 0.22;
    const crest = A.volume / (A.rms + 0.03);
 
    let sp = 0;
    // Speech indicators (works even with quiet background music bed)
-   if (vRatio > 1.25) sp += 0.28;
-   if (rMod > 0.24) sp += 0.26;
-   if (zMod > 0.05) sp += 0.22;
-   if (crest > 1.45 && bMean < 0.34) sp += 0.16;
-   if (!rhythmicBeats && A.vocal > 0.12) sp += 0.24;
+   if (vRatio > 1.3) sp += 0.34;
+   if (rMod > 0.2) sp += 0.28;
+   if (zMod > 0.04) sp += 0.22;
+   if (crest > 1.45 && bMean < 0.38) sp += 0.16;
+   if (!rhythmicBeats && A.vocal > 0.1) sp += 0.26;
 
    // Singing & Music indicators (prevents singing voice from triggering studio)
-   if (rhythmicBeats) sp -= 0.45;
-   if (bMean > 0.36) sp -= 0.32;
-   if (rMod < 0.18 && A.vocal > 0.2) sp -= 0.22; // Sustained vocal notes = singing!
-   if (A.fast) sp -= 0.25;
+   if (rhythmicBeats) sp -= 0.5;
+   if (bMean > 0.42 && vRatio < 1.35) sp -= 0.35;
+   if (rmsHist.length >= 16 && rMod < 0.15 && A.vocal > 0.2 && bMean > 0.25) sp -= 0.24;
+   if (A.fast && bMean > 0.3) sp -= 0.25;
 
    const targetProb = Math.max(0, Math.min(1, sp));
-   const rate = targetProb < A.speechLikelihood ? 5.5 : 2.8;
+   const rate = targetProb < A.speechLikelihood ? 8.5 : 3.2;
    A.speechLikelihood += (targetProb - A.speechLikelihood) * (1 - Math.exp(-dt * rate));
 
    // Commercial heuristic: loud compressed rapid changes with speech over punchy bed
@@ -244,7 +249,7 @@
    // Genre / tag-based fallback when Visualizer/Web Audio isn't active
    const tags = (currentStation && currentStation.t) || '';
    const name = (currentStation && currentStation.n) || '';
-   const isTalkStation = /talk|news|speech|hír|beszélgetős|sport|info|kossuth|klubrádió|karc/i.test(tags + ' ' + name);
+   const isTalkStation = /kossuth|klubr|hír\s*fm|h.r\s*fm|inforádió|parlamenti|katolikus|mária\s*rádió|kabaré|nemzetiségi|talk\s*&\s*speech|\btalk\b/i.test(tags + ' ' + name) && !/\b(pop|rock|hits|retro|dance|metal|jazz)\b/i.test(tags);
    const isFast = /metal|punk|hard rock|techno|dance|drum.?n.?bass|thrash|speed/i.test(tags);
    const isSlow = /ballad|ambient|chill|jazz|blues|classical|acoustic|lounge/i.test(tags);
    const speed = isFast ? 2.6 : isSlow ? 1.25 : 1.85;

@@ -4,7 +4,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-function makeWav(seconds = 0.6, rate = 22050, freq = 110) {
+function makeWav(seconds = 3.0, rate = 22050, freq = 110) {
  const samples = Math.floor(seconds * rate);
  const buf = Buffer.alloc(44 + samples * 2);
  buf.write('RIFF', 0);

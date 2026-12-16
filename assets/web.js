@@ -14,7 +14,7 @@
 
  let ctx = null, analyser = null, source = null, waveBuf = null, fftBuf = null;
  let activeAudio = null, playToken = 0, connectTimer = null, objectUrl = null;
- let wantReact = false, activeUrl = '', activeLocal = false, lastNotice = '';
+ let wantReact = true, activeUrl = '', activeLocal = false, lastNotice = '';
 
  if (updateBtn) updateBtn.textContent = '📱 Android APK letöltése · v' + VERSION;
 
@@ -38,7 +38,7 @@
   try {
    ctx = new AC();
    analyser = ctx.createAnalyser();
-   analyser.fftSize = 256;
+   analyser.fftSize = 1024;
    source = ctx.createMediaElementSource(corsAudio);
    source.connect(analyser);
    analyser.connect(ctx.destination);
@@ -149,7 +149,7 @@
     wantReact = false;
     sync(false);
     startPlayback(url, false, false);
-    showNotice('Az adó nem támogatja a böngészős hangelemzést (CORS) — ritmusbecslés aktív.');
+    showNotice('Az adó nem támogatja a böngészős hangelemzést (CORS) — műfajalapú mód aktív.');
     return;
    }
    releaseAll();
@@ -317,23 +317,24 @@
   low() {
    if (!analyser || !activeAudio || activeAudio.paused) return 0;
    analyser.getByteFrequencyData(fftBuf);
+   // Sub-bass & kick drum band (~46..135 Hz at 48kHz with fftSize=1024, above DC and below speech core)
    let sum = 0;
-   for (let i = 0; i < 4; i++) sum += fftBuf[i] * fftBuf[i];
-   return Math.round(Math.sqrt(sum) * 0.25);
+   for (let i = 1; i <= 2; i++) sum += fftBuf[i] * fftBuf[i];
+   return Math.round(Math.sqrt(sum) * 0.32);
   },
   mids() {
    if (!analyser || !activeAudio || activeAudio.paused) return 0;
    analyser.getByteFrequencyData(fftBuf);
    let sum = 0;
-   for (let i = 4; i < 18; i++) sum += fftBuf[i] * fftBuf[i];
-   return Math.round(Math.sqrt(sum) * 0.14);
+   for (let i = 10; i < 48; i++) sum += fftBuf[i] * fftBuf[i];
+   return Math.round(Math.sqrt(sum) * 0.09);
   },
   highs() {
    if (!analyser || !activeAudio || activeAudio.paused) return 0;
    analyser.getByteFrequencyData(fftBuf);
    let sum = 0;
-   for (let i = 18; i < 64; i++) sum += fftBuf[i] * fftBuf[i];
-   return Math.round(Math.sqrt(sum) * 0.1);
+   for (let i = 48; i < 180; i++) sum += fftBuf[i] * fftBuf[i];
+   return Math.round(Math.sqrt(sum) * 0.06);
   },
   rms() {
    if (!analyser || !activeAudio || activeAudio.paused) return 0;
@@ -359,9 +360,10 @@
   vocal() {
    if (!analyser || !activeAudio || activeAudio.paused) return 0;
    analyser.getByteFrequencyData(fftBuf);
+   // Speech formant band (~234..2600 Hz)
    let sum = 0;
-   for (let i = 3; i < 16; i++) sum += fftBuf[i] * fftBuf[i];
-   return Math.round(Math.sqrt(sum) * 0.16);
+   for (let i = 5; i < 56; i++) sum += fftBuf[i] * fftBuf[i];
+   return Math.round(Math.sqrt(sum) * 0.09);
   },
   cachedBands() {
    try { return localStorage.getItem('gls_remote_bands') || ''; } catch (e) { return ''; }

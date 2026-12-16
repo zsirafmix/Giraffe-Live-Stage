@@ -117,8 +117,8 @@ const fs = require('node:fs');
    }
    const stayedAfterShortPause = GLS_AUDIO.state.autoStudio === true;
 
-   // 3.8s continuous rhythmic music (regular beats every 0.4s + strong bass) -> returns to concert
-   for (let i = 122; i < 200; i++) {
+   // 4.4s continuous rhythmic music after pause (regular beats every 0.4s + strong bass) -> returns to concert
+   for (let i = 122; i < 210; i++) {
     const t = i * 0.05;
     const isBeat = i % 8 === 0;
     Native.energy = () => isBeat ? 95 : 52;
@@ -131,6 +131,37 @@ const fs = require('node:fs');
     GLS_AUDIO.update(t, true, true, { t: 'rock' });
    }
    const returnedToConcert = GLS_AUDIO.state.autoStudio === false;
+
+   // Verify 60 FPS speech-over-quiet-background-music -> Studio, while singing+beats stays Concert
+   GLS_AUDIO.reset();
+   for (let i = 0; i < 340; i++) { // ~5.6s at 60 FPS
+    const t = i * (1 / 60);
+    const wordGate = Math.sin(t * 7.5) > -0.1 ? 1 : 0.2;
+    Native.energy = () => Math.round(48 * wordGate + 8);
+    Native.low = () => 12; // quiet background music bed
+    Native.mids = () => Math.round(36 * wordGate + 6);
+    Native.highs = () => Math.round(24 * wordGate);
+    Native.rms = () => Math.round(20 * wordGate + 4);
+    Native.zcr = () => (i % 6 < 3 ? 280 : 120);
+    Native.vocal = () => Math.round(44 * wordGate + 4);
+    GLS_AUDIO.update(t, true, true, { t: 'rock' });
+   }
+   const bgSpeechToStudio = GLS_AUDIO.state.autoStudio === true;
+
+   GLS_AUDIO.reset();
+   for (let i = 0; i < 360; i++) { // 6.0s singing over rhythmic music at 60 FPS -> must stay Concert
+    const t = i * (1 / 60);
+    const isBeat = i % 24 === 0;
+    Native.energy = () => isBeat ? 95 : 58;
+    Native.low = () => isBeat ? 56 : 34;
+    Native.mids = () => 38;
+    Native.highs = () => 28;
+    Native.rms = () => 40;
+    Native.zcr = () => 150;
+    Native.vocal = () => 38;
+    GLS_AUDIO.update(t, true, true, { t: 'rock' });
+   }
+   const singingStaysConcert = GLS_AUDIO.state.autoStudio === false;
 
    // Render radio studio cleanly
    GLS_STUDIO.draw(g, 2.5, GLS_AUDIO.state, 'Rock FM 103.9', 'high', true);
@@ -153,6 +184,8 @@ const fs = require('node:fs');
     switchedToStudio,
     stayedAfterShortPause,
     returnedToConcert,
+    bgSpeechToStudio,
+    singingStaysConcert,
     projFps,
     projDetail,
     dbStats,
@@ -179,6 +212,8 @@ const fs = require('node:fs');
   assert.equal(audit.switchedToStudio, true, 'Should switch to studio after 5s speech');
   assert.equal(audit.stayedAfterShortPause, true, 'Short pause must not reset studio');
   assert.equal(audit.returnedToConcert, true, 'Should return to concert after 3s music');
+  assert.equal(audit.bgSpeechToStudio, true, 'Speech over quiet background music at 60fps should switch to studio');
+  assert.equal(audit.singingStaysConcert, true, 'Singing over rhythmic music should stay in concert');
   assert.equal(audit.projFps, 30);
   assert.equal(audit.projDetail, 'low');
   assert.equal(audit.p1.artist, 'Tankcsapda');
