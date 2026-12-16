@@ -2,14 +2,25 @@
  const A = {
   bpm: 112,
   volume: 0,
+  rms: 0,
+  zcr: 0,
+  vocal: 0,
   bass: 0,
   mid: 0,
   high: 0,
   beat: 0,
   fast: false,
   intensity: 0.35,
-  section: 'verse', // 'verse' | 'chorus' | 'breakdown'
-  solo: null,       // 'guitar' | 'drum' | null
+  section: 'verse',      // 'verse' | 'chorus' | 'breakdown'
+  solo: null,            // 'guitar' | 'drum' | null
+  mode: 'music',         // 'music' | 'singing' | 'speech' | 'ad' | 'silence'
+  autoStudio: false,     // true after 5s continuous speech/ad, false after 3s continuous music
+  speechLikelihood: 0,
+  speechHold: 0,
+  musicHold: 0,
+  mouthOpen: 0,
+  vuLeft: 0,
+  vuRight: 0,
   isSilence: false,
   isSpeech: false,
   tempoChanged: false,
@@ -20,29 +31,38 @@
  };
 
  let stamp = 0, average = 0, previous = 0, avgIntensity = 0.3;
- let silenceTime = 0, speechScore = 0, prevBpm = 112;
- let bassHist = [], midHist = [], highHist = [];
+ let silenceTime = 0, prevBpm = 112;
+ let bassHist = [], midHist = [], highHist = [], rmsHist = [], zcrHist = [], vocalHist = [];
 
  function resetAudio() {
   A.bpm = 112;
-  A.volume = A.bass = A.mid = A.high = A.beat = A.phase = 0;
+  A.volume = A.rms = A.zcr = A.vocal = A.bass = A.mid = A.high = A.beat = A.phase = 0;
   A.fast = false;
   A.intensity = 0.35;
   A.section = 'verse';
   A.solo = null;
+  A.mode = 'music';
+  A.autoStudio = false;
+  A.speechLikelihood = 0;
+  A.speechHold = 0;
+  A.musicHold = 0;
+  A.mouthOpen = 0;
+  A.vuLeft = A.vuRight = 0;
   A.isSilence = false;
   A.isSpeech = false;
   A.tempoChanged = false;
   A.lastHit = -Infinity;
   A.intervals = [];
   A.hit = 0;
-  stamp = average = previous = silenceTime = speechScore = 0;
+  stamp = average = previous = silenceTime = 0;
   avgIntensity = 0.3;
   prevBpm = 112;
   bassHist = [];
   midHist = [];
   highHist = [];
-  // Keep legacy globals synchronized for test.cjs compatibility
+  rmsHist = [];
+  zcrHist = [];
+  vocalHist = [];
   window.beat = 0;
   window.fast = false;
   window.phase = 0;
@@ -83,10 +103,24 @@
   return s / arr.length;
  }
 
+ function stdDev(arr) {
+  if (arr.length < 3) return 0;
+  const m = avg(arr);
+  let s = 0;
+  for (let i = 0; i < arr.length; i++) {
+   const d = arr[i] - m;
+   s += d * d;
+  }
+  return Math.sqrt(s / arr.length);
+ }
+
  function updateAudio(t, live, react, currentStation) {
   if (!live) {
-   A.volume = A.bass = A.mid = A.high = 0;
+   A.volume = A.rms = A.zcr = A.vocal = A.bass = A.mid = A.high = 0;
    A.beat *= 0.92;
+   A.vuLeft *= 0.85;
+   A.vuRight *= 0.85;
+   A.mouthOpen *= 0.8;
    A.solo = null;
    A.isSilence = true;
    window.beat = A.beat;
@@ -102,13 +136,21 @@
    const low = window.Native.low ? window.Native.low() : 0;
    const mid = window.Native.mids ? window.Native.mids() : low * 0.55;
    const high = window.Native.highs ? window.Native.highs() : vol * 24;
+   const rmsVal = window.Native.rms ? window.Native.rms() / 64 : vol * 0.65;
+   const zcrVal = window.Native.zcr ? window.Native.zcr() / 500 : 0.18;
+   const vocVal = window.Native.vocal ? window.Native.vocal() / 55 : mid / 50;
    const power = low + vol * 6;
 
    A.volume = vol;
+   A.rms = Math.min(1, rmsVal);
+   A.zcr = Math.min(1, zcrVal);
+   A.vocal = Math.min(1, vocVal);
    A.bass = Math.min(1, low / 65);
    A.mid = Math.min(1, mid / 50);
    A.high = Math.min(1, high / 45);
    A.beat = Math.max(A.beat * Math.exp(-dt * 5), vol);
+   A.vuLeft = Math.min(1, A.rms * 1.15 + A.bass * 0.25);
+   A.vuRight = Math.min(1, A.rms * 1.1 + A.high * 0.3);
 
    if (power > 2 && power > average * 1.32 && power > previous * 1.13) {
     triggeredPulse = pulseAudio(t);
@@ -116,23 +158,74 @@
    previous = power;
    average += (power - average) * (1 - Math.exp(-dt * 4));
 
-   // Silence & speech detection
-   if (vol < 0.045) silenceTime += dt;
-   else silenceTime = Math.max(0, silenceTime - dt * 2.5);
-   A.isSilence = silenceTime > 0.65;
+   if (vol < 0.035) silenceTime += dt;
+   else silenceTime = Math.max(0, silenceTime - dt * 3);
+   A.isSilence = silenceTime > 0.85;
 
-   const rhythmic = A.intervals.length >= 3;
-   if (vol > 0.06 && !rhythmic && A.mid > A.bass * 1.4 && A.high < 0.35) {
-    speechScore = Math.min(1, speechScore + dt * 0.45);
+   bassHist.push(A.bass); if (bassHist.length > 24) bassHist.shift();
+   midHist.push(A.mid); if (midHist.length > 24) midHist.shift();
+   highHist.push(A.high); if (highHist.length > 24) highHist.shift();
+   rmsHist.push(A.rms); if (rmsHist.length > 24) rmsHist.shift();
+   zcrHist.push(A.zcr); if (zcrHist.length > 24) zcrHist.shift();
+   vocalHist.push(A.vocal); if (vocalHist.length > 24) vocalHist.shift();
+
+   // Local acoustic speech vs singing vs music vs ad classifier (no cloud AI)
+   const bMean = avg(bassHist), vMean = avg(vocalHist), rMean = avg(rmsHist);
+   const rMod = stdDev(rmsHist) / (rMean + 0.04);     // Syllable pause/burst modulation (high in speech)
+   const zMod = stdDev(zcrHist);                      // Consonant/vowel alternation (high in speech)
+   const vRatio = vMean / (bMean + 0.08);             // Speech formant dominance over sub-bass/kick
+   const rhythmicBeats = A.intervals.length >= 3 && stdDev(A.intervals) < 0.12;
+   const crest = A.volume / (A.rms + 0.03);
+
+   let sp = 0;
+   // Speech indicators (works even with quiet background music bed)
+   if (vRatio > 1.25) sp += 0.28;
+   if (rMod > 0.24) sp += 0.26;
+   if (zMod > 0.05) sp += 0.22;
+   if (crest > 1.45 && bMean < 0.34) sp += 0.16;
+   if (!rhythmicBeats && A.vocal > 0.12) sp += 0.24;
+
+   // Singing & Music indicators (prevents singing voice from triggering studio)
+   if (rhythmicBeats) sp -= 0.45;
+   if (bMean > 0.36) sp -= 0.32;
+   if (rMod < 0.18 && A.vocal > 0.2) sp -= 0.22; // Sustained vocal notes = singing!
+   if (A.fast) sp -= 0.25;
+
+   const targetProb = Math.max(0, Math.min(1, sp));
+   const rate = targetProb < A.speechLikelihood ? 5.5 : 2.8;
+   A.speechLikelihood += (targetProb - A.speechLikelihood) * (1 - Math.exp(-dt * rate));
+
+   // Commercial heuristic: loud compressed rapid changes with speech over punchy bed
+   const isAd = A.speechLikelihood > 0.54 && rMean > 0.36 && rMod > 0.22 && !rhythmicBeats;
+
+   if (A.isSilence) {
+    A.mode = 'silence';
+    // Short pauses (< 1.8s) do not reset accumulated holds
+    if (silenceTime > 1.8) {
+     A.speechHold = Math.max(0, A.speechHold - dt * 0.4);
+     A.musicHold = Math.max(0, A.musicHold - dt * 0.4);
+    }
+   } else if (A.speechLikelihood >= 0.56) {
+    A.mode = isAd ? 'ad' : 'speech';
+    A.speechHold += dt;
+    A.musicHold = Math.max(0, A.musicHold - dt * 1.4);
    } else {
-    speechScore = Math.max(0, speechScore - dt * 0.6);
+    A.mode = A.vocal > 0.35 && rMod < 0.22 ? 'singing' : 'music';
+    A.musicHold += dt;
+    A.speechHold = Math.max(0, A.speechHold - dt * 1.4);
    }
-   A.isSpeech = speechScore > 0.72;
 
-   // Band balance for solos & sections
-   bassHist.push(A.bass); if (bassHist.length > 45) bassHist.shift();
-   midHist.push(A.mid); if (midHist.length > 45) midHist.shift();
-   highHist.push(A.high); if (highHist.length > 45) highHist.shift();
+   // Exact hysteresis: 5.0s continuous speech -> Studio, 3.0s continuous music -> Concert
+   if (!A.autoStudio && A.speechHold >= 5.0) {
+    A.autoStudio = true;
+    A.musicHold = 0;
+   } else if (A.autoStudio && A.musicHold >= 3.0) {
+    A.autoStudio = false;
+    A.speechHold = 0;
+   }
+
+   A.isSpeech = A.autoStudio || A.mode === 'speech' || A.mode === 'ad';
+   A.mouthOpen = A.isSilence ? 0 : Math.min(1, Math.max(0, (A.vocal * 1.3 + A.volume * 0.6) * (0.65 + 0.35 * Math.sin(t * 24))));
 
    const instNow = Math.min(1, vol * 0.75 + A.bass * 0.35 + A.high * 0.25);
    A.intensity += (instNow - A.intensity) * (1 - Math.exp(-dt * 3.5));
@@ -142,7 +235,7 @@
    else if (A.intensity > avgIntensity * 1.22 && A.intensity > 0.48) A.section = 'chorus';
    else A.section = 'verse';
 
-   const bMean = avg(bassHist), mMean = avg(midHist), hMean = avg(highHist);
+   const mMean = avg(midHist), hMean = avg(highHist);
    if (A.isSpeech || A.isSilence) A.solo = null;
    else if (mMean > bMean * 1.45 && hMean > 0.25) A.solo = 'guitar';
    else if (bMean > 0.42 && hMean > 0.36 && mMean < bMean * 0.95) A.solo = 'drum';
@@ -150,18 +243,40 @@
   } else {
    // Genre / tag-based fallback when Visualizer/Web Audio isn't active
    const tags = (currentStation && currentStation.t) || '';
+   const name = (currentStation && currentStation.n) || '';
+   const isTalkStation = /talk|news|speech|hír|beszélgetős|sport|info|kossuth|klubrádió|karc/i.test(tags + ' ' + name);
    const isFast = /metal|punk|hard rock|techno|dance|drum.?n.?bass|thrash|speed/i.test(tags);
    const isSlow = /ballad|ambient|chill|jazz|blues|classical|acoustic|lounge/i.test(tags);
    const speed = isFast ? 2.6 : isSlow ? 1.25 : 1.85;
    if (t - A.lastHit >= 1 / speed) triggeredPulse = pulseAudio(t);
    A.beat = 0.24 + 0.72 * Math.exp(-8 * (t - A.lastHit));
    A.volume = A.beat * 0.85;
-   A.bass = A.beat * 0.75;
+   A.rms = A.volume * 0.7;
+   A.vocal = isTalkStation ? 0.55 + 0.3 * Math.sin(t * 9) : 0.3;
+   A.bass = isTalkStation ? 0.1 : A.beat * 0.75;
    A.mid = 0.4 + 0.25 * Math.sin(t * 2.1);
    A.high = 0.3 + 0.2 * Math.cos(t * 3.3);
+   A.vuLeft = Math.min(1, A.volume * 0.95);
+   A.vuRight = Math.min(1, A.volume * 0.88 + 0.08 * Math.sin(t * 7));
    A.intensity = isFast ? 0.8 : isSlow ? 0.32 : 0.56;
    A.isSilence = false;
-   A.isSpeech = /talk|news|speech|hír|beszélgetős|sport/i.test(tags);
+
+   if (isTalkStation) {
+    A.mode = 'speech';
+    A.speechLikelihood = 0.85;
+    A.speechHold += dt;
+    A.musicHold = 0;
+    if (A.speechHold >= 5.0) A.autoStudio = true;
+   } else {
+    A.mode = 'music';
+    A.speechLikelihood = 0.1;
+    A.musicHold += dt;
+    A.speechHold = 0;
+    if (A.musicHold >= 3.0) A.autoStudio = false;
+   }
+   A.isSpeech = A.autoStudio || isTalkStation;
+   A.mouthOpen = isTalkStation ? Math.max(0.1, Math.abs(Math.sin(t * 11)) * 0.85) : 0;
+
    const cycle = Math.floor(t / 16) % 4;
    A.section = cycle === 2 ? 'chorus' : cycle === 3 ? 'breakdown' : 'verse';
    A.solo = !A.isSpeech && Math.floor(t / 11) % 7 === 5 ? (Math.floor(t / 11) % 2 ? 'guitar' : 'drum') : null;

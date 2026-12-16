@@ -2,7 +2,7 @@ const g = $('c').getContext('2d'), ink = '#161123', cream = '#fff5d8', colors = 
 let band, beat = 0;
 let lastHit = -Infinity, average = 0, previous = 0, intervals = [], hit = 0, moves = [], fast = false, phase = 0, stamp = 0;
 let activeChoreo = null, nextChoreoAt = 16, recentMoveIds = [], shuffleCount = 0;
-let lastFrameMs = 0;
+let lastFrameMs = 0, studioBlend = 0;
 
 function shuffle() {
  shuffleCount++;
@@ -200,123 +200,151 @@ function frame(ms) {
   requestAnimationFrame(frame);
   return;
  }
+ const dtFrame = lastFrameMs ? Math.min(0.1, (ms - lastFrameMs) / 1000) : 0.016;
  lastFrameMs = ms;
 
  const t = ms / 1000;
  const m = $('mode').selectedIndex;
  const live = statusNow === 'playing';
- const dj = typeof current !== 'undefined' && current && /house|techno|dance|trance|electro/i.test(current.t) && !current.r;
  const detail = window.GLS_SETTINGS ? window.GLS_SETTINGS.effectiveDetail() : 'high';
  const effectsOn = st.stageEffects !== false;
- const intensityScale = st.motionIntensity !== undefined ? st.motionIntensity : 1.0;
+ const styleSpec = activeLineup && activeLineup.style ? activeLineup.style : null;
+ const styleMotion = styleSpec && styleSpec.motionScale ? styleSpec.motionScale : 1.0;
+ const intensityScale = (st.motionIntensity !== undefined ? st.motionIntensity : 1.0) * styleMotion;
 
  dance(t, live);
- const audio = window.GLS_AUDIO ? window.GLS_AUDIO.state : { beat, solo: null, intensity: 0.5, isSpeech: false, fast };
+ const audio = window.GLS_AUDIO ? window.GLS_AUDIO.state : { beat, solo: null, intensity: 0.5, isSpeech: false, autoStudio: false, fast };
  const e = beat;
 
- // Stage background & spotlights
- const bg = g.createLinearGradient(0, 0, 0, 410);
- bg.addColorStop(0, '#1c1738');
- bg.addColorStop(1, m ? '#814234' : dj ? '#0c7379' : '#863765');
- box(0, 0, 900, 430, bg);
+ // Smooth crossfade between Concert and Radio Studio (instant on manual Studio select, smooth fade on auto)
+ const wantStudio = m === 1 ? 1 : (m === 0 && live && st.autoStudio !== false && audio.autoStudio) ? 1 : 0;
+ if (m === 1) studioBlend = 1;
+ else if (m === 2) studioBlend = 0;
+ else studioBlend += (wantStudio - studioBlend) * Math.min(1, dtFrame * 2.5);
 
- if (effectsOn && detail !== 'low') {
-  for (let i = 0; i < 5; i++) {
-   const x = i * 188 + 75, b = x + 155 * Math.sin(t * 0.85 + i);
-   g.globalAlpha = 0.14 + e * 0.18;
-   path([x - 9, 15, x + 9, 15, b + 142, 375, b - 142, 375], colors[i]);
-   g.globalAlpha = 1;
-   oval(x, 14, 18, 8, cream);
+ if (m === 0 && studioBlend < 0.98) {
+  // Style-aware Stage background & spotlights
+  const dj = typeof current !== 'undefined' && current && /house|techno|dance|trance|electro/i.test(current.t) && !current.r;
+  const topCol = styleSpec ? styleSpec.bgTop : '#1c1738';
+  const botCol = styleSpec ? styleSpec.bgBot : (dj ? '#0c7379' : '#863765');
+  if (detail === 'low') {
+   box(0, 0, 900, 430, botCol);
+  } else {
+   const bg = g.createLinearGradient(0, 0, 0, 410);
+   bg.addColorStop(0, topCol);
+   bg.addColorStop(1, botCol);
+   box(0, 0, 900, 430, bg);
+  }
+
+  if (effectsOn && detail !== 'low') {
+   for (let i = 0; i < 5; i++) {
+    const x = i * 188 + 75, b = x + 155 * Math.sin(t * 0.85 + i);
+    g.globalAlpha = 0.14 + e * 0.18;
+    path([x - 9, 15, x + 9, 15, b + 142, 375, b - 142, 375], colors[i]);
+    g.globalAlpha = 1;
+    oval(x, 14, 18, 8, cream);
+   }
+  }
+  box(0, 347, 900, 83, '#2c2039');
+  box(0, 371, 900, 5, '#c68675');
+  if (effectsOn && window.GLS_STYLES && styleSpec) {
+   window.GLS_STYLES.drawEffects(g, activeLineup.styleId, styleSpec, t, e, detail);
+  }
+
+  const tr = window.GLS_TRANSITION ? window.GLS_TRANSITION.update(t, (newRoster) => {
+   activeRoster = newRoster;
+  }) : { phase: 'live', dim: 0 };
+
+  const active = live;
+  if (active) {
+   surprise(t);
+   fanCue(t);
+   if (window.GLS_EVENTS) window.GLS_EVENTS.update(t, activeRoster, audio, st);
+   if (st.syncChoreo !== false && window.GLS_CHOREO) {
+    if (activeChoreo && t >= activeChoreo.end) activeChoreo = null;
+    if (!activeChoreo && t >= nextChoreoAt && tr.phase === 'live') {
+     const spec = window.GLS_CHOREO.pickChoreo(audio);
+     activeChoreo = { spec, start: t, end: t + spec.duration };
+     nextChoreoAt = t + 16 + Math.random() * 14;
+    }
+   }
+  }
+
+  if (activeRoster.length && window.GLS_SKELETON) {
+   const ordered = activeRoster.slice().sort((a, b) => a.slotY - b.slotY);
+   const dt = 0.016;
+   const poses = new Map();
+   for (let idx = 0; idx < activeRoster.length; idx++) {
+    const c = activeRoster[idx];
+    const pose = computeMemberPose(c, idx, activeRoster.length, t, e, active, audio, intensityScale, tr);
+    poses.set(c, pose);
+    if (pose.pelvisX > -2000) {
+     updateCharacterPhysics(c, c.slotX + (pose.pelvisX || 0), dt, t, pose);
+    }
+   }
+   resolveHorizontalCollisions(activeRoster);
+
+   for (const c of ordered) {
+    const pose = poses.get(c);
+    if (pose.pelvisX < -2000) continue;
+    const role = c.activeRole || c.role;
+    const isSoloFocus = effectsOn && active && ((audio.solo === 'guitar' && role.includes('guitar')) || (audio.solo === 'drum' && role === 'drums'));
+    if (isSoloFocus && detail !== 'low') {
+     g.save();
+     g.globalAlpha = 0.22 + e * 0.12;
+     path([c.x - 14, 0, c.x + 14, 0, c.x + 95, 375, c.x - 95, 375], '#fff5d8');
+     g.restore();
+    }
+    const drawPose = Object.assign({}, pose, { pelvisX: 0 });
+    window.GLS_SKELETON.drawCharacter(g, c, drawPose, t, e, detail);
+   }
+   if (window.GLS_TRANSITION) window.GLS_TRANSITION.drawRoadies(g, tr);
+  } else {
+   musician(570, 216, 2, 'drum', t, e); musician(164, 255, 0, 'guitar', t, e); musician(733, 252, 3, 'guitar', t, e); musician(363, 263, 1, 'mic', t, e);
+  }
+
+  if (tr.dim > 0) {
+   g.save();
+   g.globalAlpha = tr.dim;
+   box(0, 0, 900, 430, '#080812');
+   g.restore();
+  }
+
+  if (live) {
+   crossing(t);
+   crowdSurf(t);
+   if (window.GLS_EVENTS) window.GLS_EVENTS.drawOverlay(g, t, activeRoster);
+  }
+
+  const crowdCount = detail === 'low' ? 14 : 32;
+  const step = 960 / crowdCount;
+  for (let i = 0; i < crowdCount; i++) {
+   const x = i * step, y = 419 + 13 * Math.sin(i * 17 + t * 4) - e * 10;
+   if (i % 4 === 0 && detail !== 'low') path([x, y, x - 13, y - 44 - e * 19], ink, 12);
+   oval(x, y, 22, 26, ink);
+   box(x - 20, y, 40, 46, ink);
   }
  }
- box(0, 347, 900, 83, '#2c2039');
- box(0, 371, 900, 5, '#c68675');
 
- const tr = window.GLS_TRANSITION ? window.GLS_TRANSITION.update(t, (newRoster) => {
-  activeRoster = newRoster;
- }) : { phase: 'live', dim: 0 };
-
- const active = !m && live;
- if (active) {
-  surprise(t);
-  fanCue(t);
-  if (window.GLS_EVENTS) window.GLS_EVENTS.update(t, activeRoster, audio, st);
-  if (st.syncChoreo !== false && window.GLS_CHOREO) {
-   if (activeChoreo && t >= activeChoreo.end) activeChoreo = null;
-   if (!activeChoreo && t >= nextChoreoAt && tr.phase === 'live') {
-    const spec = window.GLS_CHOREO.pickChoreo(audio);
-    activeChoreo = { spec, start: t, end: t + spec.duration };
-    nextChoreoAt = t + 16 + Math.random() * 14;
-   }
-  }
- }
-
- if (!m && activeRoster.length && window.GLS_SKELETON) {
-  // Draw backline first, then frontline for proper depth ordering
-  const ordered = activeRoster.slice().sort((a, b) => a.slotY - b.slotY);
-  const dt = 0.016;
-  const poses = new Map();
-  for (let idx = 0; idx < activeRoster.length; idx++) {
-   const c = activeRoster[idx];
-   const pose = computeMemberPose(c, idx, activeRoster.length, t, e, active, audio, intensityScale, tr);
-   poses.set(c, pose);
-   if (pose.pelvisX > -2000) {
-    updateCharacterPhysics(c, c.slotX + (pose.pelvisX || 0), dt, t, pose);
-   }
-  }
-  resolveHorizontalCollisions(activeRoster);
-
-  for (const c of ordered) {
-   const pose = poses.get(c);
-   if (pose.pelvisX < -2000) continue;
-   // Spotlight focus during guitar or drum solo
-   const role = c.activeRole || c.role;
-   const isSoloFocus = effectsOn && active && ((audio.solo === 'guitar' && role.includes('guitar')) || (audio.solo === 'drum' && role === 'drums'));
-   if (isSoloFocus && detail !== 'low') {
-    g.save();
-    g.globalAlpha = 0.22 + e * 0.12;
-    path([c.x - 14, 0, c.x + 14, 0, c.x + 95, 375, c.x - 95, 375], '#fff5d8');
-    g.restore();
-   }
-   const drawPose = Object.assign({}, pose, { pelvisX: 0 });
-   window.GLS_SKELETON.drawCharacter(g, c, drawPose, t, e, detail);
-  }
-  if (window.GLS_TRANSITION) window.GLS_TRANSITION.drawRoadies(g, tr);
- } else if (!m) {
-  musician(570, 216, 2, 'drum', t, e); musician(164, 255, 0, 'guitar', t, e); musician(733, 252, 3, 'guitar', t, e); musician(363, 263, 1, 'mic', t, e);
- } else {
-  musician(335, 231, 1, m === 2 ? 'rest' : 'mic', t, m === 2 ? 0 : e);
-  musician(565, 231, 3, m === 2 ? 'rest' : 'desk', t, m === 2 ? 0 : e);
+ if (m === 2) {
+  const bg = g.createLinearGradient(0, 0, 0, 410);
+  bg.addColorStop(0, '#1c1738'); bg.addColorStop(1, '#814234');
+  box(0, 0, 900, 430, bg);
+  box(0, 347, 900, 83, '#2c2039'); box(0, 371, 900, 5, '#c68675');
+  musician(335, 231, 1, 'rest', t, 0);
+  musician(565, 231, 3, 'rest', t, 0);
   box(145, 285, 610, 105, ink);
   for (let i = 0; i < 33; i++) {
    const h = 7 + e * 52 * Math.abs(Math.sin(t * 3 + i));
    box(185 + i * 16, 372 - h, 10, h, colors[i % 5]);
   }
-  if (m === 2) for (const x of [271, 633]) { oval(x + 21, 265, 14, 12, cream); oval(x + 21, 265, 8, 6, ink); box(x - 20, 244, 40, 41, cream); }
- }
-
- if (tr.dim > 0) {
+  for (const x of [271, 633]) { oval(x + 21, 265, 14, 12, cream); oval(x + 21, 265, 8, 6, ink); box(x - 20, 244, 40, 41, cream); }
+ } else if (studioBlend > 0.02 && window.GLS_STUDIO) {
   g.save();
-  g.globalAlpha = tr.dim;
-  box(0, 0, 900, 430, '#080812');
+  g.globalAlpha = Math.min(1, studioBlend);
+  const stName = (typeof current !== 'undefined' && current ? current.n : 'Helyi zene');
+  window.GLS_STUDIO.draw(g, t, audio, stName, detail, (st.humorLevel !== undefined ? st.humorLevel : 1) > 0.05);
   g.restore();
- }
-
- if (!m && live) {
-  crossing(t);
-  crowdSurf(t);
-  if (window.GLS_EVENTS) window.GLS_EVENTS.drawOverlay(g, t, activeRoster);
- }
-
- if (!m) {
-  const crowdCount = detail === 'low' ? 18 : 32;
-  const step = 960 / crowdCount;
-  for (let i = 0; i < crowdCount; i++) {
-   const x = i * step, y = 419 + 13 * Math.sin(i * 17 + t * 4) - e * 10;
-   if (i % 4 === 0) path([x, y, x - 13, y - 44 - e * 19], ink, 12);
-   oval(x, y, 22, 26, ink);
-   box(x - 20, y, 40, 46, ink);
-  }
  }
 
  marquee(t);

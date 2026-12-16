@@ -15,11 +15,19 @@
   keytar: { label: 'Keytaros', tier: 'front', group: 'keys', inst: 'keytar' },
   dj: { label: 'DJ', tier: 'back', group: 'dj', inst: 'dj' },
   violin: { label: 'Hegedűs', tier: 'front', group: 'strings', inst: 'violin' },
+  viola: { label: 'Brácsás', tier: 'front', group: 'strings', inst: 'viola' },
   cello: { label: 'Csellós', tier: 'back', group: 'strings', inst: 'cello' },
+  upright_bass: { label: 'Nagybőgős', tier: 'front', group: 'bass', inst: 'upright_bass' },
+  cimbalom: { label: 'Cimbalmos', tier: 'back', group: 'folk', inst: 'cimbalom' },
+  banjo: { label: 'Bendzsós', tier: 'front', group: 'guitar', inst: 'banjo' },
+  harmonica: { label: 'Szájharmonikás', tier: 'front', group: 'wind', inst: 'harmonica' },
   sax: { label: 'Szaxofonos', tier: 'front', group: 'wind', inst: 'sax' },
   trumpet: { label: 'Trombitás', tier: 'back', group: 'wind', inst: 'trumpet' },
   trombone: { label: 'Harsonás', tier: 'back', group: 'wind', inst: 'trombone' },
   accordion: { label: 'Harmonikaszólista', tier: 'front', group: 'folk', inst: 'accordion' },
+  conductor: { label: 'Karmester', tier: 'front', group: 'vocal', inst: 'conductor' },
+  dancer: { label: 'Táncos', tier: 'front', group: 'vocal', inst: 'dancer' },
+  mc: { label: 'MC', tier: 'front', group: 'vocal', inst: 'mc' },
   backing_vocals: { label: 'Vokalista', tier: 'back', group: 'vocal', inst: 'mic' }
  };
 
@@ -174,13 +182,20 @@
   const text = (m.i || []).join(' ').toLowerCase();
   const nonBass = text.replace(/\b(?:bass guitar|electric bass|double bass|upright bass|bass drum)\b/g, '');
   const out = [];
-  if (/vocal|singer|rapper/.test(text) && /guitar/.test(nonBass)) out.push('guitar_vocals');
+  if (/vocal|singer|rapper|mc/.test(text) && /guitar/.test(nonBass)) out.push('guitar_vocals');
   else if (/vocal|singer/.test(text) && /bass/.test(text)) out.push('bass_vocals');
-  else if (/lead vocal|vocal|singer|rapper/.test(text)) out.push('lead_vocals');
+  else if (/rapper|\bmc\b/.test(text)) out.push('mc');
+  else if (/lead vocal|vocal|singer/.test(text)) out.push('lead_vocals');
+  if (/banjo/.test(text)) out.push('banjo');
+  if (/harmonica/.test(text)) out.push('harmonica');
+  if (/cimbalom/.test(text)) out.push('cimbalom');
+  if (/viola/.test(text)) out.push('viola');
+  if (/conductor/.test(text)) out.push('conductor');
+  if (/double bass|upright bass/.test(text)) out.push('upright_bass');
   if (/acoustic/.test(nonBass)) out.push('acoustic_guitar');
   if (/rhythm/.test(nonBass)) out.push('rhythm_guitar');
   if (/guitar/.test(nonBass)) out.push('lead_guitar');
-  if (/bass/.test(text) && !/drum/.test(text)) out.push('bass');
+  if (/bass/.test(text) && !/drum|double bass|upright bass/.test(text)) out.push('bass');
   if (/drum|membranophone/.test(text)) out.push('drums');
   if (/percussion|conga|bongo/.test(text)) out.push('percussion');
   if (/piano/.test(text)) out.push('piano');
@@ -260,9 +275,12 @@
   return list;
  }
 
- function buildGenreFallbackLineup(stationTags, seedStr) {
-  const genres = stationTags ? stationTags.split(/[\s,]+/).filter(Boolean) : ['rock'];
-  const roles = inferRoleFromGenres(genres, 'group');
+ function buildStyleLineup(styleObj) {
+  const spec = styleObj.spec;
+  let roles = (spec.lineup || ['lead_vocals', 'lead_guitar', 'bass', 'drums']).slice();
+  if (spec.singleChance && Math.random() < spec.singleChance) {
+   roles = [roles[0]];
+  }
   return roles.slice(0, 12).map((r, i) => ({
    name: `Zenész ${i + 1}`,
    primaryRole: r,
@@ -271,46 +289,45 @@
   }));
  }
 
- function resolveLineup(parsed, station, settings) {
+ function resolveLineup(parsed, station, settings, audio) {
   const st = settings || (window.GLS_SETTINGS ? window.GLS_SETTINGS.state : {});
   const auto = st.autoBand !== false;
   const real = st.realLineup !== false;
   const rand = Boolean(st.randomBand);
   const era = st.eraAccurate !== false;
+  const audioState = audio || (window.GLS_AUDIO ? window.GLS_AUDIO.state : null);
 
-  if (rand || !auto || !parsed || !parsed.artist) {
-   const allPresets = [
-    ['lead_vocals', 'lead_guitar', 'rhythm_guitar', 'bass', 'drums'],
-    ['guitar_vocals', 'bass', 'drums'],
-    ['lead_vocals', 'lead_guitar', 'keyboards', 'bass', 'drums'],
-    ['lead_vocals', 'lead_guitar', 'rhythm_guitar', 'acoustic_guitar', 'bass', 'drums'],
-    ['dj', 'synth', 'lead_vocals', 'percussion'],
-    ['lead_vocals', 'sax', 'trumpet', 'trombone', 'piano', 'bass', 'drums'],
-    ['lead_vocals', 'violin', 'accordion', 'acoustic_guitar', 'bass', 'drums'],
-    ['guitar_vocals', 'drums']
-   ];
-   const chosen = rand
-    ? allPresets[Math.floor(Math.random() * allPresets.length)]
-    : buildGenreFallbackLineup(station ? station.t : '', parsed ? parsed.title : '').map(x => x.primaryRole);
+  const hit = (!rand && auto && parsed && parsed.artist) ? findArtist(parsed.artist) : null;
+  const styleObj = window.GLS_STYLES
+   ? window.GLS_STYLES.resolveStyle(parsed, hit, audioState, station)
+   : { id: 'hard_rock', spec: { label: 'Hard Rock', lineup: ['lead_vocals', 'lead_guitar', 'bass', 'drums'] } };
+
+  if (rand) {
+   const styleKeys = window.GLS_STYLES ? Object.keys(window.GLS_STYLES.STYLES) : ['hard_rock'];
+   const rk = styleKeys[Math.floor(Math.random() * styleKeys.length)];
+   const rStyle = window.GLS_STYLES ? { id: rk, spec: window.GLS_STYLES.STYLES[rk] } : styleObj;
    return {
     artistName: (parsed && parsed.artist) || (station && station.n) || 'Giraffe Band',
     matched: null,
-    source: 'genre',
-    members: chosen.map((r, i) => ({ name: `Zenész ${i + 1}`, primaryRole: r, roles: [r], altRoles: [] }))
+    source: 'random-style',
+    styleId: rStyle.id,
+    style: rStyle.spec,
+    members: buildStyleLineup(rStyle)
    };
   }
 
-  const hit = findArtist(parsed.artist);
-  if (!hit) {
-   if (lastPendingLookup !== parsed.artist && window.Native && window.Native.lookupArtist) {
+  if (!auto || !parsed || !parsed.artist || !hit) {
+   if (auto && parsed && parsed.artist && !hit && lastPendingLookup !== parsed.artist && window.Native && window.Native.lookupArtist) {
     lastPendingLookup = parsed.artist;
     window.Native.lookupArtist(parsed.artist);
    }
    return {
-    artistName: parsed.artist,
+    artistName: (parsed && parsed.artist) || (station && station.n) || 'Giraffe Band',
     matched: null,
-    source: 'genre-unknown',
-    members: buildGenreFallbackLineup(station ? station.t : '', parsed.artist)
+    source: hit ? 'db' : 'style-fallback',
+    styleId: styleObj.id,
+    style: styleObj.spec,
+    members: buildStyleLineup(styleObj)
    };
   }
 
@@ -321,13 +338,15 @@
      artistName: hit.n,
      matched: hit,
      source: (hit.src || ['db']).join('+'),
+     styleId: styleObj.id,
+     style: styleObj.spec,
      members: eraList
     };
    }
   }
 
-  // Known artist without pre-fetched members: use target count k or genre lineup
-  const inferred = inferRoleFromGenres(hit.g && hit.g.length ? hit.g : [station ? station.t : 'rock'], hit.t);
+  // Known artist without pre-fetched members: use style lineup scaled to target count k
+  const inferred = styleObj.spec.lineup || inferRoleFromGenres(hit.g && hit.g.length ? hit.g : [station ? station.t : 'rock'], hit.t);
   let targetCount = hit.k ? Math.max(1, Math.min(12, hit.k)) : inferred.length;
   const members = [];
   for (let i = 0; i < targetCount; i++) {
@@ -342,6 +361,8 @@
    artistName: hit.n,
    matched: hit,
    source: (hit.src || ['db']).join('+'),
+   styleId: styleObj.id,
+   style: styleObj.spec,
    members
   };
  }

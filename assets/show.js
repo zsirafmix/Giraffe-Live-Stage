@@ -5,8 +5,9 @@ function applyBandLineup(rawTitle, id3Meta) {
  if (!window.GLS_BANDS || !window.GLS_CHARS) return;
  const parsed = window.GLS_BANDS.parseTrackInfo(rawTitle, id3Meta);
  currentTrack = parsed;
- const lineup = window.GLS_BANDS.resolveLineup(parsed, typeof current !== 'undefined' ? current : null);
- const key = (lineup.matched ? lineup.matched.n : lineup.artistName || '') + '|' + lineup.members.map(m => m.primaryRole).join(',');
+ const audioState = window.GLS_AUDIO ? window.GLS_AUDIO.state : null;
+ const lineup = window.GLS_BANDS.resolveLineup(parsed, typeof current !== 'undefined' ? current : null, null, audioState);
+ const key = (lineup.matched ? lineup.matched.n : lineup.artistName || '') + '|' + (lineup.styleId || '') + '|' + lineup.members.map(m => m.primaryRole).join(',');
  const newRoster = window.GLS_CHARS.buildRoster(lineup, 0);
  activeLineup = lineup;
 
@@ -51,9 +52,13 @@ function marquee(t) {
  const track = typeof current !== 'undefined' && current
   ? (title || (statusNow === 'playing' ? 'Élő adás' : $('statusText').textContent))
   : $('titleText').textContent;
- const badge = activeLineup && activeLineup.matched
-  ? ` · ${activeLineup.artistName} (${activeRoster.length} fő)`
-  : (activeRoster.length ? ` · ${activeRoster.length} fő` : '');
+ const styleLabel = activeLineup && activeLineup.style ? activeLineup.style.label : '';
+ const inStudio = typeof studioBlend !== 'undefined' && studioBlend >= 0.5;
+ const badge = inStudio
+  ? ' · STÚDIÓ'
+  : activeLineup && activeLineup.matched
+   ? ` · ${activeLineup.artistName} (${activeRoster.length} fő · ${styleLabel})`
+   : (activeRoster.length ? ` · ${styleLabel} (${activeRoster.length} fő)` : '');
 
  g.save();
  g.beginPath();

@@ -335,6 +335,34 @@
    for (let i = 18; i < 64; i++) sum += fftBuf[i] * fftBuf[i];
    return Math.round(Math.sqrt(sum) * 0.1);
   },
+  rms() {
+   if (!analyser || !activeAudio || activeAudio.paused) return 0;
+   analyser.getByteTimeDomainData(waveBuf);
+   let sq = 0;
+   for (let i = 0; i < waveBuf.length; i++) {
+    const s = waveBuf[i] - 128;
+    sq += s * s;
+   }
+   return Math.round(Math.sqrt(sq / waveBuf.length));
+  },
+  zcr() {
+   if (!analyser || !activeAudio || activeAudio.paused) return 0;
+   analyser.getByteTimeDomainData(waveBuf);
+   let cross = 0, prev = waveBuf[0] - 128;
+   for (let i = 1; i < waveBuf.length; i++) {
+    const s = waveBuf[i] - 128;
+    if ((s >= 0 && prev < 0) || (s < 0 && prev >= 0)) cross++;
+    prev = s;
+   }
+   return Math.round((cross * 1000) / Math.max(1, waveBuf.length - 1));
+  },
+  vocal() {
+   if (!analyser || !activeAudio || activeAudio.paused) return 0;
+   analyser.getByteFrequencyData(fftBuf);
+   let sum = 0;
+   for (let i = 3; i < 16; i++) sum += fftBuf[i] * fftBuf[i];
+   return Math.round(Math.sqrt(sum) * 0.16);
+  },
   cachedBands() {
    try { return localStorage.getItem('gls_remote_bands') || ''; } catch (e) { return ''; }
   },

@@ -5,6 +5,8 @@
   realLineup: true,
   randomBand: false,
   eraAccurate: true,
+  autoStudio: true,
+  projectorMode: false,
   motionIntensity: 1.0,
   humorLevel: 1.0,
   animalFreq: 1.0,
@@ -60,7 +62,9 @@
      <label><input type="checkbox" data-k="eraAccurate"> Korhű zenekari felállás</label>
      <label><input type="checkbox" data-k="randomBand"> Véletlenszerű zenekar</label>
      <label><input type="checkbox" data-k="syncChoreo"> Szinkronizált koreográfiák</label>
+     <label><input type="checkbox" data-k="autoStudio"> Automatikus stúdióváltás (beszéd)</label>
      <label><input type="checkbox" data-k="stageEffects"> Színpadi effektek</label>
+     <label><input type="checkbox" data-k="projectorMode"> Projektor mód (Wanbo Dali 1)</label>
      <label><input type="checkbox" data-k="batterySaver"> Energiatakarékos mód</label>
      <label class="range"><span>Mozgás intenzitása</span><input type="range" min="0.3" max="1.8" step="0.1" data-k="motionIntensity"></label>
      <label class="range"><span>Humor szintje</span><input type="range" min="0" max="2" step="0.2" data-k="humorLevel"></label>
@@ -122,10 +126,10 @@
   save,
   toggle: togglePanel,
   effectiveFps() {
-   return state.batterySaver ? 30 : (state.fpsMode || 60);
+   return (state.batterySaver || state.projectorMode) ? 30 : (state.fpsMode || 60);
   },
   effectiveDetail() {
-   return state.batterySaver ? 'low' : (state.gfxDetail || 'high');
+   return (state.batterySaver || state.projectorMode) ? 'low' : (state.gfxDetail || 'high');
   }
  };
 })();

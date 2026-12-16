@@ -12,22 +12,36 @@ public class Main extends Activity {
  static final int IMMERSIVE=View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|
  View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|
  View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
- WebView w; MediaPlayer p; Visualizer v; volatile int level,bass,mid,high; boolean full; AudioManager am; Handler h=new Handler(Looper.getMainLooper());
+ WebView w; MediaPlayer p; Visualizer v; volatile int level,bass,mid,high,rms,zcrRate,vocal; boolean full; AudioManager am; Handler h=new Handler(Looper.getMainLooper());
  AudioManager.OnAudioFocusChangeListener focus=x->{if(x<0) runOnUiThread(()->stop());};
  void js(String s){if(w!=null)w.evaluateJavascript(s,null);}
- void release(){if(refresh!=null){h.removeCallbacks(refresh);refresh=null;}if(v!=null){v.release();v=null;}bass=mid=high=level=0;if(p!=null){p.release();p=null;}}
+ void release(){if(refresh!=null){h.removeCallbacks(refresh);refresh=null;}if(v!=null){v.release();v=null;}bass=mid=high=level=rms=zcrRate=vocal=0;if(p!=null){p.release();p=null;}}
  void stop(){release();am.abandonAudioFocus(focus);js("state('idle')");}
  void visual(){
  if(p==null||v!=null||checkSelfPermission("android.permission.RECORD_AUDIO")!=0)return;
  try{v=new Visualizer(p.getAudioSessionId());v.setCaptureSize(Visualizer.getCaptureSizeRange()[1]);
  int result=v.setDataCaptureListener(new Visualizer.OnDataCaptureListener(){
- public void onWaveFormDataCapture(Visualizer a,byte[] b,int r){int max=0;for(byte z:b)max=Math.max(max,Math.abs((z&255)-128));level=max;}
+ public void onWaveFormDataCapture(Visualizer a,byte[] b,int r){
+  int max=0,cross=0; long sq=0; int prev=0;
+  for(int i=0;i<b.length;i++){
+   int s=(b[i]&255)-128;
+   int abs=Math.abs(s);
+   if(abs>max)max=abs;
+   sq+=s*s;
+   if(i>0&&((s>=0&&prev<0)||(s<0&&prev>=0)))cross++;
+   prev=s;
+  }
+  level=max;
+  rms=b.length>0?(int)Math.sqrt(sq/(double)b.length):0;
+  zcrRate=b.length>1?(cross*1000)/(b.length-1):0;
+ }
  public void onFftDataCapture(Visualizer a,byte[] b,int r){
- int sum=0,msum=0,hsum=0;
+ int sum=0,msum=0,hsum=0,vsum=0;
  for(int k=2;k<Math.min(10,b.length);k++)sum+=b[k]*b[k];
+ for(int k=6;k<Math.min(28,b.length);k++)vsum+=b[k]*b[k];
  for(int k=10;k<Math.min(44,b.length);k++)msum+=b[k]*b[k];
  for(int k=44;k<Math.min(128,b.length);k++)hsum+=b[k]*b[k];
- bass=(int)Math.sqrt(sum);mid=(int)Math.sqrt(msum);high=(int)Math.sqrt(hsum);
+ bass=(int)Math.sqrt(sum);mid=(int)Math.sqrt(msum);high=(int)Math.sqrt(hsum);vocal=(int)Math.sqrt(vsum);
  }
  },Math.min(20000,Visualizer.getMaxCaptureRate()),true,true);if(result!=0||v.setEnabled(true)!=0)throw new IllegalStateException();js("sync(true)");}catch(Exception e){js("sync(false)");}}
  Runnable refresh;
@@ -73,6 +87,9 @@ public class Main extends Activity {
  @JavascriptInterface public int low(){return bass;}
  @JavascriptInterface public int mids(){return mid;}
  @JavascriptInterface public int highs(){return high;}
+ @JavascriptInterface public int rms(){return rms;}
+ @JavascriptInterface public int zcr(){return zcrRate;}
+ @JavascriptInterface public int vocal(){return vocal;}
  @JavascriptInterface public void screen(boolean show){runOnUiThread(()->concert(show));}
  @JavascriptInterface public void stream(String u){if(u.matches("https?://.+"))runOnUiThread(()->play(u));}
  @JavascriptInterface public void end(){runOnUiThread(()->stop());}

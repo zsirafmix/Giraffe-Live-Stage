@@ -1,13 +1,13 @@
 (() => {
- const ALL_GUITAR = ['lead_guitar', 'rhythm_guitar', 'guitar_vocals', 'acoustic_guitar'];
- const ALL_BASS = ['bass', 'bass_vocals'];
+ const ALL_GUITAR = ['lead_guitar', 'rhythm_guitar', 'guitar_vocals', 'acoustic_guitar', 'banjo'];
+ const ALL_BASS = ['bass', 'bass_vocals', 'upright_bass'];
  const ALL_FRET = [...ALL_GUITAR, ...ALL_BASS];
- const ALL_VOCAL = ['lead_vocals', 'backing_vocals', 'guitar_vocals', 'bass_vocals'];
- const ALL_DRUM = ['drums', 'percussion'];
+ const ALL_VOCAL = ['lead_vocals', 'backing_vocals', 'guitar_vocals', 'bass_vocals', 'mc', 'dancer'];
+ const ALL_DRUM = ['drums', 'percussion', 'cimbalom'];
  const ALL_KEYS = ['keyboards', 'piano', 'synth', 'keytar'];
- const ALL_WIND = ['sax', 'trumpet', 'trombone'];
- const ALL_STRINGS = ['violin', 'cello'];
- const ALL_MOBILE = [...ALL_FRET, ...ALL_VOCAL, 'keytar', 'violin', 'sax', 'trumpet', 'trombone', 'accordion'];
+ const ALL_WIND = ['sax', 'trumpet', 'trombone', 'harmonica'];
+ const ALL_STRINGS = ['violin', 'viola', 'cello'];
+ const ALL_MOBILE = [...ALL_FRET, ...ALL_VOCAL, 'keytar', 'violin', 'viola', 'sax', 'trumpet', 'trombone', 'harmonica', 'accordion', 'conductor'];
  const ALL_ROLES = Object.keys((window.GLS_BANDS && window.GLS_BANDS.ROLES) || {
   lead_vocals: 1, guitar_vocals: 1, bass_vocals: 1, lead_guitar: 1, rhythm_guitar: 1,
   acoustic_guitar: 1, bass: 1, drums: 1, percussion: 1, keyboards: 1, piano: 1, synth: 1,

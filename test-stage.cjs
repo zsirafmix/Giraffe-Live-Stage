@@ -80,6 +80,67 @@ const fs = require('node:fs');
    const modalOpen = document.getElementById('settingsModal').classList.contains('open');
    GLS_SETTINGS.toggle(false);
 
+   // Verify all 24 styles render cleanly with distinct rosters & stage effects
+   const styleKeys = Object.keys(GLS_STYLES.STYLES);
+   const styleRendered = [];
+   for (const sk of styleKeys) {
+    const spec = GLS_STYLES.STYLES[sk];
+    const r = GLS_CHARS.buildRoster({ artistName: 'StyleTest_' + sk, styleId: sk, style: spec, members: spec.lineup.map((role, idx) => ({ name: 'Artist ' + idx, primaryRole: role, roles: [role], altRoles: [] })) }, 0);
+    GLS_STYLES.drawEffects(g, sk, spec, 1.2, 0.5, 'high');
+    if (r.length > 0) GLS_SKELETON.drawCharacter(g, r[0], { lFoot: { x: -24, y: 96 }, rFoot: { x: 24, y: 96 } }, 1.2, 0.5, 'high');
+    styleRendered.push(r.length > 0);
+   }
+
+   // Verify Studio rendering + Speech (5s -> Studio) & Music (3s -> Concert) hysteresis
+   GLS_AUDIO.reset();
+   sync(true);
+   // 5.2s simulated speech (high vocal/rms modulation + high ZCR variance + weak bass + no beat)
+   for (let i = 0; i < 110; i++) {
+    const t = i * 0.05;
+    const burst = Math.sin(t * 24) > -0.2 ? 1 : 0.15;
+    Native.energy = () => Math.round(42 * burst);
+    Native.low = () => 6;
+    Native.mids = () => Math.round(40 * burst);
+    Native.highs = () => Math.round(28 * burst);
+    Native.rms = () => Math.round(18 * burst);
+    Native.zcr = () => (i % 3 === 0 ? 320 : 120);
+    Native.vocal = () => Math.round(48 * burst);
+    GLS_AUDIO.update(t, true, true, { t: 'pop' });
+   }
+   const switchedToStudio = GLS_AUDIO.state.autoStudio === true;
+
+   // Short 0.6s silence pause should NOT revert studio
+   for (let i = 110; i < 122; i++) {
+    const t = i * 0.05;
+    Native.energy = () => 0; Native.low = () => 0; Native.rms = () => 0; Native.vocal = () => 0;
+    GLS_AUDIO.update(t, true, true, { t: 'pop' });
+   }
+   const stayedAfterShortPause = GLS_AUDIO.state.autoStudio === true;
+
+   // 3.8s continuous rhythmic music (regular beats every 0.4s + strong bass) -> returns to concert
+   for (let i = 122; i < 200; i++) {
+    const t = i * 0.05;
+    const isBeat = i % 8 === 0;
+    Native.energy = () => isBeat ? 95 : 52;
+    Native.low = () => isBeat ? 58 : 34;
+    Native.mids = () => 30;
+    Native.highs = () => 26;
+    Native.rms = () => 38;
+    Native.zcr = () => 140;
+    Native.vocal = () => 20;
+    GLS_AUDIO.update(t, true, true, { t: 'rock' });
+   }
+   const returnedToConcert = GLS_AUDIO.state.autoStudio === false;
+
+   // Render radio studio cleanly
+   GLS_STUDIO.draw(g, 2.5, GLS_AUDIO.state, 'Rock FM 103.9', 'high', true);
+
+   // Verify projectorMode (Wanbo Dali 1 optimization)
+   GLS_SETTINGS.state.projectorMode = true;
+   const projFps = GLS_SETTINGS.effectiveFps();
+   const projDetail = GLS_SETTINGS.effectiveDetail();
+   GLS_SETTINGS.state.projectorMode = false;
+
    return {
     roleCount,
     moveCount,
@@ -87,6 +148,13 @@ const fs = require('node:fs');
     choreoCount,
     eventCount,
     animalCount,
+    styleCount: styleKeys.length,
+    allStylesRendered: styleRendered.every(Boolean),
+    switchedToStudio,
+    stayedAfterShortPause,
+    returnedToConcert,
+    projFps,
+    projDetail,
     dbStats,
     p1,
     p2,
@@ -106,6 +174,13 @@ const fs = require('node:fs');
   assert.equal(audit.choreoCount >= 30, true, 'Need >= 30 choreos');
   assert.equal(audit.eventCount >= 100, true, 'Need >= 100 events');
   assert.equal(audit.animalCount >= 20, true, 'Need >= 20 animals');
+  assert.equal(audit.styleCount >= 24, true, 'Need all 24 styles');
+  assert.equal(audit.allStylesRendered, true);
+  assert.equal(audit.switchedToStudio, true, 'Should switch to studio after 5s speech');
+  assert.equal(audit.stayedAfterShortPause, true, 'Short pause must not reset studio');
+  assert.equal(audit.returnedToConcert, true, 'Should return to concert after 3s music');
+  assert.equal(audit.projFps, 30);
+  assert.equal(audit.projDetail, 'low');
   assert.equal(audit.p1.artist, 'Tankcsapda');
   assert.equal(audit.p1.year, 1999);
   assert.equal(audit.p2.artist, 'Omega');
