@@ -2,6 +2,15 @@
 
 [← Kezdőlap](README.md)
 
+## 0.1.4 • versionCode 5
+
+- Automatikus valós idejű beszéd-, ének-, zene-, reklám- és csendfelismerés (5 mp beszéd után rádióstúdió, 3 mp zene után koncert).
+- Teljesen animált rádióstúdió `GIRAFFE LIVE STAGE RADIO` neonfelirattal, két műsorvezetővel, kávézással, VU-mérőkkel, órával és `ON AIR` lámpával.
+- 24 zenei stílus (Heavy/Thrash/Black metal, Hard rock, Punk, Grunge, Rock and roll, Blues, Jazz, Country, Reggae, Pop, Disco, Hip-Hop, Techno, Trance, DnB, Synthpop, Klasszikus, Magyar népzene, Mulatós, Latin, Ska, Akusztikus), vegyes nemű zenészek és új hangszerek.
+- 7 809 fős ellenőrzött zenekari adatbázis (1 728 magyar), ID3-olvasó, GitHub-frissítés újratelepítés nélkül.
+- Csontvázas 2-csontos IK animáció, 315 egyedi mozgás, 32 közös koreográfia, 105 humoros esemény, előadóváltási átmenet és Wanbo Dali 1 projektor mód.
+- Párhuzamos webes kiadás (GitHub Pages).
+
 ## 0.1.3 • versionCode 4
 
 - Indításkori és kézi Google Drive-frissítéskeresés, APK-ellenőrzés és Android-telepítő.

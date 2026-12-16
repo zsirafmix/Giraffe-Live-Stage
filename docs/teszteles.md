@@ -25,6 +25,13 @@ Az előnézeti képek a tesztben beállított mintaadatokat mutatják. A teszt k
 - Aláíró tanúsítvány SHA-256 • `2fdcaaa8dbf167eec5dd58453e3d4ecbb6c0d85bec61e4e1271a1183b7e4d669`
 - classes.dex SHA-256 • `8befc0fbb15a5d90ea3c6abef2c8557cc6b8c56085443906dbc39c1f7abbb933`
 
+## 0.1.4+ kiadói aláírás (új kulcstár)
+
+A `0.1.3` eredeti aláíró kulcstárának jelszava elveszett, ezért a `0.1.4` kiadástól új tartós kiadói kulcs (`giraffe-release`) van használatban:
+
+- Aláíró tanúsítvány SHA-256 • `1db81a5522114d5c0eed3c72cff02741e94ac0789eb59cd2dacf7b8a70decdc6`
+- Megjegyzés: `0.1.3`-ról történő frissítéskor az aláírás-ellenőrzés miatt a korábbi `0.1.3` alkalmazást egyszer kézzel el kell távolítani; `0.1.4`-től felfelé a beépített Drive-frissítés újra közvetlenül működik.
+
 ## Készülékes ellenőrzés kiadás előtt
 
 - [ ] Tiszta telepítés, majd azonos aláírással frissítés előző verzióról. Kedvencek és saját adók maradjanak meg.
