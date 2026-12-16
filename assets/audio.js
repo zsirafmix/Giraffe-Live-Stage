@@ -174,30 +174,34 @@
     vocalHist.push(A.vocal); if (vocalHist.length > 28) vocalHist.shift();
    }
 
-   // Local acoustic speech vs singing vs music vs ad classifier (no cloud AI)
-   const bMean = avg(bassHist), vMean = avg(vocalHist), rMean = avg(rmsHist);
-   const rMod = stdDev(rmsHist) / (rMean + 0.04);     // Syllable pause/burst modulation (high in speech over 2s)
-   const zMod = stdDev(zcrHist);                      // Consonant/vowel alternation (high in speech)
-   const vRatio = vMean / (bMean + 0.06);             // Speech formant dominance over sub-bass/kick
-   const rhythmicBeats = A.intervals.length >= 3 && stdDev(A.intervals) < 0.065 && bMean > 0.22;
+   // Local acoustic speech vs singing vs music vs ad classifier (calibrated on live broadcast streams)
+   const bMean = avg(bassHist), vMean = avg(vocalHist), rMean = avg(rmsHist), hMean = avg(highHist), zMean = avg(zcrHist);
+   const rMod = stdDev(rmsHist) / (rMean + 0.03);     // RMS syllable burst modulation (speech ~0.45-0.8, music ~0.15-0.25)
+   const vMod = stdDev(vocalHist) / (vMean + 0.03);   // Vocal formant envelope modulation (speech ~0.4-0.7, music ~0.15-0.28)
+   const zRel = stdDev(zcrHist) / (zMean + 0.02);     // Consonant/vowel ZCR dynamics (speech ~0.9-1.5, music ~0.35-0.65)
+   const vRatio = vMean / (bMean + 0.06);             // Vocal vs sub-bass ratio
+   const rhythmicBeats = A.intervals.length >= 3 && stdDev(A.intervals) < 0.065 && bMean > 0.35;
    const crest = A.volume / (A.rms + 0.03);
 
    let sp = 0;
    // Speech indicators (works even with quiet background music bed)
-   if (vRatio > 1.3) sp += 0.34;
-   if (rMod > 0.2) sp += 0.28;
-   if (zMod > 0.04) sp += 0.22;
-   if (crest > 1.45 && bMean < 0.38) sp += 0.16;
-   if (!rhythmicBeats && A.vocal > 0.1) sp += 0.26;
+   if (rMod > 0.32) sp += 0.38;
+   else if (rMod > 0.22) sp += 0.18;
+   if (vMod > 0.32) sp += 0.30;
+   if (zRel > 0.80) sp += 0.26;
+   if (vRatio > 1.15) sp += 0.24;
+   if (zMean < 0.18 && hMean < 0.35 && rMod > 0.20) sp += 0.20;
+   if (crest > 1.45 && bMean < 0.68) sp += 0.12;
 
-   // Singing & Music indicators (prevents singing voice from triggering studio)
-   if (rhythmicBeats) sp -= 0.5;
-   if (bMean > 0.42 && vRatio < 1.35) sp -= 0.35;
-   if (rmsHist.length >= 16 && rMod < 0.15 && A.vocal > 0.2 && bMean > 0.25) sp -= 0.24;
-   if (A.fast && bMean > 0.3) sp -= 0.25;
+   // Singing & Music indicators (prevents singing voice or rock/EDM from triggering studio)
+   if (rhythmicBeats) sp -= 0.45;
+   if (bMean > 0.72 && rMod < 0.30) sp -= 0.35;
+   if (hMean > 0.48 && zMean > 0.24 && rMod < 0.32) sp -= 0.28; // Dense cymbals/guitars/hi-hats
+   if (rmsHist.length >= 14 && rMod < 0.22 && vMod < 0.25) sp -= 0.30; // Sustained music/singing floor
+   if (A.fast && bMean > 0.45) sp -= 0.22;
 
    const targetProb = Math.max(0, Math.min(1, sp));
-   const rate = targetProb < A.speechLikelihood ? 8.5 : 3.2;
+   const rate = targetProb < A.speechLikelihood ? 8.5 : 3.5;
    A.speechLikelihood += (targetProb - A.speechLikelihood) * (1 - Math.exp(-dt * rate));
 
    // Commercial heuristic: loud compressed rapid changes with speech over punchy bed
@@ -240,7 +244,7 @@
    else if (A.intensity > avgIntensity * 1.22 && A.intensity > 0.48) A.section = 'chorus';
    else A.section = 'verse';
 
-   const mMean = avg(midHist), hMean = avg(highHist);
+   const mMean = avg(midHist);
    if (A.isSpeech || A.isSilence) A.solo = null;
    else if (mMean > bMean * 1.45 && hMean > 0.25) A.solo = 'guitar';
    else if (bMean > 0.42 && hMean > 0.36 && mMean < bMean * 0.95) A.solo = 'drum';

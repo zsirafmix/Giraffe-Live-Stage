@@ -39,6 +39,9 @@
    ctx = new AC();
    analyser = ctx.createAnalyser();
    analyser.fftSize = 1024;
+   analyser.smoothingTimeConstant = 0.3;
+   analyser.minDecibels = -72;
+   analyser.maxDecibels = -10;
    source = ctx.createMediaElementSource(corsAudio);
    source.connect(analyser);
    analyser.connect(ctx.destination);
@@ -317,24 +320,24 @@
   low() {
    if (!analyser || !activeAudio || activeAudio.paused) return 0;
    analyser.getByteFrequencyData(fftBuf);
-   // Sub-bass & kick drum band (~46..135 Hz at 48kHz with fftSize=1024, above DC and below speech core)
+   // Sub-bass & kick drum band (~46..135 Hz at 48kHz with fftSize=1024)
    let sum = 0;
-   for (let i = 1; i <= 2; i++) sum += fftBuf[i] * fftBuf[i];
-   return Math.round(Math.sqrt(sum) * 0.32);
+   for (let i = 1; i <= 2; i++) sum += fftBuf[i];
+   return Math.round((sum / 2) * 0.42);
   },
   mids() {
    if (!analyser || !activeAudio || activeAudio.paused) return 0;
    analyser.getByteFrequencyData(fftBuf);
    let sum = 0;
-   for (let i = 10; i < 48; i++) sum += fftBuf[i] * fftBuf[i];
-   return Math.round(Math.sqrt(sum) * 0.09);
+   for (let i = 10; i < 48; i++) sum += fftBuf[i];
+   return Math.round((sum / 38) * 0.65);
   },
   highs() {
    if (!analyser || !activeAudio || activeAudio.paused) return 0;
    analyser.getByteFrequencyData(fftBuf);
    let sum = 0;
-   for (let i = 48; i < 180; i++) sum += fftBuf[i] * fftBuf[i];
-   return Math.round(Math.sqrt(sum) * 0.06);
+   for (let i = 46; i < 160; i++) sum += fftBuf[i];
+   return Math.round((sum / 114) * 0.75);
   },
   rms() {
    if (!analyser || !activeAudio || activeAudio.paused) return 0;
@@ -360,10 +363,10 @@
   vocal() {
    if (!analyser || !activeAudio || activeAudio.paused) return 0;
    analyser.getByteFrequencyData(fftBuf);
-   // Speech formant band (~234..2600 Hz)
+   // Speech formant band (~280..2150 Hz)
    let sum = 0;
-   for (let i = 5; i < 56; i++) sum += fftBuf[i] * fftBuf[i];
-   return Math.round(Math.sqrt(sum) * 0.09);
+   for (let i = 6; i < 46; i++) sum += fftBuf[i];
+   return Math.round((sum / 40) * 0.75);
   },
   cachedBands() {
    try { return localStorage.getItem('gls_remote_bands') || ''; } catch (e) { return ''; }

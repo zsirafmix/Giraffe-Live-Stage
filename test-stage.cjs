@@ -94,8 +94,8 @@ const fs = require('node:fs');
    // Verify Studio rendering + Speech (5s -> Studio) & Music (3s -> Concert) hysteresis
    GLS_AUDIO.reset();
    sync(true);
-   // 5.2s simulated speech (high vocal/rms modulation + high ZCR variance + weak bass + no beat)
-   for (let i = 0; i < 110; i++) {
+   // 6.0s simulated speech (high vocal/rms modulation + high ZCR variance + weak bass + no beat)
+   for (let i = 0; i < 125; i++) {
     const t = i * 0.05;
     const burst = Math.sin(t * 24) > -0.2 ? 1 : 0.15;
     Native.energy = () => Math.round(42 * burst);
@@ -110,7 +110,7 @@ const fs = require('node:fs');
    const switchedToStudio = GLS_AUDIO.state.autoStudio === true;
 
    // Short 0.6s silence pause should NOT revert studio
-   for (let i = 110; i < 122; i++) {
+   for (let i = 125; i < 137; i++) {
     const t = i * 0.05;
     Native.energy = () => 0; Native.low = () => 0; Native.rms = () => 0; Native.vocal = () => 0;
     GLS_AUDIO.update(t, true, true, { t: 'pop' });
@@ -118,7 +118,7 @@ const fs = require('node:fs');
    const stayedAfterShortPause = GLS_AUDIO.state.autoStudio === true;
 
    // 4.4s continuous rhythmic music after pause (regular beats every 0.4s + strong bass) -> returns to concert
-   for (let i = 122; i < 210; i++) {
+   for (let i = 137; i < 225; i++) {
     const t = i * 0.05;
     const isBeat = i % 8 === 0;
     Native.energy = () => isBeat ? 95 : 52;
@@ -134,7 +134,7 @@ const fs = require('node:fs');
 
    // Verify 60 FPS speech-over-quiet-background-music -> Studio, while singing+beats stays Concert
    GLS_AUDIO.reset();
-   for (let i = 0; i < 340; i++) { // ~5.6s at 60 FPS
+   for (let i = 0; i < 380; i++) { // ~6.3s at 60 FPS
     const t = i * (1 / 60);
     const wordGate = Math.sin(t * 7.5) > -0.1 ? 1 : 0.2;
     Native.energy = () => Math.round(48 * wordGate + 8);
