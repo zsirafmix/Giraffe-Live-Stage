@@ -432,8 +432,8 @@
   if (spec.id !== 'crowd_surf_kick') {
    g.fillStyle = '#100d20cc';
    g.beginPath();
-   g.roundRect?.(585, 86, 300, 32, 10);
-   if (!g.roundRect) g.rect(585, 86, 300, 32);
+   if (g.roundRect) g.roundRect(585, 86, 300, 32, 10);
+   else g.rect(585, 86, 300, 32);
    g.fill();
    g.fillStyle = '#ffd659';
    g.textAlign = 'center';

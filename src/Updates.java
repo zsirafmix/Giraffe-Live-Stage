@@ -78,7 +78,13 @@ final class Updates {
      if(Build.VERSION.SDK_INT>=26&&!a.getPackageManager().canRequestPackageInstalls()){
        pending=r;
        say("Engedélyezd a telepítést a Giraffe Live Stage számára.");
-       a.startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+a.getPackageName())),81);
+       try{
+         a.startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+a.getPackageName())),81);
+       }catch(Exception ex){
+         pending=null;
+         try{a.startActivity(new Intent(Settings.ACTION_SECURITY_SETTINGS));}
+         catch(Exception ignored){say("Ismeretlen forrás engedélyezése nem indítható ezen az eszközön.");}
+       }
        return;
      }
      verify(ApkProvider.file(a),r);

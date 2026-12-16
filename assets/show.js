@@ -62,8 +62,8 @@ function marquee(t) {
 
  g.save();
  g.beginPath();
- g.roundRect?.(145, 5, 610, 74, 15);
- if (!g.roundRect) g.rect(145, 5, 610, 74);
+ if (g.roundRect) g.roundRect(145, 5, 610, 74, 15);
+ else g.rect(145, 5, 610, 74);
  g.fillStyle = '#100d20ee';
  g.fill();
  g.clip();

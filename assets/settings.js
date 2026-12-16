@@ -18,16 +18,34 @@
   batterySaver: false
  };
 
+ function readDeviceProfile() {
+  try {
+   if (window.Native && window.Native.deviceProfile) {
+    return JSON.parse(window.Native.deviceProfile() || '{}');
+   }
+  } catch (e) {}
+  return {};
+ }
+ const PROFILE = readDeviceProfile();
+
  function load() {
   try {
    const raw = localStorage.getItem(KEY);
-   return Object.assign({}, DEFAULTS, raw ? JSON.parse(raw) : {});
+   if (!raw) {
+    const init = Object.assign({}, DEFAULTS);
+    if (PROFILE.projector || PROFILE.lowRam) init.projectorMode = true;
+    return init;
+   }
+   return Object.assign({}, DEFAULTS, JSON.parse(raw));
   } catch (e) {
    return Object.assign({}, DEFAULTS);
   }
  }
 
  const state = load();
+ if ((PROFILE.tv || PROFILE.projector) && document.body) {
+  document.body.classList.add('tv');
+ }
 
  function save() {
   try {
@@ -41,6 +59,13 @@
   if (!dlg) return;
   if (open === undefined) open = !dlg.classList.contains('open');
   dlg.classList.toggle('open', open);
+  if (open) {
+   const first = dlg.querySelector('input,button');
+   if (first) setTimeout(() => first.focus(), 20);
+  } else {
+   const gear = document.querySelector('button[title="Beállítások"]');
+   if (gear) gear.focus();
+  }
  }
 
  function buildModal() {

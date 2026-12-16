@@ -132,7 +132,8 @@
   stamp = t;
   let triggeredPulse = false;
 
-  if (react && window.Native) {
+   const liveSignal = react && window.Native && (window.Native.isWeb || !window.Native.signalActive || window.Native.signalActive());
+   if (liveSignal) {
    const vol = (window.Native.energy ? window.Native.energy() : 0) / 128;
    const low = window.Native.low ? window.Native.low() : 0;
    const mid = window.Native.mids ? window.Native.mids() : low * 0.55;
@@ -159,7 +160,7 @@
    previous = power;
    average += (power - average) * (1 - Math.exp(-dt * 4));
 
-   if (vol < 0.035) silenceTime += dt;
+   if (vol < 0.018 && A.vocal < 0.04) silenceTime += dt;
    else silenceTime = Math.max(0, silenceTime - dt * 3);
    A.isSilence = silenceTime > 0.85;
 
@@ -256,7 +257,9 @@
    // Genre / tag-based fallback when Visualizer/Web Audio isn't active
    const tags = (currentStation && currentStation.t) || '';
    const name = (currentStation && currentStation.n) || '';
-   const isTalkStation = /kossuth|klubr|hír\s*fm|h.r\s*fm|inforádió|parlamenti|katolikus|mária\s*rádió|kabaré|nemzetiségi|talk\s*&\s*speech|\btalk\b/i.test(tags + ' ' + name) && !/\b(pop|rock|hits|retro|dance|metal|jazz)\b/i.test(tags);
+   const explicitTalkName = /kossuth|klubr|hír\s*fm|h.r\s*fm|inforádió|parlament|katolikus|mária\s*rádió|radio\s*maria|szent\s*istván|evangéliumi|sola\s*rádió|adventnet|élő\s*víz|kabaré|kabare|nemzetiségi|hbc\s*news/i.test(name);
+   const talkTags = /talk\s*&\s*speech|political\s*talk|talkshow|\bhirek\b|christian\s*preaching|christian\s*teaching|\btalk\b|\bnews\b/i.test(tags) && !/\b(pop|rock|hits|retro|dance|metal|jazz|70s|80s|90s|adult\s*contemporary|top\s*40)\b/i.test(tags);
+   const isTalkStation = explicitTalkName || talkTags;
    const isFast = /metal|punk|hard rock|techno|dance|drum.?n.?bass|thrash|speed/i.test(tags);
    const isSlow = /ballad|ambient|chill|jazz|blues|classical|acoustic|lounge/i.test(tags);
    const speed = isFast ? 2.6 : isSlow ? 1.25 : 1.85;

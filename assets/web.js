@@ -73,7 +73,8 @@
  function updateMediaSession(playing) {
   if (!('mediaSession' in navigator)) return;
   try {
-   const title = typeof current !== 'undefined' && current ? current.n : ($('titleText')?.textContent || 'Giraffe Live Stage');
+   const titleEl = $('titleText');
+   const title = typeof current !== 'undefined' && current ? current.n : ((titleEl && titleEl.textContent) || 'Giraffe Live Stage');
    navigator.mediaSession.metadata = new MediaMetadata({
     title,
     artist: 'Giraffe Live Stage',

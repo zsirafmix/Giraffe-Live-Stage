@@ -2,6 +2,11 @@
 
 [← Kezdőlap](README.md)
 
+## 0.1.5 • versionCode 6
+
+- Androidos beszédfelismerés és stúdióváltás javítása: automatikus `RECORD_AUDIO` engedélykérés indításkor, frekvenciasáv- és dB-skálázott FFT-elemzés a `Visualizer`-ben, valamint halk hangerőre és hardveresen megkerült TV/projektor hangútra (`signalActive`) szabott tartalék váltás.
+- Android TV és széles körű projektor-támogatás (`minSdkVersion 23` / Android 6.0+): `LEANBACK_LAUNCHER` + tévés banner (`banner.png`), mikrofon/érintőkijelző nélküli eszközök engedélyezése, automatikus projektor/kis RAM profil, D-pad fókuszkeretek, távirányító médiagombok és régi WebView (`?.` nélküli) kompatibilitás.
+
 ## 0.1.4 • versionCode 5
 
 - Automatikus valós idejű beszéd-, ének-, zene-, reklám- és csendfelismerés (5 mp beszéd után rádióstúdió, 3 mp zene után koncert).

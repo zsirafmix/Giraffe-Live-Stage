@@ -166,6 +166,37 @@ const fs = require('node:fs');
    // Render radio studio cleanly
    GLS_STUDIO.draw(g, 2.5, GLS_AUDIO.state, 'Rock FM 103.9', 'high', true);
 
+   // Verify low-volume Android Visualizer speech -> Studio
+   GLS_AUDIO.reset();
+   for (let i = 0; i < 125; i++) {
+    const t = i * 0.05;
+    const burst = Math.sin(t * 24) > -0.2 ? 1 : 0.12;
+    Native.energy = () => Math.round(14 * burst);
+    Native.low = () => 3;
+    Native.mids = () => Math.round(16 * burst);
+    Native.highs = () => Math.round(6 * burst);
+    Native.rms = () => Math.round(8 * burst);
+    Native.zcr = () => (i % 3 === 0 ? 290 : 100);
+    Native.vocal = () => Math.round(22 * burst);
+    Native.signalActive = () => true;
+    GLS_AUDIO.update(t, true, true, { n: 'Rock FM 103.9', t: 'rock' });
+   }
+   const lowVolSpeechToStudio = GLS_AUDIO.state.autoStudio === true;
+
+   // Verify Android signalActive=false hardware-bypassed fallback for MR4/MR5 talk stations
+   GLS_AUDIO.reset();
+   Native.energy = () => 0; Native.low = () => 0; Native.mids = () => 0; Native.highs = () => 0; Native.rms = () => 0; Native.vocal = () => 0;
+   Native.signalActive = () => false;
+   for (let i = 0; i < 110; i++) {
+    GLS_AUDIO.update(i * 0.05, true, true, { n: 'MR4 - Nemzetiségi Adások', t: 'folk music,minority,music,news,pop music,public radio,talk' });
+   }
+   const signalDeadTalkFallback = GLS_AUDIO.state.autoStudio === true;
+
+   // Verify handleBack closes settings modal first, then fullscreen
+   GLS_SETTINGS.toggle(true);
+   handleBack();
+   const backClosedModal = !document.getElementById('settingsModal').classList.contains('open');
+
    // Verify projectorMode (Wanbo Dali 1 optimization)
    GLS_SETTINGS.state.projectorMode = true;
    const projFps = GLS_SETTINGS.effectiveFps();
@@ -186,6 +217,9 @@ const fs = require('node:fs');
     returnedToConcert,
     bgSpeechToStudio,
     singingStaysConcert,
+    lowVolSpeechToStudio,
+    signalDeadTalkFallback,
+    backClosedModal,
     projFps,
     projDetail,
     dbStats,
@@ -214,6 +248,9 @@ const fs = require('node:fs');
   assert.equal(audit.returnedToConcert, true, 'Should return to concert after 3s music');
   assert.equal(audit.bgSpeechToStudio, true, 'Speech over quiet background music at 60fps should switch to studio');
   assert.equal(audit.singingStaysConcert, true, 'Singing over rhythmic music should stay in concert');
+  assert.equal(audit.lowVolSpeechToStudio, true, 'Low-volume Android Visualizer speech should switch to studio');
+  assert.equal(audit.signalDeadTalkFallback, true, 'Hardware-bypassed talk station should switch to studio');
+  assert.equal(audit.backClosedModal, true, 'handleBack should close settings modal');
   assert.equal(audit.projFps, 30);
   assert.equal(audit.projDetail, 'low');
   assert.equal(audit.p1.artist, 'Tankcsapda');
