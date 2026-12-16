@@ -305,6 +305,45 @@ const fs = require('node:fs');
   }
 
   assert.deepEqual(errors, []);
+
+  // Verify legacy HY320 / AOSP WebView (< Chrome 86) compatibility: no replaceChildren, no append, no roundRect, broken localStorage
+  const legacyPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const legacyErrors = [];
+  legacyPage.on('pageerror', e => legacyErrors.push(e.message));
+  await legacyPage.addInitScript(() => {
+   delete Element.prototype.replaceChildren;
+   delete Element.prototype.append;
+   if (window.CanvasRenderingContext2D) delete CanvasRenderingContext2D.prototype.roundRect;
+   Object.defineProperty(window, 'localStorage', {
+    get() { throw new Error('SecurityError: localStorage blocked'); }
+   });
+   window.Native = {
+    stream: () => state('playing'),
+    end: () => state('idle'),
+    screen: () => {},
+    energy: () => 40,
+    low: () => 20,
+    deviceProfile: () => JSON.stringify({ tv: true, projector: true, lowRam: true })
+   };
+  });
+  await legacyPage.goto(require('url').pathToFileURL(path.join(process.cwd(), 'assets', 'index.html')).href);
+  const rockCount = await legacyPage.locator('#list article').count();
+  await legacyPage.locator('nav button').nth(1).click();
+  const allCount = await legacyPage.locator('#list article').count();
+  await legacyPage.locator('#list article b').first().click();
+  const legacyState = await legacyPage.evaluate(() => ({
+   statusNow,
+   projMode: GLS_SETTINGS.state.projectorMode,
+   isTvClass: document.body.classList.contains('tv')
+  }));
+  assert.equal(rockCount >= 20, true, 'Legacy WebView should render Rock stations');
+  assert.equal(allCount, 350, 'Legacy WebView should render all 350 stations');
+  assert.equal(legacyState.statusNow, 'playing', 'Legacy WebView should start playing');
+  assert.equal(legacyState.projMode, true, 'HY320 profile should default projectorMode=true');
+  assert.equal(legacyState.isTvClass, true, 'HY320 profile should enable tv class');
+  assert.deepEqual(legacyErrors, [], 'Legacy WebView must have zero JS errors');
+  await legacyPage.close();
+
   console.log('STAGE PASS');
  } finally {
   await browser.close();

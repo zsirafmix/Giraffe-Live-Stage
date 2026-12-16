@@ -2,6 +2,10 @@
 
 [← Kezdőlap](README.md)
 
+## 0.1.7 • versionCode 8
+
+- HY320 és régebbi AOSP WebView (< Chrome 86) javítás: az `Element.replaceChildren()` és `.append()` eltávolítva a rádiólista rajzolásából, így minden projektoron betölt a 350 adós lista és elindítható a zene; biztonságos `localStorage` kezelés (`try/catch`), késleltetett `bands.js` betöltés, `setDatabaseEnabled(true)` és teljes képernyőből kilépő távirányító `OK/DPAD_CENTER` gomb.
+
 ## 0.1.6 • versionCode 7
 
 - Androidos `Visualizer` beszédfelismerés javítása: `SCALING_MODE_AS_PLAYED` + lassú (kb. 4 mp-es) hangerő-követő erősítés (`slowPeak`/`volGain`), így a beszédszünetek dinamikája megmarad; a `bass` sáv 35–105 Hz-re szűkítve (a férfi ének-/beszédhang alapfrekvenciája már nem számít basszusnak), zérusátmenet hiszterézis (`|s| > 2`), valamint rádiós beszédszünet-felismerés (`rMinRatio`) az `audio.js`-ben.

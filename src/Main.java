@@ -182,7 +182,7 @@ public class Main extends Activity {
   PackageManager pm=getPackageManager();
   boolean noTouch=!pm.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
   String fp=(Build.MANUFACTURER+" "+Build.MODEL+" "+Build.DEVICE+" "+Build.BRAND+" "+Build.HARDWARE).toLowerCase();
-  isProjector=fp.matches(".*(wanbo|dali|xgimi|dangbei|jmgo|formovie|fengmi|wemax|projector|nebula|freestyle|epson|benq|optoma|viewsonic|hy300|hy320|magcubic|blitzwolf).*");
+  isProjector=fp.matches(".*(wanbo|dali|xgimi|dangbei|jmgo|formovie|fengmi|wemax|projector|nebula|freestyle|epson|benq|optoma|viewsonic|hy300|hy320|magcubic|blitzwolf|allwinner|transpeed|salange|aubor|toptro|wimius|yaber|elephas|happrun|vankyo|apeman|groview|fangor).*");
   isTv=uiTv||noTouch||pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK)||fp.matches(".*(bravia|shield|mibox|chromecast|googletv|androidtv|tvbox|amlogic|mstar).*");
   ActivityManager actMgr=(ActivityManager)getSystemService(ACTIVITY_SERVICE);
   ActivityManager.MemoryInfo mi=new ActivityManager.MemoryInfo();
@@ -259,6 +259,7 @@ public class Main extends Activity {
  public boolean dispatchKeyEvent(KeyEvent e){
   if(e.getAction()==KeyEvent.ACTION_DOWN&&e.getRepeatCount()==0){
    int kc=e.getKeyCode();
+   if(full&&(kc==KeyEvent.KEYCODE_DPAD_CENTER||kc==KeyEvent.KEYCODE_ENTER)){js("showList()");return true;}
    if(kc==KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE||kc==KeyEvent.KEYCODE_MEDIA_PLAY||kc==KeyEvent.KEYCODE_MEDIA_PAUSE){js("togglePlay()");return true;}
    if(kc==KeyEvent.KEYCODE_MEDIA_STOP){stop();return true;}
    if(kc==KeyEvent.KEYCODE_MEDIA_NEXT||kc==KeyEvent.KEYCODE_CHANNEL_UP){js("step(1)");return true;}
@@ -280,6 +281,7 @@ public class Main extends Activity {
   WebSettings ws=w.getSettings();
   ws.setJavaScriptEnabled(true);
   ws.setDomStorageEnabled(true);
+  ws.setDatabaseEnabled(true);
   ws.setAllowFileAccess(true);
   ws.setMediaPlaybackRequiresUserGesture(false);
   ws.setUseWideViewPort(true);

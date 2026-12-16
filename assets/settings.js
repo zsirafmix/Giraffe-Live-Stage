@@ -29,8 +29,11 @@
  const PROFILE = readDeviceProfile();
 
  function load() {
+  let raw = null;
   try {
-   const raw = localStorage.getItem(KEY);
+   raw = localStorage.getItem(KEY);
+  } catch (e) {}
+  try {
    if (!raw) {
     const init = Object.assign({}, DEFAULTS);
     if (PROFILE.projector || PROFILE.lowRam) init.projectorMode = true;
@@ -38,7 +41,9 @@
    }
    return Object.assign({}, DEFAULTS, JSON.parse(raw));
   } catch (e) {
-   return Object.assign({}, DEFAULTS);
+   const fallback = Object.assign({}, DEFAULTS);
+   if (PROFILE.projector || PROFILE.lowRam) fallback.projectorMode = true;
+   return fallback;
   }
  }
 
