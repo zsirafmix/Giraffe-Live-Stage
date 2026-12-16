@@ -201,11 +201,11 @@
    if (A.fast && bMean > 0.45) sp -= 0.22;
 
    const targetProb = Math.max(0, Math.min(1, sp));
-   const rate = targetProb < A.speechLikelihood ? 8.5 : 3.5;
+   const rate = (targetProb < A.speechLikelihood && (rhythmicBeats || bMean > 0.65)) ? 7.5 : 3.2;
    A.speechLikelihood += (targetProb - A.speechLikelihood) * (1 - Math.exp(-dt * rate));
 
    // Commercial heuristic: loud compressed rapid changes with speech over punchy bed
-   const isAd = A.speechLikelihood > 0.54 && rMean > 0.36 && rMod > 0.22 && !rhythmicBeats;
+   const isAd = A.speechLikelihood >= 0.48 && rMean > 0.36 && rMod > 0.22 && !rhythmicBeats;
 
    if (A.isSilence) {
     A.mode = 'silence';
@@ -214,14 +214,17 @@
      A.speechHold = Math.max(0, A.speechHold - dt * 0.4);
      A.musicHold = Math.max(0, A.musicHold - dt * 0.4);
     }
-   } else if (A.speechLikelihood >= 0.56) {
+   } else if (A.speechLikelihood >= 0.48) {
     A.mode = isAd ? 'ad' : 'speech';
     A.speechHold += dt;
-    A.musicHold = Math.max(0, A.musicHold - dt * 1.4);
-   } else {
+    A.musicHold = Math.max(0, A.musicHold - dt * 0.8);
+   } else if (A.speechLikelihood <= 0.36) {
     A.mode = A.vocal > 0.35 && rMod < 0.22 ? 'singing' : 'music';
     A.musicHold += dt;
-    A.speechHold = Math.max(0, A.speechHold - dt * 1.4);
+    A.speechHold = Math.max(0, A.speechHold - dt * 0.8);
+   } else {
+    // Ambiguous deadband (0.36..0.48): do not wipe accumulated speechHold on brief speaker breaths
+    A.mode = A.autoStudio ? 'speech' : 'music';
    }
 
    // Exact hysteresis: 5.0s continuous speech -> Studio, 3.0s continuous music -> Concert
