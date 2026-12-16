@@ -2,6 +2,12 @@
 
 [← Kezdőlap](README.md)
 
+## 0.1.8 • versionCode 9
+
+- Új, műfajokhoz igazodó 16:9-es professzionális virtuális koncertszínpad háttérkép (`assets/stage_bg.jpg`, központi LED-falon a `GIRAFFE LIVE STAGE RADIO` felirattal, toronyhangfalakkal, füsttel és reflektorfényekkel).
+- Koncert közben eltávolítva a jobb oldali esemény-megjegyzések címkéje.
+- A felső információs sávban már kizárólag a rádió neve és az aktuális dal címe jelenik meg.
+
 ## 0.1.7 • versionCode 8
 
 - HY320 és régebbi AOSP WebView (< Chrome 86) javítás: az `Element.replaceChildren()` és `.append()` eltávolítva a rádiólista rajzolásából, így minden projektoron betölt a 350 adós lista és elindítható a zene; biztonságos `localStorage` kezelés (`try/catch`), késleltetett `bands.js` betöltés, `setDatabaseEnabled(true)` és teljes képernyőből kilépő távirányító `OK/DPAD_CENTER` gomb.

@@ -427,19 +427,6 @@
    seg(g, target.x - 42, target.y + 72, target.x + 42, target.y + 84, INK, 6);
    seg(g, target.x + 36, target.y + 62, target.x - 36, target.y + 88, INK, 5);
   }
-
-  // Humorous event banner badge (non-intrusive bottom-right pill)
-  if (spec.id !== 'crowd_surf_kick') {
-   g.fillStyle = '#100d20cc';
-   g.beginPath();
-   if (g.roundRect) g.roundRect(585, 86, 300, 32, 10);
-   else g.rect(585, 86, 300, 32);
-   g.fill();
-   g.fillStyle = '#ffd659';
-   g.textAlign = 'center';
-   g.font = 'bold 14px sans-serif';
-   g.fillText(spec.label, 735, 107, 286);
-  }
   g.restore();
  }
 

@@ -52,13 +52,6 @@ function marquee(t) {
  const track = typeof current !== 'undefined' && current
   ? (title || (statusNow === 'playing' ? 'Élő adás' : $('statusText').textContent))
   : $('titleText').textContent;
- const styleLabel = activeLineup && activeLineup.style ? activeLineup.style.label : '';
- const inStudio = typeof studioBlend !== 'undefined' && studioBlend >= 0.5;
- const badge = inStudio
-  ? ' · STÚDIÓ'
-  : activeLineup && activeLineup.matched
-   ? ` · ${activeLineup.artistName} (${activeRoster.length} fő · ${styleLabel})`
-   : (activeRoster.length ? ` · ${styleLabel} (${activeRoster.length} fő)` : '');
 
  g.save();
  g.beginPath();
@@ -70,7 +63,7 @@ function marquee(t) {
  g.textAlign = 'center';
  g.fillStyle = '#ffba67';
  g.font = '900 25px sans-serif';
- g.fillText(radio + badge, 450, 33, 575);
+ g.fillText(radio, 450, 33, 575);
  g.font = 'bold 24px sans-serif';
  g.fillStyle = cream;
  const w = g.measureText(track).width;

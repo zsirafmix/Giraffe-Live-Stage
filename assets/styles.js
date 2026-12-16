@@ -289,20 +289,52 @@
    for (let x = -200; x <= 1100; x += 90) {
     g.beginPath(); g.moveTo(450 + (x - 450) * 0.35, 260); g.lineTo(x, 372); g.stroke();
    }
+  } else if (fx === 'sparks') {
+   for (let i = 0; i < 14; i++) {
+    const px = 110 + ((i * 61 + Math.sin(t * 2 + i) * 18) % 680);
+    const py = 355 - ((t * 140 + i * 37) % 130);
+    g.fillStyle = i % 2 ? '#ffd659cc' : '#ff6b35cc';
+    g.beginPath(); g.arc(px, py, 2.5 + e * 2, 0, Math.PI * 2); g.fill();
+   }
+  } else if (fx === 'strobe') {
+   if (e > 0.55) {
+    g.fillStyle = style.bgBot;
+    g.globalAlpha = (e - 0.55) * 0.32;
+    g.fillRect(0, 0, 900, 430);
+    g.globalAlpha = 1;
+   }
+  } else if (fx === 'confetti') {
+   const cols = ['#fa80b3', '#47d3bb', '#ffd659', '#a088ff'];
+   for (let i = 0; i < 14; i++) {
+    const cx = (i * 67 + t * 28) % 900;
+    const cy = (i * 43 + t * 65) % 360;
+    g.fillStyle = cols[i % cols.length];
+    g.globalAlpha = 0.55;
+    g.fillRect(cx, cy, 6, 4);
+   }
+   g.globalAlpha = 1;
+  } else if (fx === 'warm') {
+   g.globalAlpha = 0.14 + e * 0.10;
+   const wg = g.createRadialGradient(450, 260, 40, 450, 260, 380);
+   wg.addColorStop(0, '#ffba67');
+   wg.addColorStop(1, 'transparent');
+   g.fillStyle = wg;
+   g.fillRect(0, 0, 900, 430);
+   g.globalAlpha = 1;
   } else if (fx === 'checker') {
    for (let i = 0; i < 18; i++) {
-    g.fillStyle = i % 2 ? '#fff5d833' : '#16112344';
-    g.fillRect(i * 50, 347, 50, 24);
+    g.fillStyle = i % 2 ? '#fff5d828' : '#16112333';
+    g.fillRect(i * 50, 396, 50, 16);
    }
   } else if (fx === 'folk') {
-   g.fillStyle = '#d62828aa';
+   g.fillStyle = '#d6282877';
    for (let i = 0; i < 9; i++) {
-    g.beginPath(); g.arc(50 + i * 100, 358, 8, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(50 + i * 100, 404, 6, 0, Math.PI * 2); g.fill();
    }
   } else if (fx === 'rasta') {
-   g.fillStyle = '#2a9d4f28'; g.fillRect(0, 347, 300, 24);
-   g.fillStyle = '#f5ba4028'; g.fillRect(300, 347, 300, 24);
-   g.fillStyle = '#d6282828'; g.fillRect(600, 347, 300, 24);
+   g.fillStyle = '#2a9d4f28'; g.fillRect(0, 396, 300, 16);
+   g.fillStyle = '#f5ba4028'; g.fillRect(300, 396, 300, 16);
+   g.fillStyle = '#d6282828'; g.fillRect(600, 396, 300, 16);
   }
   g.restore();
  }

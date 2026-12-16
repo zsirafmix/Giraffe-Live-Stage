@@ -1,4 +1,8 @@
 const g = $('c').getContext('2d'), ink = '#161123', cream = '#fff5d8', colors = ['#fa604e', '#f5ba40', '#47d3bb', '#a088ff', '#fa80b3'], pick = a => a[Math.floor(Math.random() * a.length)];
+const stageBgImg = new Image();
+let stageBgReady = false;
+stageBgImg.onload = () => { stageBgReady = true; };
+stageBgImg.src = 'stage_bg.jpg';
 let band, beat = 0;
 let lastHit = -Infinity, average = 0, previous = 0, intervals = [], hit = 0, moves = [], fast = false, phase = 0, stamp = 0;
 let activeChoreo = null, nextChoreoAt = 16, recentMoveIds = [], shuffleCount = 0;
@@ -223,30 +227,49 @@ function frame(ms) {
  else studioBlend += (wantStudio - studioBlend) * Math.min(1, dtFrame * 2.5);
 
  if (m === 0 && studioBlend < 0.98) {
-  // Style-aware Stage background & spotlights
+  // Genre-adaptive professional concert stage backdrop + dynamic lighting
   const dj = typeof current !== 'undefined' && current && /house|techno|dance|trance|electro/i.test(current.t) && !current.r;
   const topCol = styleSpec ? styleSpec.bgTop : '#1c1738';
   const botCol = styleSpec ? styleSpec.bgBot : (dj ? '#0c7379' : '#863765');
-  if (detail === 'low') {
+  if (stageBgReady && stageBgImg.naturalWidth > 0) {
+   g.drawImage(stageBgImg, 0, -46, 900, 476);
+   g.save();
+   g.globalAlpha = detail === 'low' ? 0.24 : 0.30;
    box(0, 0, 900, 430, botCol);
+   if (detail !== 'low') {
+    g.globalCompositeOperation = 'screen';
+    const glow = g.createRadialGradient(450, 360, 20, 450, 360, 420);
+    glow.addColorStop(0, botCol);
+    glow.addColorStop(1, 'transparent');
+    g.globalAlpha = 0.22 + e * 0.24;
+    box(0, 180, 900, 250, glow);
+   }
+   g.restore();
+  } else if (detail === 'low') {
+   box(0, 0, 900, 430, botCol);
+   box(0, 347, 900, 83, '#2c2039');
+   box(0, 371, 900, 5, '#c68675');
   } else {
    const bg = g.createLinearGradient(0, 0, 0, 410);
    bg.addColorStop(0, topCol);
    bg.addColorStop(1, botCol);
    box(0, 0, 900, 430, bg);
+   box(0, 347, 900, 83, '#2c2039');
+   box(0, 371, 900, 5, '#c68675');
   }
 
   if (effectsOn && detail !== 'low') {
+   const spotPalette = (styleSpec && styleSpec.shirts && styleSpec.shirts.length >= 2) ? styleSpec.shirts : colors;
    for (let i = 0; i < 5; i++) {
     const x = i * 188 + 75, b = x + 155 * Math.sin(t * 0.85 + i);
-    g.globalAlpha = 0.14 + e * 0.18;
-    path([x - 9, 15, x + 9, 15, b + 142, 375, b - 142, 375], colors[i]);
-    g.globalAlpha = 1;
+    const col = styleSpec ? spotPalette[i % spotPalette.length] : colors[i];
+    g.save();
+    g.globalAlpha = 0.11 + e * 0.16;
+    path([x - 9, 15, x + 9, 15, b + 142, 375, b - 142, 375], col);
+    g.restore();
     oval(x, 14, 18, 8, cream);
    }
   }
-  box(0, 347, 900, 83, '#2c2039');
-  box(0, 371, 900, 5, '#c68675');
   if (effectsOn && window.GLS_STYLES && styleSpec) {
    window.GLS_STYLES.drawEffects(g, activeLineup.styleId, styleSpec, t, e, detail);
   }
