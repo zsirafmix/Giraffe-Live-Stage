@@ -176,13 +176,61 @@
  picker.accept = 'audio/*';
  picker.hidden = true;
  document.body.appendChild(picker);
- picker.addEventListener('change', () => {
+
+ async function readId3FromFile(file) {
+  const meta = { artist: '', title: '', year: '', file: file.name };
+  try {
+   const head = new Uint8Array(await file.slice(0, 131072).arrayBuffer());
+   if (head.length >= 10 && head[0] === 0x49 && head[1] === 0x44 && head[2] === 0x33) {
+    const ver = head[3], flags = head[5];
+    const size = ((head[6] & 0x7f) << 21) | ((head[7] & 0x7f) << 14) | ((head[8] & 0x7f) << 7) | (head[9] & 0x7f);
+    const limit = Math.min(head.length, 10 + size);
+    let pos = 10;
+    if ((flags & 0x40) && pos + 4 <= limit) {
+     const ext = ver >= 4
+      ? ((head[pos] & 0x7f) << 21) | ((head[pos + 1] & 0x7f) << 14) | ((head[pos + 2] & 0x7f) << 7) | (head[pos + 3] & 0x7f)
+      : (head[pos] << 24) | (head[pos + 1] << 16) | (head[pos + 2] << 8) | head[pos + 3];
+     pos += Math.max(4, ext);
+    }
+    while (pos + 10 <= limit && head[pos] !== 0) {
+     const id = String.fromCharCode(head[pos], head[pos + 1], head[pos + 2], head[pos + 3]);
+     const fsz = ver >= 4
+      ? ((head[pos + 4] & 0x7f) << 21) | ((head[pos + 5] & 0x7f) << 14) | ((head[pos + 6] & 0x7f) << 7) | (head[pos + 7] & 0x7f)
+      : ((head[pos + 4] & 0xff) << 24) | ((head[pos + 5] & 0xff) << 16) | ((head[pos + 6] & 0xff) << 8) | (head[pos + 7] & 0xff);
+     pos += 10;
+     if (fsz <= 0 || pos + fsz > limit) break;
+     if ((id === 'TPE1' || id === 'TIT2' || id === 'TYER' || id === 'TDRC') && fsz > 1) {
+      const enc = head[pos], slice = head.slice(pos + 1, pos + fsz);
+      const dec = new TextDecoder(enc === 1 ? 'utf-16' : enc === 2 ? 'utf-16be' : enc === 3 ? 'utf-8' : 'iso-8859-1');
+      const val = dec.decode(slice).split('\0')[0].trim();
+      if (id === 'TPE1' && !meta.artist) meta.artist = val;
+      if (id === 'TIT2' && !meta.title) meta.title = val;
+      if ((id === 'TYER' || id === 'TDRC') && !meta.year && val.length >= 4) meta.year = val.slice(0, 4);
+     }
+     pos += fsz;
+    }
+   } else if (file.size >= 128) {
+    const tail = new Uint8Array(await file.slice(file.size - 128).arrayBuffer());
+    if (tail[0] === 0x54 && tail[1] === 0x41 && tail[2] === 0x47) {
+     const dec = new TextDecoder('iso-8859-1');
+     meta.title = dec.decode(tail.slice(3, 33)).replace(/\0+$/, '').trim();
+     meta.artist = dec.decode(tail.slice(33, 63)).replace(/\0+$/, '').trim();
+     meta.year = dec.decode(tail.slice(93, 97)).replace(/\0+$/, '').trim();
+    }
+   }
+  } catch (e) {}
+  return meta;
+ }
+
+ picker.addEventListener('change', async () => {
   const file = picker.files && picker.files[0];
   picker.value = '';
   if (!file) return;
   if (objectUrl) URL.revokeObjectURL(objectUrl);
   objectUrl = URL.createObjectURL(file);
-  localSong(file.name);
+  const meta = await readId3FromFile(file);
+  const display = meta.artist && meta.title ? `${meta.artist} – ${meta.title}` : file.name;
+  localSong(display, meta);
   startPlayback(objectUrl, true, true);
  });
 
@@ -272,6 +320,93 @@
    let sum = 0;
    for (let i = 0; i < 4; i++) sum += fftBuf[i] * fftBuf[i];
    return Math.round(Math.sqrt(sum) * 0.25);
+  },
+  mids() {
+   if (!analyser || !activeAudio || activeAudio.paused) return 0;
+   analyser.getByteFrequencyData(fftBuf);
+   let sum = 0;
+   for (let i = 4; i < 18; i++) sum += fftBuf[i] * fftBuf[i];
+   return Math.round(Math.sqrt(sum) * 0.14);
+  },
+  highs() {
+   if (!analyser || !activeAudio || activeAudio.paused) return 0;
+   analyser.getByteFrequencyData(fftBuf);
+   let sum = 0;
+   for (let i = 18; i < 64; i++) sum += fftBuf[i] * fftBuf[i];
+   return Math.round(Math.sqrt(sum) * 0.1);
+  },
+  cachedBands() {
+   try { return localStorage.getItem('gls_remote_bands') || ''; } catch (e) { return ''; }
+  },
+  cachedLookups() {
+   try { return localStorage.getItem('gls_artist_lookups') || '{}'; } catch (e) { return '{}'; }
+  },
+  syncBands(manual) {
+   if (!location.protocol.startsWith('http')) return;
+   const urls = ['data/bands.json', 'https://raw.githubusercontent.com/zsirafmix/Giraffe-Live-Stage/main/data/bands.json'];
+   (async () => {
+    for (const u of urls) {
+     try {
+      const r = await fetch(u, { cache: 'no-cache' });
+      if (!r.ok) continue;
+      const text = await r.text();
+      const parsed = JSON.parse(text);
+      if (parsed && Array.isArray(parsed.artists)) {
+       try { localStorage.setItem('gls_remote_bands', text); } catch (e) {}
+       if (typeof bandDbLoaded === 'function') bandDbLoaded(parsed);
+       return;
+      }
+     } catch (e) {}
+    }
+    if (manual && typeof bandDbStatus === 'function') bandDbStatus('offline');
+   })();
+  },
+  lookupArtist(name) {
+   if (!name || !location.protocol.startsWith('http')) return;
+   const key = name.trim().toLowerCase();
+   try {
+    const cache = JSON.parse(localStorage.getItem('gls_artist_lookups') || '{}');
+    if (cache[key]) {
+     if (typeof artistResolved === 'function') artistResolved(key, cache[key]);
+     return;
+    }
+   } catch (e) {}
+   const ua = { Accept: 'application/json' };
+   fetch('https://musicbrainz.org/ws/2/artist/?query=' + encodeURIComponent('artist:"' + name + '"') + '&fmt=json&limit=1', { headers: ua })
+    .then(r => r.ok ? r.json() : null)
+    .then(s => {
+     const top = s && s.artists && s.artists[0];
+     if (!top || (top.score || 0) < 85) return null;
+     return new Promise(res => setTimeout(res, 1200)).then(() =>
+      fetch('https://musicbrainz.org/ws/2/artist/' + top.id + '?inc=artist-rels+aliases+genres&fmt=json', { headers: ua })
+       .then(r => r.ok ? r.json() : null)
+     );
+    })
+    .then(d => {
+     if (!d) return;
+     const out = {
+      n: d.name || name,
+      c: d.country || '',
+      t: d.type === 'Person' ? 'person' : 'group',
+      g: (d.genres || []).slice(0, 5).map(x => x.name),
+      m: (d.relations || []).filter(r => r.type === 'member of band' && r.artist).slice(0, 20).map(r => ({
+       n: r.artist.name,
+       i: (r.attributes || []).slice(0, 5),
+       b: r.begin ? parseInt(r.begin.slice(0, 4), 10) : null,
+       e: r.end ? parseInt(r.end.slice(0, 4), 10) : null
+      })),
+      src: ['musicbrainz'],
+      rel: 0.9,
+      id: { mb: d.id }
+     };
+     try {
+      const cache = JSON.parse(localStorage.getItem('gls_artist_lookups') || '{}');
+      cache[key] = out;
+      localStorage.setItem('gls_artist_lookups', JSON.stringify(cache));
+     } catch (e) {}
+     if (typeof artistResolved === 'function') artistResolved(key, out);
+    })
+    .catch(() => {});
   },
   screen(show) {
    if (show) {
