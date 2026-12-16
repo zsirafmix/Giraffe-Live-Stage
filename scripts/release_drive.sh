@@ -38,7 +38,7 @@ cp "out/$apk_name" "release/$apk_name"
 (cd release && sha256sum *.apk > SHA256SUMS && sha256sum -c SHA256SUMS)
 
 echo "Uploading release/$apk_name to Google Drive folder $FOLDER_ID..."
-existing_id=$(AGY_ACCOUNT=jehudicska@gmail.com gdrive readonly search --parent-id "$FOLDER_ID" --name-exact "$apk_name" --json 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); items=d if isinstance(d,list) else d.get('files',[]); print(items[0]['id'] if items else '')")
+existing_id=$(AGY_ACCOUNT=jehudicska@gmail.com gdrive readonly search --parent-id "$FOLDER_ID" --name-exact "$apk_name" --json 2>/dev/null | python3 -c "import sys,json; raw=sys.stdin.read().strip(); d=json.loads(raw) if raw else []; items=d if isinstance(d,list) else d.get('files',[]); print(items[0]['id'] if items else '')")
 if [[ -n "$existing_id" ]]; then
  AGY_ACCOUNT=jehudicska@gmail.com gdrive mutate update "$existing_id" "release/$apk_name"
 else

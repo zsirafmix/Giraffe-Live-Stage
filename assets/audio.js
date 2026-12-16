@@ -181,24 +181,28 @@
    const vMod = stdDev(vocalHist) / (vMean + 0.03);   // Vocal formant envelope modulation (speech ~0.4-0.7, music ~0.15-0.28)
    const zRel = stdDev(zcrHist) / (zMean + 0.02);     // Consonant/vowel ZCR dynamics (speech ~0.9-1.5, music ~0.35-0.65)
    const vRatio = vMean / (bMean + 0.06);             // Vocal vs sub-bass ratio
-   const rhythmicBeats = A.intervals.length >= 3 && stdDev(A.intervals) < 0.065 && bMean > 0.35;
+   const rMinRatio = rmsHist.length >= 14 ? Math.min.apply(null, rmsHist) / (rMean + 0.02) : 1;
+   const rhythmicBeats = A.intervals.length >= 3 && stdDev(A.intervals) < 0.065 && bMean > 0.38;
    const crest = A.volume / (A.rms + 0.03);
 
    let sp = 0;
-   // Speech indicators (works even with quiet background music bed)
-   if (rMod > 0.32) sp += 0.38;
-   else if (rMod > 0.22) sp += 0.18;
-   if (vMod > 0.32) sp += 0.30;
-   if (zRel > 0.80) sp += 0.26;
-   if (vRatio > 1.15) sp += 0.24;
-   if (zMean < 0.18 && hMean < 0.35 && rMod > 0.20) sp += 0.20;
-   if (crest > 1.45 && bMean < 0.68) sp += 0.12;
+   // Speech indicators (works even with compressed broadcast speech & quiet music bed)
+   if (rMod > 0.30) sp += 0.36;
+   else if (rMod > 0.20) sp += 0.20;
+   if (vMod > 0.30) sp += 0.30;
+   else if (vMod > 0.22) sp += 0.14;
+   if (zRel > 0.72) sp += 0.24;
+   if (vRatio > 1.55 && bMean < 0.34) sp += 0.28;
+   else if (vRatio > 1.15) sp += 0.20;
+   if (rMinRatio < 0.42 && bMean < 0.45) sp += 0.22;
+   if (zMean < 0.18 && hMean < 0.35 && rMod > 0.18) sp += 0.16;
+   if (crest > 1.45 && bMean < 0.65) sp += 0.12;
 
    // Singing & Music indicators (prevents singing voice or rock/EDM from triggering studio)
    if (rhythmicBeats) sp -= 0.45;
    if (bMean > 0.72 && rMod < 0.30) sp -= 0.35;
    if (hMean > 0.48 && zMean > 0.24 && rMod < 0.32) sp -= 0.28; // Dense cymbals/guitars/hi-hats
-   if (rmsHist.length >= 14 && rMod < 0.22 && vMod < 0.25) sp -= 0.30; // Sustained music/singing floor
+   if (rmsHist.length >= 14 && rMod < 0.20 && vMod < 0.22 && rMinRatio > 0.55) sp -= 0.32; // Sustained music/singing floor
    if (A.fast && bMean > 0.45) sp -= 0.22;
 
    const targetProb = Math.max(0, Math.min(1, sp));

@@ -183,6 +183,40 @@ const fs = require('node:fs');
    }
    const lowVolSpeechToStudio = GLS_AUDIO.state.autoStudio === true;
 
+   // Verify compressed broadcast DJ speech (moderate rMod, phrase dips, low sub-bass) -> Studio
+   GLS_AUDIO.reset();
+   for (let i = 0; i < 140; i++) {
+    const t = i * 0.05;
+    const gate = (Math.sin(t * 2.2) > -0.55 && Math.sin(t * 14) > -0.3) ? 1 : 0.04;
+    Native.energy = () => Math.round(70 * gate);
+    Native.low = () => 5;
+    Native.mids = () => Math.round(42 * gate);
+    Native.highs = () => Math.round(14 * gate);
+    Native.rms = () => Math.round(32 * gate);
+    Native.zcr = () => (i % 3 === 0 ? 240 : 90);
+    Native.vocal = () => Math.round(48 * gate);
+    Native.signalActive = () => true;
+    GLS_AUDIO.update(t, true, true, { n: 'Retro Rádió', t: 'pop,retro' });
+   }
+   const djSpeechToStudio = GLS_AUDIO.state.autoStudio === true;
+
+   // Verify sustained acoustic singing (no heavy kick, steady envelope) -> Concert
+   GLS_AUDIO.reset();
+   for (let i = 0; i < 140; i++) {
+    const t = i * 0.05;
+    const vib = 0.88 + 0.12 * Math.sin(t * 5);
+    Native.energy = () => Math.round(65 * vib);
+    Native.low = () => 10;
+    Native.mids = () => Math.round(46 * vib);
+    Native.highs = () => 18;
+    Native.rms = () => Math.round(38 * vib);
+    Native.zcr = () => 130;
+    Native.vocal = () => Math.round(50 * vib);
+    Native.signalActive = () => true;
+    GLS_AUDIO.update(t, true, true, { n: 'Petőfi Rádió', t: 'pop' });
+   }
+   const acousticSingingStaysConcert = GLS_AUDIO.state.autoStudio === false;
+
    // Verify Android signalActive=false hardware-bypassed fallback for MR4/MR5 talk stations
    GLS_AUDIO.reset();
    Native.energy = () => 0; Native.low = () => 0; Native.mids = () => 0; Native.highs = () => 0; Native.rms = () => 0; Native.vocal = () => 0;
@@ -218,6 +252,8 @@ const fs = require('node:fs');
     bgSpeechToStudio,
     singingStaysConcert,
     lowVolSpeechToStudio,
+    djSpeechToStudio,
+    acousticSingingStaysConcert,
     signalDeadTalkFallback,
     backClosedModal,
     projFps,
@@ -249,6 +285,8 @@ const fs = require('node:fs');
   assert.equal(audit.bgSpeechToStudio, true, 'Speech over quiet background music at 60fps should switch to studio');
   assert.equal(audit.singingStaysConcert, true, 'Singing over rhythmic music should stay in concert');
   assert.equal(audit.lowVolSpeechToStudio, true, 'Low-volume Android Visualizer speech should switch to studio');
+  assert.equal(audit.djSpeechToStudio, true, 'Broadcast-compressed DJ speech should switch to studio');
+  assert.equal(audit.acousticSingingStaysConcert, true, 'Sustained acoustic singing should stay in concert');
   assert.equal(audit.signalDeadTalkFallback, true, 'Hardware-bypassed talk station should switch to studio');
   assert.equal(audit.backClosedModal, true, 'handleBack should close settings modal');
   assert.equal(audit.projFps, 30);

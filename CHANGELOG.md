@@ -2,6 +2,10 @@
 
 [← Kezdőlap](README.md)
 
+## 0.1.6 • versionCode 7
+
+- Androidos `Visualizer` beszédfelismerés javítása: `SCALING_MODE_AS_PLAYED` + lassú (kb. 4 mp-es) hangerő-követő erősítés (`slowPeak`/`volGain`), így a beszédszünetek dinamikája megmarad; a `bass` sáv 35–105 Hz-re szűkítve (a férfi ének-/beszédhang alapfrekvenciája már nem számít basszusnak), zérusátmenet hiszterézis (`|s| > 2`), valamint rádiós beszédszünet-felismerés (`rMinRatio`) az `audio.js`-ben.
+
 ## 0.1.5 • versionCode 6
 
 - Androidos beszédfelismerés és stúdióváltás javítása: automatikus `RECORD_AUDIO` engedélykérés indításkor, frekvenciasáv- és dB-skálázott FFT-elemzés a `Visualizer`-ben, valamint halk hangerőre és hardveresen megkerült TV/projektor hangútra (`signalActive`) szabott tartalék váltás.

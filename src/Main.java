@@ -19,6 +19,7 @@ public class Main extends Activity {
   View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
  WebView w; MediaPlayer p; Visualizer v;
  volatile int level,bass,mid,high,rms,zcrRate,vocal;
+ volatile double slowPeak=6.0,volGain=1.0;
  volatile long playStartedAt;
  volatile boolean gotSignal;
  boolean full,isTv,isProjector,isLowRam;
@@ -35,6 +36,7 @@ public class Main extends Activity {
    v=null;
   }
   bass=mid=high=level=rms=zcrRate=vocal=0;
+  slowPeak=6.0;volGain=1.0;
  }
 
  void release(){
@@ -62,21 +64,26 @@ public class Main extends Activity {
    int capSize=1024;
    if(range!=null&&range.length>=2)capSize=Math.max(range[0],Math.min(range[1],1024));
    v.setCaptureSize(capSize);
-   try{v.setScalingMode(Visualizer.SCALING_MODE_NORMALIZED);}catch(Exception ignored){}
+   try{v.setScalingMode(Visualizer.SCALING_MODE_AS_PLAYED);}catch(Exception ignored){}
    int result=v.setDataCaptureListener(new Visualizer.OnDataCaptureListener(){
     public void onWaveFormDataCapture(Visualizer a,byte[] b,int r){
-     int max=0,cross=0; long sq=0; int prev=0;
+     int max=0,cross=0,lastSign=0; long sq=0;
      for(int i=0;i<b.length;i++){
       int s=(b[i]&255)-128;
       int abs=Math.abs(s);
       if(abs>max)max=abs;
       sq+=s*s;
-      if(i>0&&((s>=0&&prev<0)||(s<0&&prev>=0)))cross++;
-      prev=s;
+      if(s>2){if(lastSign<0)cross++;lastSign=1;}
+      else if(s<-2){if(lastSign>0)cross++;lastSign=-1;}
      }
      if(max>1)gotSignal=true;
-     level=max;
-     rms=b.length>0?(int)Math.sqrt(sq/(double)b.length):0;
+     double pk=Math.max(max,Math.max(6.0,slowPeak*0.99));
+     slowPeak=pk;
+     double gain=Math.min(8.0,92.0/pk);
+     volGain=gain;
+     level=Math.min(127,(int)Math.round(max*gain));
+     double rmsRaw=b.length>0?Math.sqrt(sq/(double)b.length):0.0;
+     rms=Math.min(64,(int)Math.round(rmsRaw*gain));
      zcrRate=b.length>1?(cross*1000)/(b.length-1):0;
     }
     public void onFftDataCapture(Visualizer a,byte[] b,int r){
@@ -84,6 +91,8 @@ public class Main extends Activity {
      if(n<8)return;
      double sr=r>0?(r/1000.0):44100.0;
      double binHz=sr/n;
+     double gain=volGain;
+     double bassMaxHz=Math.max(105.0,binHz*1.1);
      double bSum=0,vSum=0,mSum=0,hSum=0;
      int bCnt=0,vCnt=0,mCnt=0,hCnt=0;
      for(int k=1;2*k+1<n;k++){
@@ -92,12 +101,12 @@ public class Main extends Activity {
       double re=b[2*k],im=b[2*k+1];
       double mag=Math.hypot(re,im);
       if(mag>0.5)gotSignal=true;
-      double db=20.0*Math.log10((mag+0.25)/128.0);
-      double val=Math.max(0.0,Math.min(255.0,(db+48.0)*(255.0/42.0)));
-      if(freq>=40.0&&freq<=165.0){bSum+=val;bCnt++;}
-      if(freq>=270.0&&freq<=2200.0){vSum+=val;vCnt++;}
+      double magEff=Math.max(0.0,mag*gain-0.8);
+      double val=Math.min(255.0,55.0*Math.log1p(magEff*1.4));
+      if(freq>=35.0&&freq<=bassMaxHz){bSum+=val;bCnt++;}
+      if(freq>=260.0&&freq<=2200.0){vSum+=val;vCnt++;}
       if(freq>=450.0&&freq<=2400.0){mSum+=val;mCnt++;}
-      if(freq>=2600.0&&freq<=8500.0){hSum+=val;hCnt++;}
+      if(freq>=3200.0&&freq<=8500.0){hSum+=val;hCnt++;}
      }
      bass=bCnt>0?(int)Math.round((bSum/bCnt)*0.42):0;
      vocal=vCnt>0?(int)Math.round((vSum/vCnt)*0.75):0;
