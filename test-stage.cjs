@@ -330,6 +330,8 @@ const fs = require('node:fs');
   const rockCount = await legacyPage.locator('#list article').count();
   await legacyPage.locator('nav button').nth(1).click();
   const allCount = await legacyPage.locator('#list article').count();
+  const topFiveAll = await legacyPage.evaluate(() => visible.slice(0, 5).map(s => s.r));
+  assert.equal(topFiveAll.some(r => r === 0), true, 'Összes tab must show non-rock stations right away');
   await legacyPage.locator('#list article b').first().click();
   const legacyState = await legacyPage.evaluate(() => ({
    statusNow,

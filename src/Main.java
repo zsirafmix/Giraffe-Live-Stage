@@ -18,10 +18,16 @@ public class Main extends Activity {
   View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|
   View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
  WebView w; MediaPlayer p; Visualizer v;
- volatile int level,bass,mid,high,rms,zcrRate,vocal;
- volatile double slowPeak=6.0,volGain=1.0;
+ volatile int level,bass,mid,high,rms,zcrRate,vocal,speechProbInt=-1;
+ volatile double slowPeak=6.0,volGain=1.0,lastRmsRaw=0.0,lastZcrVal=0.0;
  volatile long playStartedAt;
  volatile boolean gotSignal;
+ static final int SPEC_N=30;
+ final double[] rBuf=new double[SPEC_N],sBuf=new double[SPEC_N],vBuf=new double[SPEC_N],hBuf=new double[SPEC_N],zBuf=new double[SPEC_N];
+ final double[] vocMags=new double[128],beatInts=new double[7];
+ int specIdx=0,specCount=0,beatIdx=0,beatCount=0;
+ double subAvg=0,subPrev=0,speechLk=0;
+ long lastBeatMs=0;
  boolean full,isTv,isProjector,isLowRam;
  AudioManager am;
  Handler h=new Handler(Looper.getMainLooper());
@@ -36,7 +42,10 @@ public class Main extends Activity {
    v=null;
   }
   bass=mid=high=level=rms=zcrRate=vocal=0;
-  slowPeak=6.0;volGain=1.0;
+  speechProbInt=-1;
+  slowPeak=6.0;volGain=1.0;lastRmsRaw=0.0;lastZcrVal=0.0;
+  specIdx=0;specCount=0;beatIdx=0;beatCount=0;
+  subAvg=0;subPrev=0;speechLk=0;lastBeatMs=0;
  }
 
  void release(){
@@ -77,14 +86,17 @@ public class Main extends Activity {
       else if(s<-2){if(lastSign>0)cross++;lastSign=-1;}
      }
      if(max>1)gotSignal=true;
-     double pk=Math.max(max,Math.max(6.0,slowPeak*0.99));
+     double pk=Math.max(max,Math.max(4.0,slowPeak*0.99));
      slowPeak=pk;
-     double gain=Math.min(8.0,92.0/pk);
+     double gain=Math.min(12.0,92.0/pk);
      volGain=gain;
      level=Math.min(127,(int)Math.round(max*gain));
      double rmsRaw=b.length>0?Math.sqrt(sq/(double)b.length):0.0;
-     rms=Math.min(64,(int)Math.round(rmsRaw*gain));
-     zcrRate=b.length>1?(cross*1000)/(b.length-1):0;
+     lastRmsRaw=rmsRaw*gain;
+     rms=Math.min(64,(int)Math.round(lastRmsRaw));
+     int z=(b.length>1)?(cross*1000)/(b.length-1):0;
+     zcrRate=z;
+     lastZcrVal=z;
     }
     public void onFftDataCapture(Visualizer a,byte[] b,int r){
      int n=b.length;
@@ -92,26 +104,113 @@ public class Main extends Activity {
      double sr=r>0?(r/1000.0):44100.0;
      double binHz=sr/n;
      double gain=volGain;
-     double bassMaxHz=Math.max(105.0,binHz*1.1);
-     double bSum=0,vSum=0,mSum=0,hSum=0;
-     int bCnt=0,vCnt=0,mCnt=0,hCnt=0;
+     double bassMaxHz=Math.max(92.0,binHz*1.1);
+     double subPeak=0,subSum=0,mSum=0,hSum=0;
+     int subCnt=0,mCnt=0,hCnt=0,vocLen=0;
      for(int k=1;2*k+1<n;k++){
       double freq=k*binHz;
-      if(freq>9000.0)break;
+      if(freq>8500.0)break;
       double re=b[2*k],im=b[2*k+1];
       double mag=Math.hypot(re,im);
       if(mag>0.5)gotSignal=true;
-      double magEff=Math.max(0.0,mag*gain-0.8);
-      double val=Math.min(255.0,55.0*Math.log1p(magEff*1.4));
-      if(freq>=35.0&&freq<=bassMaxHz){bSum+=val;bCnt++;}
-      if(freq>=260.0&&freq<=2200.0){vSum+=val;vCnt++;}
-      if(freq>=450.0&&freq<=2400.0){mSum+=val;mCnt++;}
-      if(freq>=3200.0&&freq<=8500.0){hSum+=val;hCnt++;}
+      double magEff=Math.max(0.0,mag*gain-0.7);
+      if(freq>=32.0&&freq<=bassMaxHz){
+       if(magEff>subPeak)subPeak=magEff;
+       subSum+=magEff;subCnt++;
+      }
+      if(freq>=260.0&&freq<=2300.0&&vocLen<vocMags.length){
+       vocMags[vocLen++]=magEff;
+      }
+      if(freq>=450.0&&freq<=2400.0){
+       mSum+=Math.min(255.0,55.0*Math.log1p(magEff*1.4));mCnt++;
+      }
+      if(freq>=3200.0&&freq<=8500.0){
+       hSum+=magEff;hCnt++;
+      }
      }
-     bass=bCnt>0?(int)Math.round((bSum/bCnt)*0.42):0;
-     vocal=vCnt>0?(int)Math.round((vSum/vCnt)*0.75):0;
+     double subE=subCnt>0?((subSum/subCnt)*0.5+subPeak*0.5):0.0;
+     java.util.Arrays.sort(vocMags,0,vocLen);
+     int topK=Math.min(8,vocLen);
+     double vocTopSum=0;
+     for(int i=vocLen-topK;i<vocLen;i++)vocTopSum+=vocMags[i];
+     double vocE=topK>0?(vocTopSum/topK):0.0;
+     double hiE=hCnt>0?(hSum/hCnt):0.0;
+
+     bass=Math.min(100,(int)Math.round(subE*4.2));
+     vocal=Math.min(100,(int)Math.round(vocE*5.5));
      mid=mCnt>0?(int)Math.round((mSum/mCnt)*0.65):0;
-     high=hCnt>0?(int)Math.round((hSum/hCnt)*0.75):0;
+     high=Math.min(100,(int)Math.round(hiE*8.5));
+
+     long nowMs=SystemClock.uptimeMillis();
+     if(subE>4.0&&subE>subAvg*1.45&&subE>subPrev*1.15){
+      double gap=(lastBeatMs>0)?((nowMs-lastBeatMs)/1000.0):9.0;
+      if(gap>=0.24){
+       if(gap>1.0){beatCount=0;beatIdx=0;}
+       else{beatInts[beatIdx]=gap;beatIdx=(beatIdx+1)%beatInts.length;if(beatCount<beatInts.length)beatCount++;}
+       lastBeatMs=nowMs;
+      }
+     }
+     subPrev=subE;
+     subAvg+=(subE-subAvg)*0.18;
+
+     rBuf[specIdx]=lastRmsRaw;
+     sBuf[specIdx]=subE;
+     vBuf[specIdx]=vocE;
+     hBuf[specIdx]=hiE;
+     zBuf[specIdx]=lastZcrVal;
+     specIdx=(specIdx+1)%SPEC_N;
+     if(specCount<SPEC_N)specCount++;
+
+     if(specCount>=12){
+      double rMean=0,sMean=0,vMean=0,zMean=0,rMin=1e9,rMax=0;
+      for(int i=0;i<specCount;i++){
+       double rv=rBuf[i];
+       rMean+=rv;sMean+=sBuf[i];vMean+=vBuf[i];zMean+=zBuf[i];
+       if(rv<rMin)rMin=rv;
+       if(rv>rMax)rMax=rv;
+      }
+      rMean/=specCount;sMean/=specCount;vMean/=specCount;zMean/=specCount;
+      double rVar=0,vVar=0,zVar=0;
+      for(int i=0;i<specCount;i++){
+       rVar+=(rBuf[i]-rMean)*(rBuf[i]-rMean);
+       vVar+=(vBuf[i]-vMean)*(vBuf[i]-vMean);
+       zVar+=(zBuf[i]-zMean)*(zBuf[i]-zMean);
+      }
+      double rMod=Math.sqrt(rVar/specCount)/(rMean+2.0);
+      double vMod=Math.sqrt(vVar/specCount)/(vMean+0.5);
+      double zRel=Math.sqrt(zVar/specCount)/(zMean+8.0);
+      double rMinRatio=rMin/(rMean+1.0);
+      double dipRange=(rMax-rMin)/(rMean+1.0);
+      double vOverSub=vMean/(sMean+0.8);
+
+      double bStd=99.0;
+      if(beatCount>=3){
+       double bm=0;
+       for(int i=0;i<beatCount;i++)bm+=beatInts[i];
+       bm/=beatCount;
+       double bv=0;
+       for(int i=0;i<beatCount;i++)bv+=(beatInts[i]-bm)*(beatInts[i]-bm);
+       bStd=Math.sqrt(bv/beatCount);
+      }
+      boolean rhythmicKick=beatCount>=3&&bStd<0.065&&sMean>3.5;
+
+      double sp=0;
+      if(rMod>0.28)sp+=0.34;else if(rMod>0.16)sp+=0.20;
+      if(vMod>0.28)sp+=0.28;else if(vMod>0.18)sp+=0.16;
+      if(zRel>0.45)sp+=0.20;
+      if(vOverSub>1.8)sp+=0.28;else if(vOverSub>1.15)sp+=0.16;
+      if(rMinRatio<0.48&&sMean<5.0)sp+=0.22;
+      if(dipRange>0.85&&sMean<5.0)sp+=0.16;
+      if(rhythmicKick)sp-=0.48;
+      if(sMean>7.5&&rMod<0.28)sp-=0.36;
+      if(hiE>3.2&&zMean>130.0&&rMod<0.28)sp-=0.26;
+      if(rMod<0.16&&vMod<0.18&&rMinRatio>0.58)sp-=0.34;
+
+      double targetProb=Math.max(0.0,Math.min(1.0,sp));
+      double rate=(targetProb<speechLk&&(rhythmicKick||sMean>7.0))?0.32:0.15;
+      speechLk+=(targetProb-speechLk)*rate;
+      speechProbInt=(int)Math.round(speechLk*100.0);
+     }
     }
    },Math.min(20000,Visualizer.getMaxCaptureRate()),true,true);
    if(result!=0||v.setEnabled(true)!=0)throw new IllegalStateException();
@@ -200,6 +299,7 @@ public class Main extends Activity {
   @JavascriptInterface public int rms(){return rms;}
   @JavascriptInterface public int zcr(){return zcrRate;}
   @JavascriptInterface public int vocal(){return vocal;}
+  @JavascriptInterface public int speechProb(){return speechProbInt;}
   @JavascriptInterface public boolean signalActive(){return gotSignal||(playStartedAt>0&&SystemClock.uptimeMillis()-playStartedAt<2500L);}
   @JavascriptInterface public String deviceProfile(){
    try{

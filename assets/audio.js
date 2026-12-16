@@ -205,9 +205,20 @@
    if (rmsHist.length >= 14 && rMod < 0.20 && vMod < 0.22 && rMinRatio > 0.55) sp -= 0.32; // Sustained music/singing floor
    if (A.fast && bMean > 0.45) sp -= 0.22;
 
-   const targetProb = Math.max(0, Math.min(1, sp));
-   const rate = (targetProb < A.speechLikelihood && (rhythmicBeats || bMean > 0.65)) ? 7.5 : 3.2;
-   A.speechLikelihood += (targetProb - A.speechLikelihood) * (1 - Math.exp(-dt * rate));
+   const nativeSp = (window.Native.speechProb && !window.Native.isWeb) ? window.Native.speechProb() : -1;
+   const stTags = (currentStation && currentStation.t) || '';
+   const stName = (currentStation && currentStation.n) || '';
+   const talkHint = /kossuth|klubr|hír\s*fm|h.r\s*fm|inforádió|parlament|katolikus|mária\s*rádió|radio\s*maria|szent\s*istván|evangéliumi|sola\s*rádió|adventnet|élő\s*víz|kabaré|kabare|nemzetiségi|hbc\s*news/i.test(stName)
+    || (/talk\s*&\s*speech|political\s*talk|talkshow|\bhirek\b|christian\s*preaching|christian\s*teaching|\btalk\b|\bnews\b/i.test(stTags) && !/\b(pop|rock|hits|retro|dance|metal|jazz|70s|80s|90s|adult\s*contemporary|top\s*40)\b/i.test(stTags));
+
+   if (nativeSp >= 0) {
+    const pNat = Math.min(1, nativeSp / 100 + (talkHint && !rhythmicBeats ? 0.14 : 0));
+    A.speechLikelihood += (pNat - A.speechLikelihood) * (1 - Math.exp(-dt * 6.0));
+   } else {
+    const targetProb = Math.max(0, Math.min(1, sp + (talkHint && !rhythmicBeats ? 0.14 : 0)));
+    const rate = (targetProb < A.speechLikelihood && (rhythmicBeats || bMean > 0.65)) ? 7.5 : 3.2;
+    A.speechLikelihood += (targetProb - A.speechLikelihood) * (1 - Math.exp(-dt * rate));
+   }
 
    // Commercial heuristic: loud compressed rapid changes with speech over punchy bed
    const isAd = A.speechLikelihood >= 0.48 && rMean > 0.36 && rMod > 0.22 && !rhythmicBeats;

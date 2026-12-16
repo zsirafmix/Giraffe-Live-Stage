@@ -2,6 +2,11 @@
 
 [← Kezdőlap](README.md)
 
+## 0.1.9 • versionCode 10
+
+- Megbízhatóbb androidos beszédfelismerés (`Main.java` 30 képkockás / 20 Hz-es gyűrűpufferes `speechProb()` detektor, csúcs-válogatott formáns-energia hígítás nélkül, `32–92 Hz` szub-basszus és beszédadó-prior).
+- Az „Összes” fül betűrendbe (A–Z) rendezi mind a 350 adót, így HY320 projektoron és mobilon is azonnal megjelennek a nem rock adók a lista elején.
+
 ## 0.1.8 • versionCode 9
 
 - Új, műfajokhoz igazodó 16:9-es professzionális virtuális koncertszínpad háttérkép (`assets/stage_bg.jpg`, központi LED-falon a `GIRAFFE LIVE STAGE RADIO` felirattal, toronyhangfalakkal, füsttel és reflektorfényekkel).
