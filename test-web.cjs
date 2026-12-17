@@ -146,6 +146,22 @@ const mimeTypes = {
   assert.equal(packAudit.hasInst, true);
   assert.equal(packAudit.lruBounded, true);
 
+  // Verify genre buttons, search clear on tab switch, and full-width web layout
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const isWebClass = await page.evaluate(() => document.body.classList.contains('web'));
+  assert.equal(isWebClass, true, 'Web mode should set body.web');
+  const bodyWidth = await page.evaluate(() => document.body.getBoundingClientRect().width);
+  assert.equal(bodyWidth > 1300, true, 'Web desktop should utilize full viewport width');
+  const navBtnCount = await page.locator('nav button').count();
+  assert.equal(navBtnCount >= 10, true, 'Need Rock/All/Fav plus genre filter buttons');
+  await page.fill('#q', 'disco');
+  await page.locator('nav button').nth(0).click(); // Switch back to Rock -> must clear search!
+  const qAfterSwitch = await page.inputValue('#q');
+  assert.equal(qAfterSwitch, '', 'Search input must clear when switching category/genre buttons');
+  assert.equal((await page.locator('#list article').count()) >= 20, true, 'Rock list must repopulate after search reset');
+  await page.locator('nav button.genre', { hasText: 'Disco' }).click();
+  assert.equal((await page.locator('#list article').count()) >= 15, true, 'Disco genre filter must show disco/dance stations');
+
   assert.deepEqual(errors, []);
   console.log('WEB PASS');
  } finally {

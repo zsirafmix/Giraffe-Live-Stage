@@ -1,5 +1,6 @@
 (() => {
  if (window.Native) return;
+ document.body.classList.add('web');
  const DRIVE_URL = 'https://drive.google.com/drive/folders/1KrjDb_JHh0TMeqa_91IJ4MFf9-EF9jJM';
  const updateBtn = document.querySelector('aside > button');
  const verMatch = updateBtn && updateBtn.textContent.match(/v(\d+\.\d+\.\d+)/);
