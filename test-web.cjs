@@ -40,8 +40,36 @@ const mimeTypes = {
 (async () => {
  const root = path.join(process.cwd(), 'out', 'web');
  assert.equal(fs.existsSync(path.join(root, 'index.html')), true);
+ const wavBuf = makeWav();
  const server = http.createServer((req, res) => {
   const clean = req.url === '/' ? '/index.html' : req.url.split('?')[0];
+  if (clean === '/live.wav') {
+   res.writeHead(200, { 'Content-Type': 'audio/wav', 'Access-Control-Allow-Origin': '*' });
+   return res.end(wavBuf);
+  }
+  if (clean === '/status-json.xsl') {
+   res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
+   return res.end(JSON.stringify({
+    icestats: {
+     source: [
+      { listenurl: `http://127.0.0.1/other.mp3`, title: 'Other Track' },
+      { listenurl: `http://127.0.0.1:${port}/live.wav`, artist: 'Tankcsapda', title: 'Örökké tart' }
+     ]
+    }
+   }));
+  }
+  if (clean === '/icy-stream') {
+   const meta = Buffer.alloc(64, 0);
+   Buffer.from("StreamTitle='AC/DC - Back In Black';", 'utf8').copy(meta);
+   const body = Buffer.concat([Buffer.alloc(8, 0xaa), Buffer.from([4]), meta]);
+   res.writeHead(200, {
+    'Content-Type': 'audio/mpeg',
+    'icy-metaint': '8',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Expose-Headers': 'icy-metaint'
+   });
+   return res.end(body);
+  }
   const filePath = path.join(root, clean);
   if (!filePath.startsWith(root) || !fs.existsSync(filePath)) {
    res.writeHead(404);
@@ -57,7 +85,7 @@ const mimeTypes = {
  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
  const port = server.address().port;
  const wavPath = path.join(process.cwd(), 'out', 'test-tone.wav');
- fs.writeFileSync(wavPath, makeWav());
+ fs.writeFileSync(wavPath, wavBuf);
 
  const browser = await chromium.launch({
   executablePath: process.env.CHROME,
@@ -161,6 +189,15 @@ const mimeTypes = {
   assert.equal((await page.locator('#list article').count()) >= 20, true, 'Rock list must repopulate after search reset');
   await page.locator('nav button.genre', { hasText: 'Disco' }).click();
   assert.equal((await page.locator('#list article').count()) >= 15, true, 'Disco genre filter must show disco/dance stations');
+
+  // Verify live radio stream track title extraction via Icecast status-json.xsl + icy-metaint
+  await page.evaluate((p) => {
+   start({ n: 'Test Rock Radio', u: [`http://127.0.0.1:${p}/live.wav`], r: 2, t: 'rock' });
+  }, port);
+  await page.waitForFunction(() => statusNow === 'playing' && title === 'Tankcsapda - Örökké tart', null, { timeout: 6000 });
+  const liveStatusText = await page.textContent('#statusText');
+  assert.match(liveStatusText, /Tankcsapda - Örökké tart/);
+  await page.click('#toggle');
 
   assert.deepEqual(errors, []);
   console.log('WEB PASS');

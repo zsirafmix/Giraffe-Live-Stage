@@ -54,9 +54,11 @@ window.onArtistDatabaseHit = function () {
 
 function songChanged(url, name) {
  if (typeof current !== 'undefined' && current && current.u[idx] === url && statusNow === 'playing') {
-  const changed = title !== name;
-  title = name;
-  if (changed && name) applyBandLineup(name, null);
+  const clean = (name || '').trim();
+  const changed = title !== clean;
+  title = clean;
+  if ($('statusText')) $('statusText').textContent = clean ? ('● ÉLŐ ADÁS · ' + clean) : '● ÉLŐ ADÁS';
+  if (changed && clean) applyBandLineup(clean, null);
  }
 }
 

@@ -16,6 +16,7 @@
  let ctx = null, analyser = null, source = null, waveBuf = null, fftBuf = null;
  let activeAudio = null, playToken = 0, connectTimer = null, objectUrl = null;
  let wantReact = true, activeUrl = '', activeLocal = false, lastNotice = '';
+ let icyTimer = null, icyAbort = null, icyAttempt = 0;
 
  if (updateBtn) updateBtn.textContent = '📱 Android APK letöltése · v' + VERSION;
 
@@ -62,10 +63,149 @@
   audio.load();
  }
 
+ function stopIcyPoll() {
+  clearTimeout(icyTimer);
+  icyTimer = null;
+  icyAttempt = 0;
+  if (icyAbort) {
+   try { icyAbort.abort(); } catch (e) {}
+   icyAbort = null;
+  }
+ }
+
+ function decodeIcyMeta(bytes) {
+  let raw = '';
+  try {
+   raw = new TextDecoder('utf-8').decode(bytes);
+   if (raw.includes('\uFFFD')) raw = new TextDecoder('windows-1250').decode(bytes);
+  } catch (e) {
+   try { raw = new TextDecoder('iso-8859-2').decode(bytes); } catch (e2) {}
+  }
+  const clean = raw.replace(/\0/g, '').trim();
+  const m = clean.match(/StreamTitle=['"](.*?)['"](?:;|$)/i);
+  return m ? m[1].trim() : '';
+ }
+
+ async function readIcyFromStream(resp, interval) {
+  if (!resp.body || !interval || interval <= 0 || interval > 262144) return '';
+  const reader = resp.body.getReader();
+  let mode = 'audio', need = interval, metaBuf = null, metaPos = 0, blocks = 0;
+  try {
+   while (blocks < 5) {
+    const { value, done } = await reader.read();
+    if (done || !value) break;
+    let i = 0;
+    while (i < value.length && blocks < 5) {
+     if (mode === 'audio') {
+      const skip = Math.min(need, value.length - i);
+      i += skip;
+      need -= skip;
+      if (need === 0) mode = 'len';
+     } else if (mode === 'len') {
+      const n = value[i++] * 16;
+      if (n === 0) {
+       blocks++;
+       mode = 'audio';
+       need = interval;
+      } else {
+       metaBuf = new Uint8Array(n);
+       metaPos = 0;
+       mode = 'meta';
+      }
+     } else if (mode === 'meta') {
+      const take = Math.min(metaBuf.length - metaPos, value.length - i);
+      metaBuf.set(value.subarray(i, i + take), metaPos);
+      i += take;
+      metaPos += take;
+      if (metaPos === metaBuf.length) {
+       const found = decodeIcyMeta(metaBuf);
+       if (found) {
+        try { reader.cancel(); } catch (e) {}
+        return found;
+       }
+       blocks++;
+       mode = 'audio';
+       need = interval;
+      }
+     }
+    }
+   }
+  } catch (e) {}
+  try { reader.cancel(); } catch (e) {}
+  return '';
+ }
+
+ async function fetchIcecastStatus(streamUrl, signal) {
+  try {
+   const u = new URL(streamUrl, location.href);
+   const resp = await fetch(u.origin + '/status-json.xsl', { cache: 'no-store', signal });
+   if (!resp.ok) return '';
+   const data = await resp.json();
+   const src = data && data.icestats && data.icestats.source;
+   const list = Array.isArray(src) ? src : (src ? [src] : []);
+   const mount = u.pathname || '';
+   let pick = null;
+   for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const listen = String(item.listenurl || '');
+    if (mount && (listen.endsWith(mount) || listen.includes(mount))) { pick = item; break; }
+   }
+   if (!pick && list.length === 1) pick = list[0];
+   if (!pick) return '';
+   const t = String(pick.title || '').trim();
+   const a = String(pick.artist || '').trim();
+   if (a && t && !t.toLowerCase().includes(a.toLowerCase())) return a + ' - ' + t;
+   return t;
+  } catch (e) {
+   return '';
+  }
+ }
+
+ async function pollWebIcy(url, token) {
+  if (token !== playToken || activeLocal) return;
+  let found = '';
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  icyAbort = ctrl;
+  const timeout = setTimeout(() => { try { ctrl && ctrl.abort(); } catch (e) {} }, 12000);
+  try {
+   const resp = await fetch(url, {
+    headers: { 'Icy-MetaData': '1' },
+    cache: 'no-store',
+    signal: ctrl ? ctrl.signal : undefined
+   });
+   const metaint = parseInt(resp.headers.get('icy-metaint') || '0', 10);
+   if (resp.ok && metaint > 0 && metaint <= 262144) {
+    found = await readIcyFromStream(resp, metaint);
+   }
+  } catch (e) {
+  } finally {
+   clearTimeout(timeout);
+   try { ctrl && ctrl.abort(); } catch (e) {}
+   if (icyAbort === ctrl) icyAbort = null;
+  }
+  if (!found && token === playToken && !activeLocal) {
+   const c2 = typeof AbortController !== 'undefined' ? new AbortController() : null;
+   const t2 = setTimeout(() => { try { c2 && c2.abort(); } catch (e) {} }, 4500);
+   found = await fetchIcecastStatus(url, c2 ? c2.signal : undefined);
+   clearTimeout(t2);
+  }
+  if (token !== playToken || activeLocal) return;
+  if (found) {
+   icyAttempt = 0;
+   if (typeof songChanged === 'function') songChanged(url, found);
+   updateMediaSession(true);
+  } else {
+   icyAttempt++;
+  }
+  const delay = found ? 18000 : (icyAttempt < 3 ? 9000 : 25000);
+  icyTimer = setTimeout(() => pollWebIcy(url, token), delay);
+ }
+
  function releaseAll() {
   playToken++;
   clearTimeout(connectTimer);
   connectTimer = null;
+  stopIcyPoll();
   activeAudio = null;
   stopAudio(plainAudio);
   stopAudio(corsAudio);
@@ -75,10 +215,11 @@
   if (!('mediaSession' in navigator)) return;
   try {
    const titleEl = $('titleText');
-   const title = typeof current !== 'undefined' && current ? current.n : ((titleEl && titleEl.textContent) || 'Giraffe Live Stage');
+   const trackTitle = (typeof title === 'string' && title.trim()) ? title.trim() : '';
+   const stationName = typeof current !== 'undefined' && current ? current.n : ((titleEl && titleEl.textContent) || 'Giraffe Live Stage');
    navigator.mediaSession.metadata = new MediaMetadata({
-    title,
-    artist: 'Giraffe Live Stage',
+    title: trackTitle || stationName,
+    artist: trackTitle ? stationName : 'Giraffe Live Stage',
     album: typeof current !== 'undefined' && current && current.t ? current.t : 'Élő rádió'
    });
    navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
@@ -137,6 +278,10 @@
    state('playing');
    sync(Boolean(useCors && analyser));
    updateMediaSession(true);
+   stopIcyPoll();
+   if (!isLocal && /^https?:\/\//i.test(url)) {
+    icyTimer = setTimeout(() => pollWebIcy(url, token), 150);
+   }
   };
 
   audio.onended = () => {

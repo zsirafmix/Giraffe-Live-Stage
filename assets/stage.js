@@ -25,6 +25,31 @@ function backdropFamily(styleId) {
  return 'rock';
 }
 let bgStyleId = null, bgSongCount = 0, lastBgSongKey = '';
+let autoBgSlot = 0, nextAutoBgAt = 28, lastAutoBgVenueId = '', autoBgFlashUntil = -Infinity;
+function stepAutoBackdrop(t, force) {
+ const st = window.GLS_SETTINGS ? window.GLS_SETTINGS.state : {};
+ if (st.venueId && st.venueId !== 'auto') return null;
+ if (!force && t < nextAutoBgAt) return null;
+ nextAutoBgAt = t + 28 + Math.random() * 14;
+ autoBgSlot++;
+ autoBgFlashUntil = t + 0.7;
+ if (window.GLS_VENUES) {
+  const baseStyle = bgStyleId || (activeLineup && activeLineup.styleId) || 'hard_rock';
+  const useAll = (autoBgSlot % 3 === 0);
+  const pool = useAll ? window.GLS_VENUES.VENUE_LIST : window.GLS_VENUES.VENUE_LIST.filter(v => v.styleTags.includes(baseStyle));
+  const checkPool = pool.length > 1 ? pool : window.GLS_VENUES.VENUE_LIST;
+  for (let k = 0; k < checkPool.length; k++) {
+   const styleArg = (pool.length <= 1 || useAll) ? '__all__' : baseStyle;
+   const cand = window.GLS_VENUES.pickVenueForSong(styleArg, (lastBgSongKey || baseStyle) + '#auto:' + autoBgSlot, 'auto');
+   if (cand && cand.id !== lastAutoBgVenueId) {
+    lastAutoBgVenueId = cand.id;
+    return cand;
+   }
+   autoBgSlot++;
+  }
+ }
+ return null;
+}
 function notifySongForBackdrop(songKey, styleId) {
  if (!styleId) return;
  if (!bgStyleId) {
@@ -290,7 +315,18 @@ function frame(ms) {
 
  const bgId = bgStyleId || (activeLineup && activeLineup.styleId) || 'hard_rock';
  const bgSpec = (window.GLS_STYLES && window.GLS_STYLES.STYLES[bgId]) || styleSpec;
- const activeVenue = window.GLS_VENUES ? window.GLS_VENUES.pickVenueForSong(bgId, lastBgSongKey, st.venueId) : null;
+ if (live && m === 0 && studioBlend < 0.98) {
+  stepAutoBackdrop(t, false);
+ }
+ let activeVenue = null;
+ if (window.GLS_VENUES) {
+  const basePool = window.GLS_VENUES.VENUE_LIST.filter(v => v.styleTags.includes(bgId));
+  const useAll = autoBgSlot > 0 && (basePool.length <= 1 || autoBgSlot % 3 === 0);
+  const vStyle = useAll ? '__all__' : bgId;
+  const vSeed = autoBgSlot > 0 ? ((lastBgSongKey || bgId) + '#auto:' + autoBgSlot) : lastBgSongKey;
+  activeVenue = window.GLS_VENUES.pickVenueForSong(vStyle, vSeed, st.venueId);
+  if (activeVenue) lastAutoBgVenueId = activeVenue.id;
+ }
 
  if (m === 0 && studioBlend < 0.98) {
   // Genre- & venue-adaptive concert stage backdrop (updates at most every 3 songs)
@@ -332,6 +368,12 @@ function frame(ms) {
    box(0, 0, 900, 430, bg);
    box(0, 347, 900, 83, '#2c2039');
    box(0, 371, 900, 5, '#c68675');
+  }
+  if (t < autoBgFlashUntil) {
+   g.save();
+   g.globalAlpha = Math.max(0, (autoBgFlashUntil - t) / 0.7) * 0.45;
+   box(0, 0, 900, 430, '#090b14');
+   g.restore();
   }
 
   if (effectsOn && detail !== 'low') {

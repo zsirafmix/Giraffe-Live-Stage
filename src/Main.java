@@ -222,7 +222,8 @@ public class Main extends Activity {
  }
 
  Runnable refresh;
- void pollTitle(MediaPlayer owner,String url){
+ void pollTitle(MediaPlayer owner,String url){pollTitle(owner,url,0);}
+ void pollTitle(MediaPlayer owner,String url,int attempt){
   if(owner!=p||!url.startsWith("http"))return;
   new Thread(()->{
    String value;
@@ -231,8 +232,9 @@ public class Main extends Activity {
    h.post(()->{
     if(owner!=p)return;
     js("songChanged("+JSONObject.quote(url)+","+JSONObject.quote(title)+")");
-    refresh=()->pollTitle(owner,url);
-    h.postDelayed(refresh,title.isEmpty()?45000:20000);
+    refresh=()->pollTitle(owner,url,attempt+1);
+    long delay=!title.isEmpty()?18000:(attempt<2?8000:25000);
+    h.postDelayed(refresh,delay);
    });
   },"IcyTitle").start();
  }

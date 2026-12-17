@@ -241,6 +241,13 @@ const fs = require('node:fs');
    const bgAfter3 = bgStyleId;
    notifySongForBackdrop('Song 4', 'techno');
    const bgAfter4 = bgStyleId;
+   // Verify periodic auto-rotation switches venues over time without song changes
+   GLS_SETTINGS.state.venueId = 'auto';
+   autoBgSlot = 0; lastAutoBgVenueId = '';
+   const rot1 = stepAutoBackdrop(100, true);
+   const rot2 = stepAutoBackdrop(140, true);
+   const rot3 = stepAutoBackdrop(180, true);
+   const autoBgRotated = Boolean(rot1 && rot2 && rot3 && (rot1.id !== rot2.id || rot2.id !== rot3.id));
 
    // Verify animal kick helper works cleanly
    guest = { kind: animals[0], start: 10, dir: 1, duration: 3, kickerId: 1, kickTime: 11.5, kickX: 420 };
@@ -304,6 +311,7 @@ const fs = require('node:fs');
     bgAfter2,
     bgAfter3,
     bgAfter4,
+    autoBgRotated,
     animalKickVal,
     projFps,
     projDetail,
@@ -347,6 +355,7 @@ const fs = require('node:fs');
   assert.equal(audit.bgAfter2, 'hard_rock', 'Backdrop must not change on song 2');
   assert.equal(audit.bgAfter3, 'hard_rock', 'Backdrop must not change before 3rd new song');
   assert.equal(audit.bgAfter4, 'techno', 'Backdrop should switch on 3rd song change');
+  assert.equal(audit.autoBgRotated, true, 'Stage venue should rotate periodically over time');
   assert.equal(audit.animalKickVal, 1, 'Animal kick pose should peak at kickTime');
   assert.equal(audit.projFps, 30);
   assert.equal(audit.projDetail, 'low');
