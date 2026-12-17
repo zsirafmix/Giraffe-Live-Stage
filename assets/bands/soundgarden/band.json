@@ -1,0 +1,113 @@
+{
+  "id": "soundgarden",
+  "name": "Soundgarden",
+  "altNames": [
+    "Sound Garden"
+  ],
+  "genre": "alt_grunge",
+  "styleId": "grunge",
+  "era": "1994",
+  "country": "US",
+  "members": [
+    {
+      "name": "Chris Cornell",
+      "slug": "chris-cornell",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/soundgarden/characters/chris-cornell.svg",
+        "webp": "bands/soundgarden/characters/chris-cornell.webp",
+        "webpHd": "bands/soundgarden/characters/chris-cornell_hd.webp",
+        "parts": "bands/soundgarden/characters/chris-cornell_parts.webp",
+        "rig": "bands/soundgarden/characters/chris-cornell.rig.json"
+      }
+    },
+    {
+      "name": "Kim Thayil",
+      "slug": "kim-thayil",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/soundgarden/characters/kim-thayil.svg",
+        "webp": "bands/soundgarden/characters/kim-thayil.webp",
+        "webpHd": "bands/soundgarden/characters/kim-thayil_hd.webp",
+        "parts": "bands/soundgarden/characters/kim-thayil_parts.webp",
+        "rig": "bands/soundgarden/characters/kim-thayil.rig.json"
+      }
+    },
+    {
+      "name": "Matt Cameron",
+      "slug": "matt-cameron",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        502,
+        216
+      ],
+      "files": {
+        "svg": "bands/soundgarden/characters/matt-cameron.svg",
+        "webp": "bands/soundgarden/characters/matt-cameron.webp",
+        "webpHd": "bands/soundgarden/characters/matt-cameron_hd.webp",
+        "parts": "bands/soundgarden/characters/matt-cameron_parts.webp",
+        "rig": "bands/soundgarden/characters/matt-cameron.rig.json"
+      }
+    },
+    {
+      "name": "Ben Shepherd",
+      "slug": "ben-shepherd",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/soundgarden/characters/ben-shepherd.svg",
+        "webp": "bands/soundgarden/characters/ben-shepherd.webp",
+        "webpHd": "bands/soundgarden/characters/ben-shepherd_hd.webp",
+        "parts": "bands/soundgarden/characters/ben-shepherd_parts.webp",
+        "rig": "bands/soundgarden/characters/ben-shepherd.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "grunge",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#f5ba40",
+    "accent": "#574e3d",
+    "fx": "warm"
+  },
+  "version": 1
+}

@@ -1,0 +1,119 @@
+{
+  "id": "the-doors",
+  "name": "The Doors",
+  "altNames": [
+    "Doors"
+  ],
+  "genre": "classic_rock",
+  "styleId": "rock_and_roll",
+  "era": "1967",
+  "country": "US",
+  "members": [
+    {
+      "name": "Ray Manzarek",
+      "slug": "ray-manzarek",
+      "role": "bass",
+      "roles": [
+        "bass",
+        "keyboards",
+        "piano"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-doors/characters/ray-manzarek.svg",
+        "webp": "bands/the-doors/characters/ray-manzarek.webp",
+        "webpHd": "bands/the-doors/characters/ray-manzarek_hd.webp",
+        "parts": "bands/the-doors/characters/ray-manzarek_parts.webp",
+        "rig": "bands/the-doors/characters/ray-manzarek.rig.json"
+      }
+    },
+    {
+      "name": "Robby Krieger",
+      "slug": "robby-krieger",
+      "role": "harmonica",
+      "roles": [
+        "harmonica",
+        "keyboards",
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "harmonica"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-doors/characters/robby-krieger.svg",
+        "webp": "bands/the-doors/characters/robby-krieger.webp",
+        "webpHd": "bands/the-doors/characters/robby-krieger_hd.webp",
+        "parts": "bands/the-doors/characters/robby-krieger_parts.webp",
+        "rig": "bands/the-doors/characters/robby-krieger.rig.json"
+      }
+    },
+    {
+      "name": "Jim Morrison",
+      "slug": "jim-morrison",
+      "role": "keyboards",
+      "roles": [
+        "lead_vocals",
+        "keyboards",
+        "harmonica"
+      ],
+      "instruments": [
+        "keyboard_stage"
+      ],
+      "stagePos": [
+        502,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-doors/characters/jim-morrison.svg",
+        "webp": "bands/the-doors/characters/jim-morrison.webp",
+        "webpHd": "bands/the-doors/characters/jim-morrison_hd.webp",
+        "parts": "bands/the-doors/characters/jim-morrison_parts.webp",
+        "rig": "bands/the-doors/characters/jim-morrison.rig.json"
+      }
+    },
+    {
+      "name": "John Densmore",
+      "slug": "john-densmore",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        608,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-doors/characters/john-densmore.svg",
+        "webp": "bands/the-doors/characters/john-densmore.webp",
+        "webpHd": "bands/the-doors/characters/john-densmore_hd.webp",
+        "parts": "bands/the-doors/characters/john-densmore_parts.webp",
+        "rig": "bands/the-doors/characters/john-densmore.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "rock_and_roll",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_club.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ffba67",
+    "accent": "#8c3b32",
+    "fx": "warm"
+  },
+  "version": 1
+}

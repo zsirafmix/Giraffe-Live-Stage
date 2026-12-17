@@ -1,0 +1,157 @@
+{
+  "id": "sex-pistols",
+  "name": "Sex Pistols",
+  "altNames": [
+    "The Sex Pistols"
+  ],
+  "genre": "punk_rock",
+  "styleId": "punk",
+  "era": "1977",
+  "country": "GB",
+  "members": [
+    {
+      "name": "John Lydon",
+      "slug": "john-lydon",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_handheld"
+      ],
+      "stagePos": [
+        188,
+        258
+      ],
+      "files": {
+        "svg": "bands/sex-pistols/characters/john-lydon.svg",
+        "webp": "bands/sex-pistols/characters/john-lydon.webp",
+        "webpHd": "bands/sex-pistols/characters/john-lydon_hd.webp",
+        "parts": "bands/sex-pistols/characters/john-lydon_parts.webp",
+        "rig": "bands/sex-pistols/characters/john-lydon.rig.json"
+      }
+    },
+    {
+      "name": "Frank Carter",
+      "slug": "frank-carter",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/sex-pistols/characters/frank-carter.svg",
+        "webp": "bands/sex-pistols/characters/frank-carter.webp",
+        "webpHd": "bands/sex-pistols/characters/frank-carter_hd.webp",
+        "parts": "bands/sex-pistols/characters/frank-carter_parts.webp",
+        "rig": "bands/sex-pistols/characters/frank-carter.rig.json"
+      }
+    },
+    {
+      "name": "Steve Jones",
+      "slug": "steve-jones",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/sex-pistols/characters/steve-jones.svg",
+        "webp": "bands/sex-pistols/characters/steve-jones.webp",
+        "webpHd": "bands/sex-pistols/characters/steve-jones_hd.webp",
+        "parts": "bands/sex-pistols/characters/steve-jones_parts.webp",
+        "rig": "bands/sex-pistols/characters/steve-jones.rig.json"
+      }
+    },
+    {
+      "name": "Paul Cook",
+      "slug": "paul-cook",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        502,
+        216
+      ],
+      "files": {
+        "svg": "bands/sex-pistols/characters/paul-cook.svg",
+        "webp": "bands/sex-pistols/characters/paul-cook.webp",
+        "webpHd": "bands/sex-pistols/characters/paul-cook_hd.webp",
+        "parts": "bands/sex-pistols/characters/paul-cook_parts.webp",
+        "rig": "bands/sex-pistols/characters/paul-cook.rig.json"
+      }
+    },
+    {
+      "name": "Glen Matlock",
+      "slug": "glen-matlock",
+      "role": "bass",
+      "roles": [
+        "lead_vocals",
+        "bass"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/sex-pistols/characters/glen-matlock.svg",
+        "webp": "bands/sex-pistols/characters/glen-matlock.webp",
+        "webpHd": "bands/sex-pistols/characters/glen-matlock_hd.webp",
+        "parts": "bands/sex-pistols/characters/glen-matlock_parts.webp",
+        "rig": "bands/sex-pistols/characters/glen-matlock.rig.json"
+      }
+    },
+    {
+      "name": "Sid Vicious",
+      "slug": "sid-vicious",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        712,
+        258
+      ],
+      "files": {
+        "svg": "bands/sex-pistols/characters/sid-vicious.svg",
+        "webp": "bands/sex-pistols/characters/sid-vicious.webp",
+        "webpHd": "bands/sex-pistols/characters/sid-vicious_hd.webp",
+        "parts": "bands/sex-pistols/characters/sid-vicious_parts.webp",
+        "rig": "bands/sex-pistols/characters/sid-vicious.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "punk",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ee4d62",
+    "accent": "#47d3bb",
+    "fx": "strobe"
+  },
+  "version": 1
+}

@@ -1,0 +1,113 @@
+{
+  "id": "the-jimi-hendrix-experience",
+  "name": "The Jimi Hendrix Experience",
+  "altNames": [],
+  "genre": "classic_rock",
+  "styleId": "rock_and_roll",
+  "era": "1967",
+  "country": "US",
+  "members": [
+    {
+      "name": "Mitch Mitchell",
+      "slug": "mitch-mitchell",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        292,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-jimi-hendrix-experience/characters/mitch-mitchell.svg",
+        "webp": "bands/the-jimi-hendrix-experience/characters/mitch-mitchell.webp",
+        "webpHd": "bands/the-jimi-hendrix-experience/characters/mitch-mitchell_hd.webp",
+        "parts": "bands/the-jimi-hendrix-experience/characters/mitch-mitchell_parts.webp",
+        "rig": "bands/the-jimi-hendrix-experience/characters/mitch-mitchell.rig.json"
+      }
+    },
+    {
+      "name": "Jimi Hendrix",
+      "slug": "jimi-hendrix",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-jimi-hendrix-experience/characters/jimi-hendrix.svg",
+        "webp": "bands/the-jimi-hendrix-experience/characters/jimi-hendrix.webp",
+        "webpHd": "bands/the-jimi-hendrix-experience/characters/jimi-hendrix_hd.webp",
+        "parts": "bands/the-jimi-hendrix-experience/characters/jimi-hendrix_parts.webp",
+        "rig": "bands/the-jimi-hendrix-experience/characters/jimi-hendrix.rig.json"
+      }
+    },
+    {
+      "name": "Noel Redding",
+      "slug": "noel-redding",
+      "role": "bass",
+      "roles": [
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-jimi-hendrix-experience/characters/noel-redding.svg",
+        "webp": "bands/the-jimi-hendrix-experience/characters/noel-redding.webp",
+        "webpHd": "bands/the-jimi-hendrix-experience/characters/noel-redding_hd.webp",
+        "parts": "bands/the-jimi-hendrix-experience/characters/noel-redding_parts.webp",
+        "rig": "bands/the-jimi-hendrix-experience/characters/noel-redding.rig.json"
+      }
+    },
+    {
+      "name": "Billy Cox",
+      "slug": "billy-cox",
+      "role": "lead_guitar",
+      "roles": [
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-jimi-hendrix-experience/characters/billy-cox.svg",
+        "webp": "bands/the-jimi-hendrix-experience/characters/billy-cox.webp",
+        "webpHd": "bands/the-jimi-hendrix-experience/characters/billy-cox_hd.webp",
+        "parts": "bands/the-jimi-hendrix-experience/characters/billy-cox_parts.webp",
+        "rig": "bands/the-jimi-hendrix-experience/characters/billy-cox.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "rock_and_roll",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_club.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ffba67",
+    "accent": "#8c3b32",
+    "fx": "warm"
+  },
+  "version": 1
+}

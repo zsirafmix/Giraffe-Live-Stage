@@ -1,0 +1,120 @@
+{
+  "id": "pink-floyd",
+  "name": "Pink Floyd",
+  "altNames": [
+    "Floyd",
+    "Pink Floid",
+    "Pink flojd",
+    "The Pink Floyd",
+    "Пинк Флойд"
+  ],
+  "genre": "classic_rock",
+  "styleId": "rock_and_roll",
+  "era": "1973",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Richard Wright",
+      "slug": "richard-wright",
+      "role": "keyboards",
+      "roles": [
+        "keyboards",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "keyboard_stage"
+      ],
+      "stagePos": [
+        292,
+        216
+      ],
+      "files": {
+        "svg": "bands/pink-floyd/characters/richard-wright.svg",
+        "webp": "bands/pink-floyd/characters/richard-wright.webp",
+        "webpHd": "bands/pink-floyd/characters/richard-wright_hd.webp",
+        "parts": "bands/pink-floyd/characters/richard-wright_parts.webp",
+        "rig": "bands/pink-floyd/characters/richard-wright.rig.json"
+      }
+    },
+    {
+      "name": "Roger Waters",
+      "slug": "roger-waters",
+      "role": "bass",
+      "roles": [
+        "bass",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/pink-floyd/characters/roger-waters.svg",
+        "webp": "bands/pink-floyd/characters/roger-waters.webp",
+        "webpHd": "bands/pink-floyd/characters/roger-waters_hd.webp",
+        "parts": "bands/pink-floyd/characters/roger-waters_parts.webp",
+        "rig": "bands/pink-floyd/characters/roger-waters.rig.json"
+      }
+    },
+    {
+      "name": "Nick Mason",
+      "slug": "nick-mason",
+      "role": "drums",
+      "roles": [
+        "drums",
+        "percussion"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        502,
+        216
+      ],
+      "files": {
+        "svg": "bands/pink-floyd/characters/nick-mason.svg",
+        "webp": "bands/pink-floyd/characters/nick-mason.webp",
+        "webpHd": "bands/pink-floyd/characters/nick-mason_hd.webp",
+        "parts": "bands/pink-floyd/characters/nick-mason_parts.webp",
+        "rig": "bands/pink-floyd/characters/nick-mason.rig.json"
+      }
+    },
+    {
+      "name": "David Gilmour",
+      "slug": "david-gilmour",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/pink-floyd/characters/david-gilmour.svg",
+        "webp": "bands/pink-floyd/characters/david-gilmour.webp",
+        "webpHd": "bands/pink-floyd/characters/david-gilmour_hd.webp",
+        "parts": "bands/pink-floyd/characters/david-gilmour_parts.webp",
+        "rig": "bands/pink-floyd/characters/david-gilmour.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "rock_and_roll",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_club.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ffba67",
+    "accent": "#8c3b32",
+    "fx": "warm"
+  },
+  "version": 1
+}

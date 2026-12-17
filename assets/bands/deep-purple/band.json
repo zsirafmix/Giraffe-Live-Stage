@@ -1,0 +1,143 @@
+{
+  "id": "deep-purple",
+  "name": "Deep Purple",
+  "altNames": [
+    "DP",
+    "Dee Purple",
+    "Deep Purpel",
+    "Deep Purple and The Royal Philharmonic Orchestra",
+    "Dep Purpel",
+    "Dep Purple"
+  ],
+  "genre": "hard_rock",
+  "styleId": "hard_rock",
+  "era": "1972",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Ritchie Blackmore",
+      "slug": "ritchie-blackmore",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        240,
+        258
+      ],
+      "files": {
+        "svg": "bands/deep-purple/characters/ritchie-blackmore.svg",
+        "webp": "bands/deep-purple/characters/ritchie-blackmore.webp",
+        "webpHd": "bands/deep-purple/characters/ritchie-blackmore_hd.webp",
+        "parts": "bands/deep-purple/characters/ritchie-blackmore_parts.webp",
+        "rig": "bands/deep-purple/characters/ritchie-blackmore.rig.json"
+      }
+    },
+    {
+      "name": "Jon Lord",
+      "slug": "jon-lord",
+      "role": "keyboards",
+      "roles": [
+        "backing_vocals",
+        "keyboards"
+      ],
+      "instruments": [
+        "keyboard_stage"
+      ],
+      "stagePos": [
+        345,
+        216
+      ],
+      "files": {
+        "svg": "bands/deep-purple/characters/jon-lord.svg",
+        "webp": "bands/deep-purple/characters/jon-lord.webp",
+        "webpHd": "bands/deep-purple/characters/jon-lord_hd.webp",
+        "parts": "bands/deep-purple/characters/jon-lord_parts.webp",
+        "rig": "bands/deep-purple/characters/jon-lord.rig.json"
+      }
+    },
+    {
+      "name": "Ian Paice",
+      "slug": "ian-paice",
+      "role": "drums",
+      "roles": [
+        "drums",
+        "percussion"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        450,
+        216
+      ],
+      "files": {
+        "svg": "bands/deep-purple/characters/ian-paice.svg",
+        "webp": "bands/deep-purple/characters/ian-paice.webp",
+        "webpHd": "bands/deep-purple/characters/ian-paice_hd.webp",
+        "parts": "bands/deep-purple/characters/ian-paice_parts.webp",
+        "rig": "bands/deep-purple/characters/ian-paice.rig.json"
+      }
+    },
+    {
+      "name": "Ian Gillan",
+      "slug": "ian-gillan",
+      "role": "harmonica",
+      "roles": [
+        "harmonica",
+        "lead_vocals",
+        "percussion"
+      ],
+      "instruments": [
+        "harmonica"
+      ],
+      "stagePos": [
+        555,
+        258
+      ],
+      "files": {
+        "svg": "bands/deep-purple/characters/ian-gillan.svg",
+        "webp": "bands/deep-purple/characters/ian-gillan.webp",
+        "webpHd": "bands/deep-purple/characters/ian-gillan_hd.webp",
+        "parts": "bands/deep-purple/characters/ian-gillan_parts.webp",
+        "rig": "bands/deep-purple/characters/ian-gillan.rig.json"
+      }
+    },
+    {
+      "name": "Roger Glover",
+      "slug": "roger-glover",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_rick"
+      ],
+      "stagePos": [
+        660,
+        258
+      ],
+      "files": {
+        "svg": "bands/deep-purple/characters/roger-glover.svg",
+        "webp": "bands/deep-purple/characters/roger-glover.webp",
+        "webpHd": "bands/deep-purple/characters/roger-glover_hd.webp",
+        "parts": "bands/deep-purple/characters/roger-glover_parts.webp",
+        "rig": "bands/deep-purple/characters/roger-glover.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#f5ba40",
+    "fx": "spots"
+  },
+  "version": 1
+}

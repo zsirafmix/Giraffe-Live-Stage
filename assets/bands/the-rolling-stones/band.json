@@ -1,0 +1,139 @@
+{
+  "id": "the-rolling-stones",
+  "name": "The Rolling Stones",
+  "altNames": [],
+  "genre": "classic_rock",
+  "styleId": "rock_and_roll",
+  "era": "1971",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Mick Jagger",
+      "slug": "mick-jagger",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "piano",
+        "harmonica",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        240,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-rolling-stones/characters/mick-jagger.svg",
+        "webp": "bands/the-rolling-stones/characters/mick-jagger.webp",
+        "webpHd": "bands/the-rolling-stones/characters/mick-jagger_hd.webp",
+        "parts": "bands/the-rolling-stones/characters/mick-jagger_parts.webp",
+        "rig": "bands/the-rolling-stones/characters/mick-jagger.rig.json"
+      }
+    },
+    {
+      "name": "Keith Richards",
+      "slug": "keith-richards",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-rolling-stones/characters/keith-richards.svg",
+        "webp": "bands/the-rolling-stones/characters/keith-richards.webp",
+        "webpHd": "bands/the-rolling-stones/characters/keith-richards_hd.webp",
+        "parts": "bands/the-rolling-stones/characters/keith-richards_parts.webp",
+        "rig": "bands/the-rolling-stones/characters/keith-richards.rig.json"
+      }
+    },
+    {
+      "name": "Bill Wyman",
+      "slug": "bill-wyman",
+      "role": "bass",
+      "roles": [
+        "bass",
+        "upright_bass",
+        "keyboards"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-rolling-stones/characters/bill-wyman.svg",
+        "webp": "bands/the-rolling-stones/characters/bill-wyman.webp",
+        "webpHd": "bands/the-rolling-stones/characters/bill-wyman_hd.webp",
+        "parts": "bands/the-rolling-stones/characters/bill-wyman_parts.webp",
+        "rig": "bands/the-rolling-stones/characters/bill-wyman.rig.json"
+      }
+    },
+    {
+      "name": "Mick Taylor",
+      "slug": "mick-taylor",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar",
+        "keyboards",
+        "bass"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        555,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-rolling-stones/characters/mick-taylor.svg",
+        "webp": "bands/the-rolling-stones/characters/mick-taylor.webp",
+        "webpHd": "bands/the-rolling-stones/characters/mick-taylor_hd.webp",
+        "parts": "bands/the-rolling-stones/characters/mick-taylor_parts.webp",
+        "rig": "bands/the-rolling-stones/characters/mick-taylor.rig.json"
+      }
+    },
+    {
+      "name": "Charlie Watts",
+      "slug": "charlie-watts",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        660,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-rolling-stones/characters/charlie-watts.svg",
+        "webp": "bands/the-rolling-stones/characters/charlie-watts.webp",
+        "webpHd": "bands/the-rolling-stones/characters/charlie-watts_hd.webp",
+        "parts": "bands/the-rolling-stones/characters/charlie-watts_parts.webp",
+        "rig": "bands/the-rolling-stones/characters/charlie-watts.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "rock_and_roll",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_club.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ffba67",
+    "accent": "#8c3b32",
+    "fx": "warm"
+  },
+  "version": 1
+}

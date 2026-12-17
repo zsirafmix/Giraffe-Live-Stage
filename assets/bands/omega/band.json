@@ -1,0 +1,135 @@
+{
+  "id": "omega",
+  "name": "Omega",
+  "altNames": [
+    "Omega Együttes",
+    "Omega Redstar"
+  ],
+  "genre": "hungarian_rock_punk",
+  "styleId": "hard_rock",
+  "era": "1974",
+  "country": "HU",
+  "members": [
+    {
+      "name": "György Molnár",
+      "slug": "gyorgy-molnar",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        240,
+        258
+      ],
+      "files": {
+        "svg": "bands/omega/characters/gyorgy-molnar.svg",
+        "webp": "bands/omega/characters/gyorgy-molnar.webp",
+        "webpHd": "bands/omega/characters/gyorgy-molnar_hd.webp",
+        "parts": "bands/omega/characters/gyorgy-molnar_parts.webp",
+        "rig": "bands/omega/characters/gyorgy-molnar.rig.json"
+      }
+    },
+    {
+      "name": "Debreczeni Ferenc",
+      "slug": "debreczeni-ferenc",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        345,
+        216
+      ],
+      "files": {
+        "svg": "bands/omega/characters/debreczeni-ferenc.svg",
+        "webp": "bands/omega/characters/debreczeni-ferenc.webp",
+        "webpHd": "bands/omega/characters/debreczeni-ferenc_hd.webp",
+        "parts": "bands/omega/characters/debreczeni-ferenc_parts.webp",
+        "rig": "bands/omega/characters/debreczeni-ferenc.rig.json"
+      }
+    },
+    {
+      "name": "Kóbor János",
+      "slug": "kobor-janos",
+      "role": "rhythm_guitar",
+      "roles": [
+        "rhythm_guitar"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/omega/characters/kobor-janos.svg",
+        "webp": "bands/omega/characters/kobor-janos.webp",
+        "webpHd": "bands/omega/characters/kobor-janos_hd.webp",
+        "parts": "bands/omega/characters/kobor-janos_parts.webp",
+        "rig": "bands/omega/characters/kobor-janos.rig.json"
+      }
+    },
+    {
+      "name": "Benkő László",
+      "slug": "benko-laszlo",
+      "role": "trumpet",
+      "roles": [
+        "trumpet"
+      ],
+      "instruments": [
+        "trumpet"
+      ],
+      "stagePos": [
+        555,
+        258
+      ],
+      "files": {
+        "svg": "bands/omega/characters/benko-laszlo.svg",
+        "webp": "bands/omega/characters/benko-laszlo.webp",
+        "webpHd": "bands/omega/characters/benko-laszlo_hd.webp",
+        "parts": "bands/omega/characters/benko-laszlo_parts.webp",
+        "rig": "bands/omega/characters/benko-laszlo.rig.json"
+      }
+    },
+    {
+      "name": "Mihály Tamás",
+      "slug": "mihaly-tamas",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        660,
+        258
+      ],
+      "files": {
+        "svg": "bands/omega/characters/mihaly-tamas.svg",
+        "webp": "bands/omega/characters/mihaly-tamas.webp",
+        "webpHd": "bands/omega/characters/mihaly-tamas_hd.webp",
+        "parts": "bands/omega/characters/mihaly-tamas_parts.webp",
+        "rig": "bands/omega/characters/mihaly-tamas.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#47d3bb",
+    "fx": "spots"
+  },
+  "version": 1
+}

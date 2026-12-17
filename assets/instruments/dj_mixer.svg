@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <g id="instrument_dj_mixer">
+    <rect x="58.0" y="102.0" width="124.0" height="32.0" rx="6.0" fill="#202433" stroke="#161123" stroke-width="4"/>
+    <ellipse cx="88.0" cy="118.0" rx="18.0" ry="12.0" fill="#4cc9f0" stroke="#161123" stroke-width="3"/>
+    <ellipse cx="152.0" cy="118.0" rx="18.0" ry="12.0" fill="#4cc9f0" stroke="#161123" stroke-width="3"/>
+    <polyline points="76.0,134.0 76.0,188.0" fill="none" stroke="#a79ab8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="164.0,134.0 164.0,188.0" fill="none" stroke="#a79ab8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+{
+  "id": "bon-jovi",
+  "name": "Bon Jovi",
+  "altNames": [],
+  "genre": "hard_rock",
+  "styleId": "hard_rock",
+  "era": "1986",
+  "country": "US",
+  "members": [
+    {
+      "name": "Richie Sambora",
+      "slug": "richie-sambora",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        390,
+        258
+      ],
+      "files": {
+        "svg": "bands/bon-jovi/characters/richie-sambora.svg",
+        "webp": "bands/bon-jovi/characters/richie-sambora.webp",
+        "webpHd": "bands/bon-jovi/characters/richie-sambora_hd.webp",
+        "parts": "bands/bon-jovi/characters/richie-sambora_parts.webp",
+        "rig": "bands/bon-jovi/characters/richie-sambora.rig.json"
+      }
+    },
+    {
+      "name": "Alec John Such",
+      "slug": "alec-john-such",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        510,
+        258
+      ],
+      "files": {
+        "svg": "bands/bon-jovi/characters/alec-john-such.svg",
+        "webp": "bands/bon-jovi/characters/alec-john-such.webp",
+        "webpHd": "bands/bon-jovi/characters/alec-john-such_hd.webp",
+        "parts": "bands/bon-jovi/characters/alec-john-such_parts.webp",
+        "rig": "bands/bon-jovi/characters/alec-john-such.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#f5ba40",
+    "fx": "spots"
+  },
+  "version": 1
+}

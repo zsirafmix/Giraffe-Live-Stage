@@ -1,0 +1,138 @@
+{
+  "id": "locomotiv-gt",
+  "name": "Locomotiv GT",
+  "altNames": [
+    "LGT",
+    "Locomotiv Gt.",
+    "Locomotive GT",
+    "Lokomotiv GT"
+  ],
+  "genre": "hungarian_rock_punk",
+  "styleId": "hard_rock",
+  "era": "1974",
+  "country": "HU",
+  "members": [
+    {
+      "name": "Presser Gábor",
+      "slug": "presser-gabor",
+      "role": "keyboards",
+      "roles": [
+        "keyboards",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "keyboard_stage"
+      ],
+      "stagePos": [
+        240,
+        216
+      ],
+      "files": {
+        "svg": "bands/locomotiv-gt/characters/presser-gabor.svg",
+        "webp": "bands/locomotiv-gt/characters/presser-gabor.webp",
+        "webpHd": "bands/locomotiv-gt/characters/presser-gabor_hd.webp",
+        "parts": "bands/locomotiv-gt/characters/presser-gabor_parts.webp",
+        "rig": "bands/locomotiv-gt/characters/presser-gabor.rig.json"
+      }
+    },
+    {
+      "name": "Somló Tamás",
+      "slug": "somlo-tamas",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/locomotiv-gt/characters/somlo-tamas.svg",
+        "webp": "bands/locomotiv-gt/characters/somlo-tamas.webp",
+        "webpHd": "bands/locomotiv-gt/characters/somlo-tamas_hd.webp",
+        "parts": "bands/locomotiv-gt/characters/somlo-tamas_parts.webp",
+        "rig": "bands/locomotiv-gt/characters/somlo-tamas.rig.json"
+      }
+    },
+    {
+      "name": "Karácsony János",
+      "slug": "karacsony-janos",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/locomotiv-gt/characters/karacsony-janos.svg",
+        "webp": "bands/locomotiv-gt/characters/karacsony-janos.webp",
+        "webpHd": "bands/locomotiv-gt/characters/karacsony-janos_hd.webp",
+        "parts": "bands/locomotiv-gt/characters/karacsony-janos_parts.webp",
+        "rig": "bands/locomotiv-gt/characters/karacsony-janos.rig.json"
+      }
+    },
+    {
+      "name": "József Laux",
+      "slug": "jozsef-laux",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        555,
+        216
+      ],
+      "files": {
+        "svg": "bands/locomotiv-gt/characters/jozsef-laux.svg",
+        "webp": "bands/locomotiv-gt/characters/jozsef-laux.webp",
+        "webpHd": "bands/locomotiv-gt/characters/jozsef-laux_hd.webp",
+        "parts": "bands/locomotiv-gt/characters/jozsef-laux_parts.webp",
+        "rig": "bands/locomotiv-gt/characters/jozsef-laux.rig.json"
+      }
+    },
+    {
+      "name": "Barta Tamás",
+      "slug": "barta-tamas",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        660,
+        258
+      ],
+      "files": {
+        "svg": "bands/locomotiv-gt/characters/barta-tamas.svg",
+        "webp": "bands/locomotiv-gt/characters/barta-tamas.webp",
+        "webpHd": "bands/locomotiv-gt/characters/barta-tamas_hd.webp",
+        "parts": "bands/locomotiv-gt/characters/barta-tamas_parts.webp",
+        "rig": "bands/locomotiv-gt/characters/barta-tamas.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#47d3bb",
+    "fx": "spots"
+  },
+  "version": 1
+}

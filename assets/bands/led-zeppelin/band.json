@@ -1,0 +1,117 @@
+{
+  "id": "led-zeppelin",
+  "name": "Led Zeppelin",
+  "altNames": [
+    "Bootleg Zeppelin",
+    "LZ",
+    "Led Zep",
+    "Led Zepellin",
+    "Led Zepplelin"
+  ],
+  "genre": "hard_rock",
+  "styleId": "hard_rock",
+  "era": "1973",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Jimmy Page",
+      "slug": "jimmy-page",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/led-zeppelin/characters/jimmy-page.svg",
+        "webp": "bands/led-zeppelin/characters/jimmy-page.webp",
+        "webpHd": "bands/led-zeppelin/characters/jimmy-page_hd.webp",
+        "parts": "bands/led-zeppelin/characters/jimmy-page_parts.webp",
+        "rig": "bands/led-zeppelin/characters/jimmy-page.rig.json"
+      }
+    },
+    {
+      "name": "John Bonham",
+      "slug": "john-bonham",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        398,
+        216
+      ],
+      "files": {
+        "svg": "bands/led-zeppelin/characters/john-bonham.svg",
+        "webp": "bands/led-zeppelin/characters/john-bonham.webp",
+        "webpHd": "bands/led-zeppelin/characters/john-bonham_hd.webp",
+        "parts": "bands/led-zeppelin/characters/john-bonham_parts.webp",
+        "rig": "bands/led-zeppelin/characters/john-bonham.rig.json"
+      }
+    },
+    {
+      "name": "John Paul Jones",
+      "slug": "john-paul-jones",
+      "role": "bass",
+      "roles": [
+        "bass",
+        "keyboards"
+      ],
+      "instruments": [
+        "bass_rick"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/led-zeppelin/characters/john-paul-jones.svg",
+        "webp": "bands/led-zeppelin/characters/john-paul-jones.webp",
+        "webpHd": "bands/led-zeppelin/characters/john-paul-jones_hd.webp",
+        "parts": "bands/led-zeppelin/characters/john-paul-jones_parts.webp",
+        "rig": "bands/led-zeppelin/characters/john-paul-jones.rig.json"
+      }
+    },
+    {
+      "name": "Robert Plant",
+      "slug": "robert-plant",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/led-zeppelin/characters/robert-plant.svg",
+        "webp": "bands/led-zeppelin/characters/robert-plant.webp",
+        "webpHd": "bands/led-zeppelin/characters/robert-plant_hd.webp",
+        "parts": "bands/led-zeppelin/characters/robert-plant_parts.webp",
+        "rig": "bands/led-zeppelin/characters/robert-plant.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#f5ba40",
+    "fx": "spots"
+  },
+  "version": 1
+}

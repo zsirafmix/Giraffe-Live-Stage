@@ -1,0 +1,162 @@
+{
+  "id": "rammstein",
+  "name": "Rammstein",
+  "altNames": [
+    "Ramstein",
+    "Ramms+ein",
+    "Rammstien",
+    "Tempelprayers",
+    "ラムシュタイン"
+  ],
+  "genre": "heavy_thrash_metal",
+  "styleId": "heavy_metal",
+  "era": "2001",
+  "country": "DE",
+  "members": [
+    {
+      "name": "Christian Lorenz",
+      "slug": "christian-lorenz",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "keyboard_stage"
+      ],
+      "stagePos": [
+        188,
+        216
+      ],
+      "files": {
+        "svg": "bands/rammstein/characters/christian-lorenz.svg",
+        "webp": "bands/rammstein/characters/christian-lorenz.webp",
+        "webpHd": "bands/rammstein/characters/christian-lorenz_hd.webp",
+        "parts": "bands/rammstein/characters/christian-lorenz_parts.webp",
+        "rig": "bands/rammstein/characters/christian-lorenz.rig.json"
+      }
+    },
+    {
+      "name": "Christoph Schneider",
+      "slug": "christoph-schneider",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_metal"
+      ],
+      "stagePos": [
+        292,
+        216
+      ],
+      "files": {
+        "svg": "bands/rammstein/characters/christoph-schneider.svg",
+        "webp": "bands/rammstein/characters/christoph-schneider.webp",
+        "webpHd": "bands/rammstein/characters/christoph-schneider_hd.webp",
+        "parts": "bands/rammstein/characters/christoph-schneider_parts.webp",
+        "rig": "bands/rammstein/characters/christoph-schneider.rig.json"
+      }
+    },
+    {
+      "name": "Oliver Riedel",
+      "slug": "oliver-riedel",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/rammstein/characters/oliver-riedel.svg",
+        "webp": "bands/rammstein/characters/oliver-riedel.webp",
+        "webpHd": "bands/rammstein/characters/oliver-riedel_hd.webp",
+        "parts": "bands/rammstein/characters/oliver-riedel_parts.webp",
+        "rig": "bands/rammstein/characters/oliver-riedel.rig.json"
+      }
+    },
+    {
+      "name": "Paul Landers",
+      "slug": "paul-landers",
+      "role": "lead_guitar",
+      "roles": [
+        "backing_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/rammstein/characters/paul-landers.svg",
+        "webp": "bands/rammstein/characters/paul-landers.webp",
+        "webpHd": "bands/rammstein/characters/paul-landers_hd.webp",
+        "parts": "bands/rammstein/characters/paul-landers_parts.webp",
+        "rig": "bands/rammstein/characters/paul-landers.rig.json"
+      }
+    },
+    {
+      "name": "Richard Z. Kruspe",
+      "slug": "richard-z-kruspe",
+      "role": "lead_guitar",
+      "roles": [
+        "backing_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/rammstein/characters/richard-z-kruspe.svg",
+        "webp": "bands/rammstein/characters/richard-z-kruspe.webp",
+        "webpHd": "bands/rammstein/characters/richard-z-kruspe_hd.webp",
+        "parts": "bands/rammstein/characters/richard-z-kruspe_parts.webp",
+        "rig": "bands/rammstein/characters/richard-z-kruspe.rig.json"
+      }
+    },
+    {
+      "name": "Till Lindemann",
+      "slug": "till-lindemann",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        712,
+        258
+      ],
+      "files": {
+        "svg": "bands/rammstein/characters/till-lindemann.svg",
+        "webp": "bands/rammstein/characters/till-lindemann.webp",
+        "webpHd": "bands/rammstein/characters/till-lindemann_hd.webp",
+        "parts": "bands/rammstein/characters/till-lindemann_parts.webp",
+        "rig": "bands/rammstein/characters/till-lindemann.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "heavy_metal",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#d90429",
+    "accent": "#a088ff",
+    "fx": "sparks"
+  },
+  "version": 1
+}

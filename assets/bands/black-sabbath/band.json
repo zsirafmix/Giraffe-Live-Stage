@@ -1,0 +1,118 @@
+{
+  "id": "black-sabbath",
+  "name": "Black Sabbath",
+  "altNames": [
+    "Blac Sabat",
+    "Black Sabath",
+    "Black Sabbat",
+    "Blak Sabbath",
+    "Blakc Sabbath"
+  ],
+  "genre": "heavy_thrash_metal",
+  "styleId": "heavy_metal",
+  "era": "1973",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Ozzy Osbourne",
+      "slug": "ozzy-osbourne",
+      "role": "harmonica",
+      "roles": [
+        "lead_vocals",
+        "harmonica"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/black-sabbath/characters/ozzy-osbourne.svg",
+        "webp": "bands/black-sabbath/characters/ozzy-osbourne.webp",
+        "webpHd": "bands/black-sabbath/characters/ozzy-osbourne_hd.webp",
+        "parts": "bands/black-sabbath/characters/ozzy-osbourne_parts.webp",
+        "rig": "bands/black-sabbath/characters/ozzy-osbourne.rig.json"
+      }
+    },
+    {
+      "name": "Geezer Butler",
+      "slug": "geezer-butler",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_rick"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/black-sabbath/characters/geezer-butler.svg",
+        "webp": "bands/black-sabbath/characters/geezer-butler.webp",
+        "webpHd": "bands/black-sabbath/characters/geezer-butler_hd.webp",
+        "parts": "bands/black-sabbath/characters/geezer-butler_parts.webp",
+        "rig": "bands/black-sabbath/characters/geezer-butler.rig.json"
+      }
+    },
+    {
+      "name": "Bill Ward",
+      "slug": "bill-ward",
+      "role": "drums",
+      "roles": [
+        "backing_vocals",
+        "drums"
+      ],
+      "instruments": [
+        "drum_metal"
+      ],
+      "stagePos": [
+        502,
+        216
+      ],
+      "files": {
+        "svg": "bands/black-sabbath/characters/bill-ward.svg",
+        "webp": "bands/black-sabbath/characters/bill-ward.webp",
+        "webpHd": "bands/black-sabbath/characters/bill-ward_hd.webp",
+        "parts": "bands/black-sabbath/characters/bill-ward_parts.webp",
+        "rig": "bands/black-sabbath/characters/bill-ward.rig.json"
+      }
+    },
+    {
+      "name": "Tony Iommi",
+      "slug": "tony-iommi",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/black-sabbath/characters/tony-iommi.svg",
+        "webp": "bands/black-sabbath/characters/tony-iommi.webp",
+        "webpHd": "bands/black-sabbath/characters/tony-iommi_hd.webp",
+        "parts": "bands/black-sabbath/characters/tony-iommi_parts.webp",
+        "rig": "bands/black-sabbath/characters/tony-iommi.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "heavy_metal",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#d90429",
+    "accent": "#a088ff",
+    "fx": "sparks"
+  },
+  "version": 1
+}

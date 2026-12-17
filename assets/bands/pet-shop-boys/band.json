@@ -1,0 +1,72 @@
+{
+  "id": "pet-shop-boys",
+  "name": "Pet Shop Boys",
+  "altNames": [
+    "Neil Tennant and Chris Lowe",
+    "PSB",
+    "Petshop Boys",
+    "The Pet Shop Boys",
+    "ペット・ショップ・ボーイズ"
+  ],
+  "genre": "electronic_synthpop",
+  "styleId": "synthpop",
+  "era": "1987",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Chris Lowe",
+      "slug": "chris-lowe",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        390,
+        258
+      ],
+      "files": {
+        "svg": "bands/pet-shop-boys/characters/chris-lowe.svg",
+        "webp": "bands/pet-shop-boys/characters/chris-lowe.webp",
+        "webpHd": "bands/pet-shop-boys/characters/chris-lowe_hd.webp",
+        "parts": "bands/pet-shop-boys/characters/chris-lowe_parts.webp",
+        "rig": "bands/pet-shop-boys/characters/chris-lowe.rig.json"
+      }
+    },
+    {
+      "name": "Neil Tennant",
+      "slug": "neil-tennant",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        510,
+        258
+      ],
+      "files": {
+        "svg": "bands/pet-shop-boys/characters/neil-tennant.svg",
+        "webp": "bands/pet-shop-boys/characters/neil-tennant.webp",
+        "webpHd": "bands/pet-shop-boys/characters/neil-tennant_hd.webp",
+        "parts": "bands/pet-shop-boys/characters/neil-tennant_parts.webp",
+        "rig": "bands/pet-shop-boys/characters/neil-tennant.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "synthpop",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_electro.jpg",
+  "recommendedLighting": {
+    "spotColor": "#4cc9f0",
+    "accent": "#c77dff",
+    "fx": "lasers"
+  },
+  "version": 1
+}

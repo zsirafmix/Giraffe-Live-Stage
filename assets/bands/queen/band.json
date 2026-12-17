@@ -1,0 +1,115 @@
+{
+  "id": "queen",
+  "name": "Queen",
+  "altNames": [
+    "クイーン",
+    "皇后乐队"
+  ],
+  "genre": "classic_rock",
+  "styleId": "rock_and_roll",
+  "era": "1978",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Brian May",
+      "slug": "brian-may",
+      "role": "lead_guitar",
+      "roles": [
+        "backing_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/queen/characters/brian-may.svg",
+        "webp": "bands/queen/characters/brian-may.webp",
+        "webpHd": "bands/queen/characters/brian-may_hd.webp",
+        "parts": "bands/queen/characters/brian-may_parts.webp",
+        "rig": "bands/queen/characters/brian-may.rig.json"
+      }
+    },
+    {
+      "name": "Roger Taylor",
+      "slug": "roger-taylor",
+      "role": "drums",
+      "roles": [
+        "backing_vocals",
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        398,
+        216
+      ],
+      "files": {
+        "svg": "bands/queen/characters/roger-taylor.svg",
+        "webp": "bands/queen/characters/roger-taylor.webp",
+        "webpHd": "bands/queen/characters/roger-taylor_hd.webp",
+        "parts": "bands/queen/characters/roger-taylor_parts.webp",
+        "rig": "bands/queen/characters/roger-taylor.rig.json"
+      }
+    },
+    {
+      "name": "John Deacon",
+      "slug": "john-deacon",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/queen/characters/john-deacon.svg",
+        "webp": "bands/queen/characters/john-deacon.webp",
+        "webpHd": "bands/queen/characters/john-deacon_hd.webp",
+        "parts": "bands/queen/characters/john-deacon_parts.webp",
+        "rig": "bands/queen/characters/john-deacon.rig.json"
+      }
+    },
+    {
+      "name": "Freddie Mercury",
+      "slug": "freddie-mercury",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/queen/characters/freddie-mercury.svg",
+        "webp": "bands/queen/characters/freddie-mercury.webp",
+        "webpHd": "bands/queen/characters/freddie-mercury_hd.webp",
+        "parts": "bands/queen/characters/freddie-mercury_parts.webp",
+        "rig": "bands/queen/characters/freddie-mercury.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "rock_and_roll",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_club.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ffba67",
+    "accent": "#8c3b32",
+    "fx": "warm"
+  },
+  "version": 1
+}

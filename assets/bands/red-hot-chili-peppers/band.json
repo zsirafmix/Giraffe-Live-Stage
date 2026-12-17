@@ -1,0 +1,117 @@
+{
+  "id": "red-hot-chili-peppers",
+  "name": "Red Hot Chili Peppers",
+  "altNames": [
+    "Chili Peppers",
+    "Chilis",
+    "Red Chili Peppers",
+    "Red Hots Chili",
+    "RHCP",
+    "Red Hot Chilli Peppers"
+  ],
+  "genre": "alt_grunge",
+  "styleId": "grunge",
+  "era": "1999",
+  "country": "US",
+  "members": [
+    {
+      "name": "Anthony Kiedis",
+      "slug": "anthony-kiedis",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/red-hot-chili-peppers/characters/anthony-kiedis.svg",
+        "webp": "bands/red-hot-chili-peppers/characters/anthony-kiedis.webp",
+        "webpHd": "bands/red-hot-chili-peppers/characters/anthony-kiedis_hd.webp",
+        "parts": "bands/red-hot-chili-peppers/characters/anthony-kiedis_parts.webp",
+        "rig": "bands/red-hot-chili-peppers/characters/anthony-kiedis.rig.json"
+      }
+    },
+    {
+      "name": "Flea",
+      "slug": "flea",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/red-hot-chili-peppers/characters/flea.svg",
+        "webp": "bands/red-hot-chili-peppers/characters/flea.webp",
+        "webpHd": "bands/red-hot-chili-peppers/characters/flea_hd.webp",
+        "parts": "bands/red-hot-chili-peppers/characters/flea_parts.webp",
+        "rig": "bands/red-hot-chili-peppers/characters/flea.rig.json"
+      }
+    },
+    {
+      "name": "Chad Smith",
+      "slug": "chad-smith",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        502,
+        216
+      ],
+      "files": {
+        "svg": "bands/red-hot-chili-peppers/characters/chad-smith.svg",
+        "webp": "bands/red-hot-chili-peppers/characters/chad-smith.webp",
+        "webpHd": "bands/red-hot-chili-peppers/characters/chad-smith_hd.webp",
+        "parts": "bands/red-hot-chili-peppers/characters/chad-smith_parts.webp",
+        "rig": "bands/red-hot-chili-peppers/characters/chad-smith.rig.json"
+      }
+    },
+    {
+      "name": "John Frusciante",
+      "slug": "john-frusciante",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/red-hot-chili-peppers/characters/john-frusciante.svg",
+        "webp": "bands/red-hot-chili-peppers/characters/john-frusciante.webp",
+        "webpHd": "bands/red-hot-chili-peppers/characters/john-frusciante_hd.webp",
+        "parts": "bands/red-hot-chili-peppers/characters/john-frusciante_parts.webp",
+        "rig": "bands/red-hot-chili-peppers/characters/john-frusciante.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "grunge",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#f5ba40",
+    "accent": "#574e3d",
+    "fx": "warm"
+  },
+  "version": 1
+}

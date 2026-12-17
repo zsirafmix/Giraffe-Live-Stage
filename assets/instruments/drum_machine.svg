@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <g id="instrument_drum_machine">
+    <rect x="58.0" y="102.0" width="124.0" height="32.0" rx="6.0" fill="#202433" stroke="#161123" stroke-width="4"/>
+    <rect x="74.0" y="110.0" width="16.0" height="14.0" rx="3.0" fill="#ff6b35" stroke="#161123" stroke-width="2.5"/>
+    <rect x="98.0" y="110.0" width="16.0" height="14.0" rx="3.0" fill="#ffd659" stroke="#161123" stroke-width="2.5"/>
+    <rect x="122.0" y="110.0" width="16.0" height="14.0" rx="3.0" fill="#ff6b35" stroke="#161123" stroke-width="2.5"/>
+    <rect x="146.0" y="110.0" width="16.0" height="14.0" rx="3.0" fill="#ffd659" stroke="#161123" stroke-width="2.5"/>
+    <polyline points="76.0,134.0 76.0,188.0" fill="none" stroke="#a79ab8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="164.0,134.0 164.0,188.0" fill="none" stroke="#a79ab8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

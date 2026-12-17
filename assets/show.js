@@ -20,6 +20,30 @@ function applyBandLineup(rawTitle, id3Meta) {
   activeRoster = newRoster;
   if (window.GLS_TRANSITION) window.GLS_TRANSITION.state.artistKey = key;
  }
+
+ const st = window.GLS_SETTINGS ? window.GLS_SETTINGS.state : {};
+ if (window.GLS_PACKS && st.autoBand !== false && !st.randomBand && (parsed.artist || lineup.artistName)) {
+  const lookupName = lineup.artistName || parsed.artist;
+  window.GLS_PACKS.loadBandPack(lookupName).then(pack => {
+   if (!pack || activeLineup !== lineup) return;
+   if ((!lineup.matched || !lineup.matched.m || !lineup.matched.m.length) && Array.isArray(pack.members) && pack.members.length) {
+    const packMembers = pack.members.map(m => ({
+     name: m.name,
+     primaryRole: m.role || 'lead_guitar',
+     roles: m.roles || [m.role || 'lead_guitar'],
+     altRoles: []
+    }));
+    const upgraded = window.GLS_CHARS.buildRoster({ artistName: pack.name, styleId: pack.styleId || lineup.styleId, style: lineup.style, members: packMembers }, 0);
+    window.GLS_PACKS.attachPackToRoster(pack, upgraded);
+    if (activeLineup === lineup) {
+     newRoster.length = 0;
+     for (const u of upgraded) newRoster.push(u);
+    }
+    return;
+   }
+   window.GLS_PACKS.attachPackToRoster(pack, newRoster);
+  }).catch(() => {});
+ }
 }
 
 window.onArtistDatabaseHit = function () {

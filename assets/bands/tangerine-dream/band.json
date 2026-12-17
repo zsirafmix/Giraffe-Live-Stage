@@ -1,0 +1,223 @@
+{
+  "id": "tangerine-dream",
+  "name": "Tangerine Dream",
+  "altNames": [],
+  "genre": "electronic_synthpop",
+  "styleId": "synthpop",
+  "era": "1975",
+  "country": "DE",
+  "members": [
+    {
+      "name": "Conrad Schnitzler",
+      "slug": "conrad-schnitzler",
+      "role": "synth",
+      "roles": [
+        "synth"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        148,
+        216
+      ],
+      "files": {
+        "svg": "bands/tangerine-dream/characters/conrad-schnitzler.svg",
+        "webp": "bands/tangerine-dream/characters/conrad-schnitzler.webp",
+        "webpHd": "bands/tangerine-dream/characters/conrad-schnitzler_hd.webp",
+        "parts": "bands/tangerine-dream/characters/conrad-schnitzler_parts.webp",
+        "rig": "bands/tangerine-dream/characters/conrad-schnitzler.rig.json"
+      }
+    },
+    {
+      "name": "Ulrich Schnauss",
+      "slug": "ulrich-schnauss",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        223,
+        216
+      ],
+      "files": {
+        "svg": "bands/tangerine-dream/characters/ulrich-schnauss.svg",
+        "webp": "bands/tangerine-dream/characters/ulrich-schnauss.webp",
+        "webpHd": "bands/tangerine-dream/characters/ulrich-schnauss_hd.webp",
+        "parts": "bands/tangerine-dream/characters/ulrich-schnauss_parts.webp",
+        "rig": "bands/tangerine-dream/characters/ulrich-schnauss.rig.json"
+      }
+    },
+    {
+      "name": "Christopher Franke",
+      "slug": "christopher-franke",
+      "role": "synth",
+      "roles": [
+        "synth",
+        "keyboards"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        299,
+        216
+      ],
+      "files": {
+        "svg": "bands/tangerine-dream/characters/christopher-franke.svg",
+        "webp": "bands/tangerine-dream/characters/christopher-franke.webp",
+        "webpHd": "bands/tangerine-dream/characters/christopher-franke_hd.webp",
+        "parts": "bands/tangerine-dream/characters/christopher-franke_parts.webp",
+        "rig": "bands/tangerine-dream/characters/christopher-franke.rig.json"
+      }
+    },
+    {
+      "name": "Klaus Schulze",
+      "slug": "klaus-schulze",
+      "role": "synth",
+      "roles": [
+        "synth",
+        "drums",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        374,
+        216
+      ],
+      "files": {
+        "svg": "bands/tangerine-dream/characters/klaus-schulze.svg",
+        "webp": "bands/tangerine-dream/characters/klaus-schulze.webp",
+        "webpHd": "bands/tangerine-dream/characters/klaus-schulze_hd.webp",
+        "parts": "bands/tangerine-dream/characters/klaus-schulze_parts.webp",
+        "rig": "bands/tangerine-dream/characters/klaus-schulze.rig.json"
+      }
+    },
+    {
+      "name": "Thorsten Quaeschning",
+      "slug": "thorsten-quaeschning",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        450,
+        216
+      ],
+      "files": {
+        "svg": "bands/tangerine-dream/characters/thorsten-quaeschning.svg",
+        "webp": "bands/tangerine-dream/characters/thorsten-quaeschning.webp",
+        "webpHd": "bands/tangerine-dream/characters/thorsten-quaeschning_hd.webp",
+        "parts": "bands/tangerine-dream/characters/thorsten-quaeschning_parts.webp",
+        "rig": "bands/tangerine-dream/characters/thorsten-quaeschning.rig.json"
+      }
+    },
+    {
+      "name": "Steve Jolliffe",
+      "slug": "steve-jolliffe",
+      "role": "sax",
+      "roles": [
+        "sax"
+      ],
+      "instruments": [
+        "sax_tenor"
+      ],
+      "stagePos": [
+        526,
+        258
+      ],
+      "files": {
+        "svg": "bands/tangerine-dream/characters/steve-jolliffe.svg",
+        "webp": "bands/tangerine-dream/characters/steve-jolliffe.webp",
+        "webpHd": "bands/tangerine-dream/characters/steve-jolliffe_hd.webp",
+        "parts": "bands/tangerine-dream/characters/steve-jolliffe_parts.webp",
+        "rig": "bands/tangerine-dream/characters/steve-jolliffe.rig.json"
+      }
+    },
+    {
+      "name": "Hoshiko Yamane",
+      "slug": "hoshiko-yamane",
+      "role": "violin",
+      "roles": [
+        "violin"
+      ],
+      "instruments": [
+        "violin"
+      ],
+      "stagePos": [
+        601,
+        258
+      ],
+      "files": {
+        "svg": "bands/tangerine-dream/characters/hoshiko-yamane.svg",
+        "webp": "bands/tangerine-dream/characters/hoshiko-yamane.webp",
+        "webpHd": "bands/tangerine-dream/characters/hoshiko-yamane_hd.webp",
+        "parts": "bands/tangerine-dream/characters/hoshiko-yamane_parts.webp",
+        "rig": "bands/tangerine-dream/characters/hoshiko-yamane.rig.json"
+      }
+    },
+    {
+      "name": "Edgar Froese",
+      "slug": "edgar-froese",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        677,
+        216
+      ],
+      "files": {
+        "svg": "bands/tangerine-dream/characters/edgar-froese.svg",
+        "webp": "bands/tangerine-dream/characters/edgar-froese.webp",
+        "webpHd": "bands/tangerine-dream/characters/edgar-froese_hd.webp",
+        "parts": "bands/tangerine-dream/characters/edgar-froese_parts.webp",
+        "rig": "bands/tangerine-dream/characters/edgar-froese.rig.json"
+      }
+    },
+    {
+      "name": "Peter Baumann",
+      "slug": "peter-baumann",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        752,
+        216
+      ],
+      "files": {
+        "svg": "bands/tangerine-dream/characters/peter-baumann.svg",
+        "webp": "bands/tangerine-dream/characters/peter-baumann.webp",
+        "webpHd": "bands/tangerine-dream/characters/peter-baumann_hd.webp",
+        "parts": "bands/tangerine-dream/characters/peter-baumann_parts.webp",
+        "rig": "bands/tangerine-dream/characters/peter-baumann.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "synthpop",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_electro.jpg",
+  "recommendedLighting": {
+    "spotColor": "#4cc9f0",
+    "accent": "#c77dff",
+    "fx": "lasers"
+  },
+  "version": 1
+}

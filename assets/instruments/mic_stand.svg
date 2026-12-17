@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <g id="instrument_mic_stand">
+    <ellipse cx="120.0" cy="192.0" rx="22.0" ry="6.0" fill="#6f778c" stroke="#161123" stroke-width="3"/>
+    <polyline points="120.0,192.0 120.0,72.0 104.0,64.0" fill="none" stroke="#a79ab8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="104.0" cy="64.0" rx="11.0" ry="9.0" fill="#161123" stroke="#161123" stroke-width="3"/>
+  </g>
+</svg>

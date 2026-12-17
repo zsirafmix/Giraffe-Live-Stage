@@ -1,0 +1,111 @@
+{
+  "id": "slayer",
+  "name": "Slayer",
+  "altNames": [],
+  "genre": "heavy_thrash_metal",
+  "styleId": "heavy_metal",
+  "era": "1988",
+  "country": "US",
+  "members": [
+    {
+      "name": "Kerry King",
+      "slug": "kerry-king",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/slayer/characters/kerry-king.svg",
+        "webp": "bands/slayer/characters/kerry-king.webp",
+        "webpHd": "bands/slayer/characters/kerry-king_hd.webp",
+        "parts": "bands/slayer/characters/kerry-king_parts.webp",
+        "rig": "bands/slayer/characters/kerry-king.rig.json"
+      }
+    },
+    {
+      "name": "Tom Araya",
+      "slug": "tom-araya",
+      "role": "bass_vocals",
+      "roles": [
+        "bass",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "bass_rick"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/slayer/characters/tom-araya.svg",
+        "webp": "bands/slayer/characters/tom-araya.webp",
+        "webpHd": "bands/slayer/characters/tom-araya_hd.webp",
+        "parts": "bands/slayer/characters/tom-araya_parts.webp",
+        "rig": "bands/slayer/characters/tom-araya.rig.json"
+      }
+    },
+    {
+      "name": "Jeff Hanneman",
+      "slug": "jeff-hanneman",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/slayer/characters/jeff-hanneman.svg",
+        "webp": "bands/slayer/characters/jeff-hanneman.webp",
+        "webpHd": "bands/slayer/characters/jeff-hanneman_hd.webp",
+        "parts": "bands/slayer/characters/jeff-hanneman_parts.webp",
+        "rig": "bands/slayer/characters/jeff-hanneman.rig.json"
+      }
+    },
+    {
+      "name": "Dave Lombardo",
+      "slug": "dave-lombardo",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_metal"
+      ],
+      "stagePos": [
+        608,
+        216
+      ],
+      "files": {
+        "svg": "bands/slayer/characters/dave-lombardo.svg",
+        "webp": "bands/slayer/characters/dave-lombardo.webp",
+        "webpHd": "bands/slayer/characters/dave-lombardo_hd.webp",
+        "parts": "bands/slayer/characters/dave-lombardo_parts.webp",
+        "rig": "bands/slayer/characters/dave-lombardo.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "heavy_metal",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#d90429",
+    "accent": "#a088ff",
+    "fx": "sparks"
+  },
+  "version": 1
+}

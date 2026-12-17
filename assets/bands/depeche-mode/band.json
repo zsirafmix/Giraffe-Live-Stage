@@ -1,0 +1,115 @@
+{
+  "id": "depeche-mode",
+  "name": "Depeche Mode",
+  "altNames": [
+    "DM",
+    "デペッシュ・モード"
+  ],
+  "genre": "electronic_synthpop",
+  "styleId": "synthpop",
+  "era": "1990",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Dave Gahan",
+      "slug": "dave-gahan",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/depeche-mode/characters/dave-gahan.svg",
+        "webp": "bands/depeche-mode/characters/dave-gahan.webp",
+        "webpHd": "bands/depeche-mode/characters/dave-gahan_hd.webp",
+        "parts": "bands/depeche-mode/characters/dave-gahan_parts.webp",
+        "rig": "bands/depeche-mode/characters/dave-gahan.rig.json"
+      }
+    },
+    {
+      "name": "Martin L. Gore",
+      "slug": "martin-l-gore",
+      "role": "keyboards",
+      "roles": [
+        "lead_guitar",
+        "keyboards"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        398,
+        216
+      ],
+      "files": {
+        "svg": "bands/depeche-mode/characters/martin-l-gore.svg",
+        "webp": "bands/depeche-mode/characters/martin-l-gore.webp",
+        "webpHd": "bands/depeche-mode/characters/martin-l-gore_hd.webp",
+        "parts": "bands/depeche-mode/characters/martin-l-gore_parts.webp",
+        "rig": "bands/depeche-mode/characters/martin-l-gore.rig.json"
+      }
+    },
+    {
+      "name": "Andrew Fletcher",
+      "slug": "andrew-fletcher",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        502,
+        216
+      ],
+      "files": {
+        "svg": "bands/depeche-mode/characters/andrew-fletcher.svg",
+        "webp": "bands/depeche-mode/characters/andrew-fletcher.webp",
+        "webpHd": "bands/depeche-mode/characters/andrew-fletcher_hd.webp",
+        "parts": "bands/depeche-mode/characters/andrew-fletcher_parts.webp",
+        "rig": "bands/depeche-mode/characters/andrew-fletcher.rig.json"
+      }
+    },
+    {
+      "name": "Alan Wilder",
+      "slug": "alan-wilder",
+      "role": "keyboards",
+      "roles": [
+        "keyboards",
+        "drums"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        608,
+        216
+      ],
+      "files": {
+        "svg": "bands/depeche-mode/characters/alan-wilder.svg",
+        "webp": "bands/depeche-mode/characters/alan-wilder.webp",
+        "webpHd": "bands/depeche-mode/characters/alan-wilder_hd.webp",
+        "parts": "bands/depeche-mode/characters/alan-wilder_parts.webp",
+        "rig": "bands/depeche-mode/characters/alan-wilder.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "synthpop",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_electro.jpg",
+  "recommendedLighting": {
+    "spotColor": "#4cc9f0",
+    "accent": "#c77dff",
+    "fx": "lasers"
+  },
+  "version": 1
+}

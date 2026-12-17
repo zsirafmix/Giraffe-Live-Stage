@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <g id="instrument_trumpet">
+    <polyline points="86.0,120.0 148.0,120.0" fill="none" stroke="#ffd659" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="144.0,116.0 166.0,105.0 166.0,135.0 144.0,124.0" fill="#ffd659" stroke="#161123" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+</svg>

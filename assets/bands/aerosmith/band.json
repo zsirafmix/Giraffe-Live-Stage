@@ -1,0 +1,202 @@
+{
+  "id": "aerosmith",
+  "name": "Aerosmith",
+  "altNames": [],
+  "genre": "hard_rock",
+  "styleId": "hard_rock",
+  "era": "1976",
+  "country": "US",
+  "members": [
+    {
+      "name": "Joe Perry",
+      "slug": "joe-perry",
+      "role": "bass",
+      "roles": [
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        152,
+        258
+      ],
+      "files": {
+        "svg": "bands/aerosmith/characters/joe-perry.svg",
+        "webp": "bands/aerosmith/characters/joe-perry.webp",
+        "webpHd": "bands/aerosmith/characters/joe-perry_hd.webp",
+        "parts": "bands/aerosmith/characters/joe-perry_parts.webp",
+        "rig": "bands/aerosmith/characters/joe-perry.rig.json"
+      }
+    },
+    {
+      "name": "Ray Tabano",
+      "slug": "ray-tabano",
+      "role": "lead_guitar",
+      "roles": [
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        238,
+        258
+      ],
+      "files": {
+        "svg": "bands/aerosmith/characters/ray-tabano.svg",
+        "webp": "bands/aerosmith/characters/ray-tabano.webp",
+        "webpHd": "bands/aerosmith/characters/ray-tabano_hd.webp",
+        "parts": "bands/aerosmith/characters/ray-tabano_parts.webp",
+        "rig": "bands/aerosmith/characters/ray-tabano.rig.json"
+      }
+    },
+    {
+      "name": "Steven Tyler",
+      "slug": "steven-tyler",
+      "role": "harmonica",
+      "roles": [
+        "lead_vocals",
+        "harmonica"
+      ],
+      "instruments": [
+        "harmonica"
+      ],
+      "stagePos": [
+        322,
+        258
+      ],
+      "files": {
+        "svg": "bands/aerosmith/characters/steven-tyler.svg",
+        "webp": "bands/aerosmith/characters/steven-tyler.webp",
+        "webpHd": "bands/aerosmith/characters/steven-tyler_hd.webp",
+        "parts": "bands/aerosmith/characters/steven-tyler_parts.webp",
+        "rig": "bands/aerosmith/characters/steven-tyler.rig.json"
+      }
+    },
+    {
+      "name": "Jimmy Crespo",
+      "slug": "jimmy-crespo",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        408,
+        258
+      ],
+      "files": {
+        "svg": "bands/aerosmith/characters/jimmy-crespo.svg",
+        "webp": "bands/aerosmith/characters/jimmy-crespo.webp",
+        "webpHd": "bands/aerosmith/characters/jimmy-crespo_hd.webp",
+        "parts": "bands/aerosmith/characters/jimmy-crespo_parts.webp",
+        "rig": "bands/aerosmith/characters/jimmy-crespo.rig.json"
+      }
+    },
+    {
+      "name": "Rick Dufay",
+      "slug": "rick-dufay",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        492,
+        258
+      ],
+      "files": {
+        "svg": "bands/aerosmith/characters/rick-dufay.svg",
+        "webp": "bands/aerosmith/characters/rick-dufay.webp",
+        "webpHd": "bands/aerosmith/characters/rick-dufay_hd.webp",
+        "parts": "bands/aerosmith/characters/rick-dufay_parts.webp",
+        "rig": "bands/aerosmith/characters/rick-dufay.rig.json"
+      }
+    },
+    {
+      "name": "Joey Kramer",
+      "slug": "joey-kramer",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        578,
+        216
+      ],
+      "files": {
+        "svg": "bands/aerosmith/characters/joey-kramer.svg",
+        "webp": "bands/aerosmith/characters/joey-kramer.webp",
+        "webpHd": "bands/aerosmith/characters/joey-kramer_hd.webp",
+        "parts": "bands/aerosmith/characters/joey-kramer_parts.webp",
+        "rig": "bands/aerosmith/characters/joey-kramer.rig.json"
+      }
+    },
+    {
+      "name": "Tom Hamilton",
+      "slug": "tom-hamilton",
+      "role": "lead_guitar",
+      "roles": [
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        662,
+        258
+      ],
+      "files": {
+        "svg": "bands/aerosmith/characters/tom-hamilton.svg",
+        "webp": "bands/aerosmith/characters/tom-hamilton.webp",
+        "webpHd": "bands/aerosmith/characters/tom-hamilton_hd.webp",
+        "parts": "bands/aerosmith/characters/tom-hamilton_parts.webp",
+        "rig": "bands/aerosmith/characters/tom-hamilton.rig.json"
+      }
+    },
+    {
+      "name": "Brad Whitford",
+      "slug": "brad-whitford",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        748,
+        258
+      ],
+      "files": {
+        "svg": "bands/aerosmith/characters/brad-whitford.svg",
+        "webp": "bands/aerosmith/characters/brad-whitford.webp",
+        "webpHd": "bands/aerosmith/characters/brad-whitford_hd.webp",
+        "parts": "bands/aerosmith/characters/brad-whitford_parts.webp",
+        "rig": "bands/aerosmith/characters/brad-whitford.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#f5ba40",
+    "fx": "spots"
+  },
+  "version": 1
+}

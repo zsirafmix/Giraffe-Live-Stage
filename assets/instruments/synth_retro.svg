@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <g id="instrument_synth_retro">
+    <rect x="62.0" y="100.0" width="116.0" height="26.0" rx="6.0" fill="#47d3bb" stroke="#161123" stroke-width="4.5"/>
+    <rect x="70.0" y="106.0" width="100.0" height="12.0" rx="3.0" fill="#fff5d8" stroke="#161123" stroke-width="2"/>
+    <polyline points="78.2,126.0 78.2,186.0" fill="none" stroke="#a79ab8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="161.8,126.0 161.8,186.0" fill="none" stroke="#a79ab8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

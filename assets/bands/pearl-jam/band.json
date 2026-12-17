@@ -1,0 +1,142 @@
+{
+  "id": "pearl-jam",
+  "name": "Pearl Jam",
+  "altNames": [
+    "Mookie Blaylock"
+  ],
+  "genre": "alt_grunge",
+  "styleId": "grunge",
+  "era": "1992",
+  "country": "US",
+  "members": [
+    {
+      "name": "Jeff Ament",
+      "slug": "jeff-ament",
+      "role": "bass_vocals",
+      "roles": [
+        "backing_vocals",
+        "bass",
+        "upright_bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        240,
+        258
+      ],
+      "files": {
+        "svg": "bands/pearl-jam/characters/jeff-ament.svg",
+        "webp": "bands/pearl-jam/characters/jeff-ament.webp",
+        "webpHd": "bands/pearl-jam/characters/jeff-ament_hd.webp",
+        "parts": "bands/pearl-jam/characters/jeff-ament_parts.webp",
+        "rig": "bands/pearl-jam/characters/jeff-ament.rig.json"
+      }
+    },
+    {
+      "name": "Stone Gossard",
+      "slug": "stone-gossard",
+      "role": "guitar_vocals",
+      "roles": [
+        "backing_vocals",
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/pearl-jam/characters/stone-gossard.svg",
+        "webp": "bands/pearl-jam/characters/stone-gossard.webp",
+        "webpHd": "bands/pearl-jam/characters/stone-gossard_hd.webp",
+        "parts": "bands/pearl-jam/characters/stone-gossard_parts.webp",
+        "rig": "bands/pearl-jam/characters/stone-gossard.rig.json"
+      }
+    },
+    {
+      "name": "Mike McCready",
+      "slug": "mike-mccready",
+      "role": "guitar_vocals",
+      "roles": [
+        "backing_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/pearl-jam/characters/mike-mccready.svg",
+        "webp": "bands/pearl-jam/characters/mike-mccready.webp",
+        "webpHd": "bands/pearl-jam/characters/mike-mccready_hd.webp",
+        "parts": "bands/pearl-jam/characters/mike-mccready_parts.webp",
+        "rig": "bands/pearl-jam/characters/mike-mccready.rig.json"
+      }
+    },
+    {
+      "name": "Eddie Vedder",
+      "slug": "eddie-vedder",
+      "role": "guitar_vocals",
+      "roles": [
+        "accordion",
+        "lead_guitar",
+        "harmonica",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        555,
+        258
+      ],
+      "files": {
+        "svg": "bands/pearl-jam/characters/eddie-vedder.svg",
+        "webp": "bands/pearl-jam/characters/eddie-vedder.webp",
+        "webpHd": "bands/pearl-jam/characters/eddie-vedder_hd.webp",
+        "parts": "bands/pearl-jam/characters/eddie-vedder_parts.webp",
+        "rig": "bands/pearl-jam/characters/eddie-vedder.rig.json"
+      }
+    },
+    {
+      "name": "Dave Abbruzzese",
+      "slug": "dave-abbruzzese",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        660,
+        216
+      ],
+      "files": {
+        "svg": "bands/pearl-jam/characters/dave-abbruzzese.svg",
+        "webp": "bands/pearl-jam/characters/dave-abbruzzese.webp",
+        "webpHd": "bands/pearl-jam/characters/dave-abbruzzese_hd.webp",
+        "parts": "bands/pearl-jam/characters/dave-abbruzzese_parts.webp",
+        "rig": "bands/pearl-jam/characters/dave-abbruzzese.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "grunge",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#f5ba40",
+    "accent": "#574e3d",
+    "fx": "warm"
+  },
+  "version": 1
+}

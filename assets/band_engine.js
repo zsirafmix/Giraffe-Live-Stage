@@ -134,7 +134,7 @@
    let a = sep[1].trim();
    let t = sep[2].trim();
    // Clean featured artists for band lookup while keeping raw title
-   const feat = a.split(/\s+(?:feat\.?|ft\.?|x|&|and)\s+/i)[0].trim();
+   const feat = a.replace(/\s*\((?:feat\.?|ft\.?|featuring|with)[^)]*\)/ig, '').split(/\s+(?:feat\.?|ft\.?|featuring|vs\.?|x|&|and)\s+/i)[0].trim();
    return { artist: feat || a, rawArtist: a, title: t, year };
   }
   return { artist: '', title: s, year };
@@ -144,9 +144,14 @@
   const k = normKey(artistName);
   if (!k) return null;
   if (index.has(k)) return index.get(k);
-  // Try stripping feat/and suffixes
-  const base = normKey(artistName.split(/\s+(?:feat\.?|ft\.?|vs\.?|with)\s+/i)[0]);
+  // Try stripping feat/and suffixes and punctuation variants
+  const cleaned = String(artistName || '').replace(/\s*\((?:feat\.?|ft\.?|featuring|with)[^)]*\)/ig, '').split(/\s+(?:feat\.?|ft\.?|featuring|vs\.?|with)\s+/i)[0];
+  const base = normKey(cleaned);
   if (base && index.has(base)) return index.get(base);
+  const compact = base.replace(/\s+/g, '');
+  for (const [ik, v] of index.entries()) {
+   if (ik.replace(/\s+/g, '') === compact) return v;
+  }
   return null;
  }
 

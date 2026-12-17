@@ -1,0 +1,115 @@
+{
+  "id": "van-halen",
+  "name": "Van Halen",
+  "altNames": [
+    "Edit Van Halen",
+    "VH",
+    "ヴァン・ヘイレン"
+  ],
+  "genre": "hard_rock",
+  "styleId": "hard_rock",
+  "era": "1980",
+  "country": "US",
+  "members": [
+    {
+      "name": "Alex Van Halen",
+      "slug": "alex-van-halen",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        292,
+        216
+      ],
+      "files": {
+        "svg": "bands/van-halen/characters/alex-van-halen.svg",
+        "webp": "bands/van-halen/characters/alex-van-halen.webp",
+        "webpHd": "bands/van-halen/characters/alex-van-halen_hd.webp",
+        "parts": "bands/van-halen/characters/alex-van-halen_parts.webp",
+        "rig": "bands/van-halen/characters/alex-van-halen.rig.json"
+      }
+    },
+    {
+      "name": "Edward Van Halen",
+      "slug": "edward-van-halen",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar",
+        "keyboards"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/van-halen/characters/edward-van-halen.svg",
+        "webp": "bands/van-halen/characters/edward-van-halen.webp",
+        "webpHd": "bands/van-halen/characters/edward-van-halen_hd.webp",
+        "parts": "bands/van-halen/characters/edward-van-halen_parts.webp",
+        "rig": "bands/van-halen/characters/edward-van-halen.rig.json"
+      }
+    },
+    {
+      "name": "Michael Anthony",
+      "slug": "michael-anthony",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/van-halen/characters/michael-anthony.svg",
+        "webp": "bands/van-halen/characters/michael-anthony.webp",
+        "webpHd": "bands/van-halen/characters/michael-anthony_hd.webp",
+        "parts": "bands/van-halen/characters/michael-anthony_parts.webp",
+        "rig": "bands/van-halen/characters/michael-anthony.rig.json"
+      }
+    },
+    {
+      "name": "David Lee Roth",
+      "slug": "david-lee-roth",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/van-halen/characters/david-lee-roth.svg",
+        "webp": "bands/van-halen/characters/david-lee-roth.webp",
+        "webpHd": "bands/van-halen/characters/david-lee-roth_hd.webp",
+        "parts": "bands/van-halen/characters/david-lee-roth_parts.webp",
+        "rig": "bands/van-halen/characters/david-lee-roth.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#f5ba40",
+    "fx": "spots"
+  },
+  "version": 1
+}

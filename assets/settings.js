@@ -15,7 +15,8 @@
   stageEffects: true,
   gfxDetail: 'high',
   fpsMode: 60,
-  batterySaver: false
+  batterySaver: false,
+  packCacheLimitMb: 100
  };
 
  function readDeviceProfile() {
@@ -65,6 +66,7 @@
   if (open === undefined) open = !dlg.classList.contains('open');
   dlg.classList.toggle('open', open);
   if (open) {
+   if (dlg._refreshCacheLine) dlg._refreshCacheLine();
    const first = dlg.querySelector('input,button');
    if (first) setTimeout(() => first.focus(), 20);
   } else {
@@ -113,10 +115,30 @@
        <option value="30">30 FPS</option>
       </select>
      </label>
+     <label class="range"><span>Tárhelykorlát</span>
+      <select data-k="packCacheLimitMb">
+       <option value="50">50 MB</option>
+       <option value="100">100 MB</option>
+       <option value="250">250 MB</option>
+       <option value="500">500 MB</option>
+      </select>
+     </label>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+     <button type="button" id="clearPackBtn" style="padding:5px 10px;border-radius:6px;background:#262b3b;color:#fff5d8;border:1px solid #3c425a;cursor:pointer">Cache törlése</button>
+     <small id="packCacheLine" style="color:#adb3c6"></small>
     </div>
     <small id="bandInfoLine" style="display:block;margin-top:8px;color:#adb3c6"></small>
    </div>`;
   document.body.appendChild(wrap);
+
+  function refreshCacheLine() {
+   const el = wrap.querySelector('#packCacheLine');
+   if (!el || !window.GLS_PACKS) return;
+   const st = window.GLS_PACKS.getCacheStats();
+   const mb = ((st.bytes || 0) / (1024 * 1024)).toFixed(1);
+   el.textContent = `Karakter-cache: ${st.cachedBands || 0} zenekar (${mb} / ${st.limitMb || state.packCacheLimitMb} MB)`;
+  }
 
   wrap.addEventListener('click', e => {
    if (e.target === wrap) togglePanel(false);
@@ -125,6 +147,10 @@
   wrap.querySelector('#syncDbBtn').onclick = () => {
    if (window.Native && window.Native.syncBands) window.Native.syncBands(true);
   };
+  wrap.querySelector('#clearPackBtn').onclick = () => {
+   if (window.GLS_PACKS) window.GLS_PACKS.clearCache().then(refreshCacheLine);
+  };
+  wrap._refreshCacheLine = refreshCacheLine;
 
   wrap.querySelectorAll('[data-k]').forEach(el => {
    const k = el.dataset.k;
@@ -137,8 +163,9 @@
    } else {
     el.value = String(state[k]);
     el.onchange = () => {
-     state[k] = k === 'fpsMode' ? parseInt(el.value, 10) : el.value;
+     state[k] = (k === 'fpsMode' || k === 'packCacheLimitMb') ? parseInt(el.value, 10) : el.value;
      save();
+     if (k === 'packCacheLimitMb' && wrap._refreshCacheLine) wrap._refreshCacheLine();
     };
    }
   });

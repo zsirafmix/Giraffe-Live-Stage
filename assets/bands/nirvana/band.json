@@ -1,0 +1,96 @@
+{
+  "id": "nirvana",
+  "name": "Nirvana",
+  "altNames": [
+    "Nirvana US",
+    "ニルヴァーナ"
+  ],
+  "genre": "alt_grunge",
+  "styleId": "grunge",
+  "era": "1991",
+  "country": "US",
+  "members": [
+    {
+      "name": "Krist Novoselic",
+      "slug": "krist-novoselic",
+      "role": "bass_vocals",
+      "roles": [
+        "accordion",
+        "lead_vocals",
+        "bass"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/nirvana/characters/krist-novoselic.svg",
+        "webp": "bands/nirvana/characters/krist-novoselic.webp",
+        "webpHd": "bands/nirvana/characters/krist-novoselic_hd.webp",
+        "parts": "bands/nirvana/characters/krist-novoselic_parts.webp",
+        "rig": "bands/nirvana/characters/krist-novoselic.rig.json"
+      }
+    },
+    {
+      "name": "Kurt Cobain",
+      "slug": "kurt-cobain",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "backing_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/nirvana/characters/kurt-cobain.svg",
+        "webp": "bands/nirvana/characters/kurt-cobain.webp",
+        "webpHd": "bands/nirvana/characters/kurt-cobain_hd.webp",
+        "parts": "bands/nirvana/characters/kurt-cobain_parts.webp",
+        "rig": "bands/nirvana/characters/kurt-cobain.rig.json"
+      }
+    },
+    {
+      "name": "Dave Grohl",
+      "slug": "dave-grohl",
+      "role": "drums",
+      "roles": [
+        "backing_vocals",
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        555,
+        216
+      ],
+      "files": {
+        "svg": "bands/nirvana/characters/dave-grohl.svg",
+        "webp": "bands/nirvana/characters/dave-grohl.webp",
+        "webpHd": "bands/nirvana/characters/dave-grohl_hd.webp",
+        "parts": "bands/nirvana/characters/dave-grohl_parts.webp",
+        "rig": "bands/nirvana/characters/dave-grohl.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "grunge",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#f5ba40",
+    "accent": "#574e3d",
+    "fx": "warm"
+  },
+  "version": 1
+}

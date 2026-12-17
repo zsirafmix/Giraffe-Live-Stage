@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 512" width="280" height="512">
+  <g id="layer_l_leg">
+    <polyline points="113.2,373.0 107.8,429.3 102.5,477.6" fill="none" stroke="#161123" stroke-width="29.48" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="113.2,373.0 107.8,426.6 105.2,469.5" fill="none" stroke="#1c2436" stroke-width="18.76" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="94.4" cy="482.9" rx="21.4" ry="12.1" fill="#161123" stroke="#161123" stroke-width="4.0200000000000005"/>
+    <polyline points="99.8,478.9 86.4,478.9" fill="none" stroke="#fff5d8" stroke-width="4.0200000000000005" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="layer_r_leg">
+    <polyline points="166.8,373.0 172.2,429.3 177.5,477.6" fill="none" stroke="#161123" stroke-width="29.48" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="166.8,373.0 172.2,426.6 174.8,469.5" fill="none" stroke="#1c2436" stroke-width="18.76" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="185.6" cy="482.9" rx="21.4" ry="12.1" fill="#161123" stroke="#161123" stroke-width="4.0200000000000005"/>
+    <polyline points="180.2,478.9 193.6,478.9" fill="none" stroke="#fff5d8" stroke-width="4.0200000000000005" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="layer_torso">
+    <ellipse cx="140.0" cy="308.7" rx="61.6" ry="77.7" fill="#161123" stroke="#161123" stroke-width="4.0200000000000005"/>
+    <ellipse cx="140.0" cy="308.7" rx="54.9" ry="69.7" fill="#1d1e2b"/>
+  </g>
+  <g id="layer_l_arm_up">
+    <polyline points="94.4,265.8 67.6,298.0" fill="none" stroke="#161123" stroke-width="25.46" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="94.4,265.8 67.6,298.0" fill="none" stroke="#1d1e2b" stroke-width="16.080000000000002" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="layer_l_arm_low">
+    <polyline points="67.6,298.0 83.7,332.8" fill="none" stroke="#161123" stroke-width="24.12" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="67.6,298.0 83.7,332.8" fill="none" stroke="#fdd1ac" stroke-width="14.74" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="83.7" cy="332.8" rx="14.7" ry="14.7" fill="#fdd1ac" stroke="#161123" stroke-width="4.0200000000000005"/>
+  </g>
+  <g id="layer_r_arm_up">
+    <polyline points="185.6,265.8 212.4,298.0" fill="none" stroke="#161123" stroke-width="25.46" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="185.6,265.8 212.4,298.0" fill="none" stroke="#1d1e2b" stroke-width="16.080000000000002" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="layer_r_arm_low">
+    <polyline points="212.4,298.0 196.3,332.8" fill="none" stroke="#161123" stroke-width="24.12" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="212.4,298.0 196.3,332.8" fill="none" stroke="#fdd1ac" stroke-width="14.74" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="196.3" cy="332.8" rx="14.7" ry="14.7" fill="#fdd1ac" stroke="#161123" stroke-width="4.0200000000000005"/>
+  </g>
+  <g id="layer_head">
+    <ellipse cx="140.0" cy="169.4" rx="77.7" ry="72.4" fill="#161123" stroke="#161123" stroke-width="4.0200000000000005"/>
+    <ellipse cx="140.0" cy="169.4" rx="71.0" ry="65.7" fill="#fdd1ac"/>
+    <ellipse cx="140.0" cy="216.3" rx="18.8" ry="16.1" fill="#161123" stroke="#161123" stroke-width="2.68"/>
+  </g>
+  <g id="layer_hair">
+    <ellipse cx="140.0" cy="118.4" rx="67.0" ry="26.8" fill="#161123" stroke="#161123" stroke-width="4.69"/>
+    <ellipse cx="161.4" cy="105.0" rx="29.5" ry="14.7" fill="#161123" stroke="#161123" stroke-width="3.35"/>
+  </g>
+  <g id="layer_eyes">
+    <ellipse cx="115.9" cy="166.7" rx="21.4" ry="24.1" fill="#fff5d8" stroke="#161123" stroke-width="4.0200000000000005"/>
+    <ellipse cx="118.6" cy="168.0" rx="6.7" ry="9.4" fill="#161123"/>
+    <polyline points="129.3,139.9 105.2,137.2" fill="none" stroke="#161123" stroke-width="4.69" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="164.1" cy="166.7" rx="21.4" ry="24.1" fill="#fff5d8" stroke="#161123" stroke-width="4.0200000000000005"/>
+    <ellipse cx="161.4" cy="168.0" rx="6.7" ry="9.4" fill="#161123"/>
+    <polyline points="150.7,139.9 174.8,137.2" fill="none" stroke="#161123" stroke-width="4.69" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="layer_mouth">
+    <ellipse cx="140.0" cy="212.2" rx="16.1" ry="8.0" fill="#161123" stroke="#161123" stroke-width="2.68"/>
+    <ellipse cx="140.0" cy="214.9" rx="9.4" ry="4.0" fill="#fa604e"/>
+  </g>
+  <g id="layer_instrument" data-instrument="mic_stand" data-anchor="140,372"/>
+</svg>

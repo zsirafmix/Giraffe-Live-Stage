@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <g id="instrument_sax_tenor">
+    <polyline points="108.0,78.0 130.0,142.0 146.0,126.0" fill="none" stroke="#ffd659" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="148.0" cy="122.0" rx="13.0" ry="10.0" fill="#ffd659" stroke="#161123" stroke-width="3.5"/>
+  </g>
+</svg>

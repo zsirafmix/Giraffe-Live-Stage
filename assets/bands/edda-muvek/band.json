@@ -1,0 +1,136 @@
+{
+  "id": "edda-muvek",
+  "name": "Edda Művek",
+  "altNames": [
+    "Edda Works",
+    "EDDA müvek",
+    "Edda"
+  ],
+  "genre": "hungarian_rock_punk",
+  "styleId": "hard_rock",
+  "era": "1981",
+  "country": "HU",
+  "members": [
+    {
+      "name": "Pataky Attila",
+      "slug": "pataky-attila",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        240,
+        258
+      ],
+      "files": {
+        "svg": "bands/edda-muvek/characters/pataky-attila.svg",
+        "webp": "bands/edda-muvek/characters/pataky-attila.webp",
+        "webpHd": "bands/edda-muvek/characters/pataky-attila_hd.webp",
+        "parts": "bands/edda-muvek/characters/pataky-attila_parts.webp",
+        "rig": "bands/edda-muvek/characters/pataky-attila.rig.json"
+      }
+    },
+    {
+      "name": "Slamovits István",
+      "slug": "slamovits-istvan",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/edda-muvek/characters/slamovits-istvan.svg",
+        "webp": "bands/edda-muvek/characters/slamovits-istvan.webp",
+        "webpHd": "bands/edda-muvek/characters/slamovits-istvan_hd.webp",
+        "parts": "bands/edda-muvek/characters/slamovits-istvan_parts.webp",
+        "rig": "bands/edda-muvek/characters/slamovits-istvan.rig.json"
+      }
+    },
+    {
+      "name": "Slamó",
+      "slug": "slamo",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/edda-muvek/characters/slamo.svg",
+        "webp": "bands/edda-muvek/characters/slamo.webp",
+        "webpHd": "bands/edda-muvek/characters/slamo_hd.webp",
+        "parts": "bands/edda-muvek/characters/slamo_parts.webp",
+        "rig": "bands/edda-muvek/characters/slamo.rig.json"
+      }
+    },
+    {
+      "name": "Zselencz László",
+      "slug": "zselencz-laszlo",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        555,
+        258
+      ],
+      "files": {
+        "svg": "bands/edda-muvek/characters/zselencz-laszlo.svg",
+        "webp": "bands/edda-muvek/characters/zselencz-laszlo.webp",
+        "webpHd": "bands/edda-muvek/characters/zselencz-laszlo_hd.webp",
+        "parts": "bands/edda-muvek/characters/zselencz-laszlo_parts.webp",
+        "rig": "bands/edda-muvek/characters/zselencz-laszlo.rig.json"
+      }
+    },
+    {
+      "name": "Csapó György",
+      "slug": "csapo-gyorgy",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        660,
+        216
+      ],
+      "files": {
+        "svg": "bands/edda-muvek/characters/csapo-gyorgy.svg",
+        "webp": "bands/edda-muvek/characters/csapo-gyorgy.webp",
+        "webpHd": "bands/edda-muvek/characters/csapo-gyorgy_hd.webp",
+        "parts": "bands/edda-muvek/characters/csapo-gyorgy_parts.webp",
+        "rig": "bands/edda-muvek/characters/csapo-gyorgy.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#47d3bb",
+    "fx": "spots"
+  },
+  "version": 1
+}

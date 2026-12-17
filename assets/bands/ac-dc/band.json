@@ -1,0 +1,141 @@
+{
+  "id": "ac-dc",
+  "name": "AC/DC",
+  "altNames": [
+    "ACDC",
+    "AC-DC",
+    "AC⚡DC",
+    "Acca Dacca",
+    "ACϟDC",
+    "Acdc"
+  ],
+  "genre": "hard_rock",
+  "styleId": "hard_rock",
+  "era": "1978",
+  "country": "AU",
+  "members": [
+    {
+      "name": "Angus Young",
+      "slug": "angus-young",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        240,
+        258
+      ],
+      "files": {
+        "svg": "bands/ac-dc/characters/angus-young.svg",
+        "webp": "bands/ac-dc/characters/angus-young.webp",
+        "webpHd": "bands/ac-dc/characters/angus-young_hd.webp",
+        "parts": "bands/ac-dc/characters/angus-young_parts.webp",
+        "rig": "bands/ac-dc/characters/angus-young.rig.json"
+      }
+    },
+    {
+      "name": "Cliff Williams",
+      "slug": "cliff-williams",
+      "role": "bass",
+      "roles": [
+        "backing_vocals",
+        "bass"
+      ],
+      "instruments": [
+        "bass_rick"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/ac-dc/characters/cliff-williams.svg",
+        "webp": "bands/ac-dc/characters/cliff-williams.webp",
+        "webpHd": "bands/ac-dc/characters/cliff-williams_hd.webp",
+        "parts": "bands/ac-dc/characters/cliff-williams_parts.webp",
+        "rig": "bands/ac-dc/characters/cliff-williams.rig.json"
+      }
+    },
+    {
+      "name": "Malcolm Young",
+      "slug": "malcolm-young",
+      "role": "lead_guitar",
+      "roles": [
+        "backing_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/ac-dc/characters/malcolm-young.svg",
+        "webp": "bands/ac-dc/characters/malcolm-young.webp",
+        "webpHd": "bands/ac-dc/characters/malcolm-young_hd.webp",
+        "parts": "bands/ac-dc/characters/malcolm-young_parts.webp",
+        "rig": "bands/ac-dc/characters/malcolm-young.rig.json"
+      }
+    },
+    {
+      "name": "Phil Rudd",
+      "slug": "phil-rudd",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        555,
+        216
+      ],
+      "files": {
+        "svg": "bands/ac-dc/characters/phil-rudd.svg",
+        "webp": "bands/ac-dc/characters/phil-rudd.webp",
+        "webpHd": "bands/ac-dc/characters/phil-rudd_hd.webp",
+        "parts": "bands/ac-dc/characters/phil-rudd_parts.webp",
+        "rig": "bands/ac-dc/characters/phil-rudd.rig.json"
+      }
+    },
+    {
+      "name": "Bon Scott",
+      "slug": "bon-scott",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        660,
+        258
+      ],
+      "files": {
+        "svg": "bands/ac-dc/characters/bon-scott.svg",
+        "webp": "bands/ac-dc/characters/bon-scott.webp",
+        "webpHd": "bands/ac-dc/characters/bon-scott_hd.webp",
+        "parts": "bands/ac-dc/characters/bon-scott_parts.webp",
+        "rig": "bands/ac-dc/characters/bon-scott.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#f5ba40",
+    "fx": "spots"
+  },
+  "version": 1
+}

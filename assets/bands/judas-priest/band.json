@@ -1,0 +1,142 @@
+{
+  "id": "judas-priest",
+  "name": "Judas Priest",
+  "altNames": [
+    "Iudas Sacerdos",
+    "Judus Prist",
+    "Џудас прист",
+    "Джудас Прийст",
+    "ג'ודס פריסט",
+    "דזשודאס פריסט"
+  ],
+  "genre": "heavy_thrash_metal",
+  "styleId": "heavy_metal",
+  "era": "1982",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Glenn Tipton",
+      "slug": "glenn-tipton",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar",
+        "keyboards",
+        "synth"
+      ],
+      "instruments": [
+        "elec_v"
+      ],
+      "stagePos": [
+        240,
+        258
+      ],
+      "files": {
+        "svg": "bands/judas-priest/characters/glenn-tipton.svg",
+        "webp": "bands/judas-priest/characters/glenn-tipton.webp",
+        "webpHd": "bands/judas-priest/characters/glenn-tipton_hd.webp",
+        "parts": "bands/judas-priest/characters/glenn-tipton_parts.webp",
+        "rig": "bands/judas-priest/characters/glenn-tipton.rig.json"
+      }
+    },
+    {
+      "name": "Ian Hill",
+      "slug": "ian-hill",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/judas-priest/characters/ian-hill.svg",
+        "webp": "bands/judas-priest/characters/ian-hill.webp",
+        "webpHd": "bands/judas-priest/characters/ian-hill_hd.webp",
+        "parts": "bands/judas-priest/characters/ian-hill_parts.webp",
+        "rig": "bands/judas-priest/characters/ian-hill.rig.json"
+      }
+    },
+    {
+      "name": "Kenneth Downing",
+      "slug": "kenneth-downing",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/judas-priest/characters/kenneth-downing.svg",
+        "webp": "bands/judas-priest/characters/kenneth-downing.webp",
+        "webpHd": "bands/judas-priest/characters/kenneth-downing_hd.webp",
+        "parts": "bands/judas-priest/characters/kenneth-downing_parts.webp",
+        "rig": "bands/judas-priest/characters/kenneth-downing.rig.json"
+      }
+    },
+    {
+      "name": "Rob Halford",
+      "slug": "rob-halford",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        555,
+        258
+      ],
+      "files": {
+        "svg": "bands/judas-priest/characters/rob-halford.svg",
+        "webp": "bands/judas-priest/characters/rob-halford.webp",
+        "webpHd": "bands/judas-priest/characters/rob-halford_hd.webp",
+        "parts": "bands/judas-priest/characters/rob-halford_parts.webp",
+        "rig": "bands/judas-priest/characters/rob-halford.rig.json"
+      }
+    },
+    {
+      "name": "Dave Holland",
+      "slug": "dave-holland",
+      "role": "drums",
+      "roles": [
+        "drums",
+        "percussion"
+      ],
+      "instruments": [
+        "drum_metal"
+      ],
+      "stagePos": [
+        660,
+        216
+      ],
+      "files": {
+        "svg": "bands/judas-priest/characters/dave-holland.svg",
+        "webp": "bands/judas-priest/characters/dave-holland.webp",
+        "webpHd": "bands/judas-priest/characters/dave-holland_hd.webp",
+        "parts": "bands/judas-priest/characters/dave-holland_parts.webp",
+        "rig": "bands/judas-priest/characters/dave-holland.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "heavy_metal",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#d90429",
+    "accent": "#a088ff",
+    "fx": "sparks"
+  },
+  "version": 1
+}

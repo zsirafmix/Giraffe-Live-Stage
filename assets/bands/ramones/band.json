@@ -1,0 +1,114 @@
+{
+  "id": "ramones",
+  "name": "Ramones",
+  "altNames": [
+    "The Ramones"
+  ],
+  "genre": "punk_rock",
+  "styleId": "punk",
+  "era": "1977",
+  "country": "US",
+  "members": [
+    {
+      "name": "Joey Ramone",
+      "slug": "joey-ramone",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/ramones/characters/joey-ramone.svg",
+        "webp": "bands/ramones/characters/joey-ramone.webp",
+        "webpHd": "bands/ramones/characters/joey-ramone_hd.webp",
+        "parts": "bands/ramones/characters/joey-ramone_parts.webp",
+        "rig": "bands/ramones/characters/joey-ramone.rig.json"
+      }
+    },
+    {
+      "name": "Erdélyi Tamás",
+      "slug": "erdelyi-tamas",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        398,
+        216
+      ],
+      "files": {
+        "svg": "bands/ramones/characters/erdelyi-tamas.svg",
+        "webp": "bands/ramones/characters/erdelyi-tamas.webp",
+        "webpHd": "bands/ramones/characters/erdelyi-tamas_hd.webp",
+        "parts": "bands/ramones/characters/erdelyi-tamas_parts.webp",
+        "rig": "bands/ramones/characters/erdelyi-tamas.rig.json"
+      }
+    },
+    {
+      "name": "Dee Dee Ramone",
+      "slug": "dee-dee-ramone",
+      "role": "bass",
+      "roles": [
+        "lead_vocals",
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/ramones/characters/dee-dee-ramone.svg",
+        "webp": "bands/ramones/characters/dee-dee-ramone.webp",
+        "webpHd": "bands/ramones/characters/dee-dee-ramone_hd.webp",
+        "parts": "bands/ramones/characters/dee-dee-ramone_parts.webp",
+        "rig": "bands/ramones/characters/dee-dee-ramone.rig.json"
+      }
+    },
+    {
+      "name": "Johnny Ramone",
+      "slug": "johnny-ramone",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/ramones/characters/johnny-ramone.svg",
+        "webp": "bands/ramones/characters/johnny-ramone.webp",
+        "webpHd": "bands/ramones/characters/johnny-ramone_hd.webp",
+        "parts": "bands/ramones/characters/johnny-ramone_parts.webp",
+        "rig": "bands/ramones/characters/johnny-ramone.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "punk",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ee4d62",
+    "accent": "#47d3bb",
+    "fx": "strobe"
+  },
+  "version": 1
+}

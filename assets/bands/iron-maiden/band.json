@@ -1,0 +1,162 @@
+{
+  "id": "iron-maiden",
+  "name": "Iron Maiden",
+  "altNames": [
+    "Ironmaiden",
+    "Maiden",
+    "鉄の処女"
+  ],
+  "genre": "heavy_thrash_metal",
+  "styleId": "heavy_metal",
+  "era": "2000",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Steve Harris",
+      "slug": "steve-harris",
+      "role": "bass",
+      "roles": [
+        "backing_vocals",
+        "bass",
+        "keyboards"
+      ],
+      "instruments": [
+        "bass_rick"
+      ],
+      "stagePos": [
+        188,
+        258
+      ],
+      "files": {
+        "svg": "bands/iron-maiden/characters/steve-harris.svg",
+        "webp": "bands/iron-maiden/characters/steve-harris.webp",
+        "webpHd": "bands/iron-maiden/characters/steve-harris_hd.webp",
+        "parts": "bands/iron-maiden/characters/steve-harris_parts.webp",
+        "rig": "bands/iron-maiden/characters/steve-harris.rig.json"
+      }
+    },
+    {
+      "name": "Dave Murray",
+      "slug": "dave-murray",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_v"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/iron-maiden/characters/dave-murray.svg",
+        "webp": "bands/iron-maiden/characters/dave-murray.webp",
+        "webpHd": "bands/iron-maiden/characters/dave-murray_hd.webp",
+        "parts": "bands/iron-maiden/characters/dave-murray_parts.webp",
+        "rig": "bands/iron-maiden/characters/dave-murray.rig.json"
+      }
+    },
+    {
+      "name": "Janick Gers",
+      "slug": "janick-gers",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_v"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/iron-maiden/characters/janick-gers.svg",
+        "webp": "bands/iron-maiden/characters/janick-gers.webp",
+        "webpHd": "bands/iron-maiden/characters/janick-gers_hd.webp",
+        "parts": "bands/iron-maiden/characters/janick-gers_parts.webp",
+        "rig": "bands/iron-maiden/characters/janick-gers.rig.json"
+      }
+    },
+    {
+      "name": "Adrian Smith",
+      "slug": "adrian-smith",
+      "role": "backing_vocals",
+      "roles": [
+        "backing_vocals",
+        "bass"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/iron-maiden/characters/adrian-smith.svg",
+        "webp": "bands/iron-maiden/characters/adrian-smith.webp",
+        "webpHd": "bands/iron-maiden/characters/adrian-smith_hd.webp",
+        "parts": "bands/iron-maiden/characters/adrian-smith_parts.webp",
+        "rig": "bands/iron-maiden/characters/adrian-smith.rig.json"
+      }
+    },
+    {
+      "name": "Bruce Dickinson",
+      "slug": "bruce-dickinson",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/iron-maiden/characters/bruce-dickinson.svg",
+        "webp": "bands/iron-maiden/characters/bruce-dickinson.webp",
+        "webpHd": "bands/iron-maiden/characters/bruce-dickinson_hd.webp",
+        "parts": "bands/iron-maiden/characters/bruce-dickinson_parts.webp",
+        "rig": "bands/iron-maiden/characters/bruce-dickinson.rig.json"
+      }
+    },
+    {
+      "name": "Nicko McBrain",
+      "slug": "nicko-mcbrain",
+      "role": "drums",
+      "roles": [
+        "drums",
+        "percussion"
+      ],
+      "instruments": [
+        "drum_metal"
+      ],
+      "stagePos": [
+        712,
+        216
+      ],
+      "files": {
+        "svg": "bands/iron-maiden/characters/nicko-mcbrain.svg",
+        "webp": "bands/iron-maiden/characters/nicko-mcbrain.webp",
+        "webpHd": "bands/iron-maiden/characters/nicko-mcbrain_hd.webp",
+        "parts": "bands/iron-maiden/characters/nicko-mcbrain_parts.webp",
+        "rig": "bands/iron-maiden/characters/nicko-mcbrain.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "heavy_metal",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#d90429",
+    "accent": "#a088ff",
+    "fx": "sparks"
+  },
+  "version": 1
+}

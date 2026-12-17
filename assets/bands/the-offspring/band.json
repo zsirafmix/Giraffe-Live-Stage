@@ -1,0 +1,246 @@
+{
+  "id": "the-offspring",
+  "name": "The Offspring",
+  "altNames": [
+    "Offspring",
+    "Manic Subsidal"
+  ],
+  "genre": "punk_rock",
+  "styleId": "punk",
+  "era": "1994",
+  "country": "US",
+  "members": [
+    {
+      "name": "Pete Parada",
+      "slug": "pete-parada",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        144,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-offspring/characters/pete-parada.svg",
+        "webp": "bands/the-offspring/characters/pete-parada.webp",
+        "webpHd": "bands/the-offspring/characters/pete-parada_hd.webp",
+        "parts": "bands/the-offspring/characters/pete-parada_parts.webp",
+        "rig": "bands/the-offspring/characters/pete-parada.rig.json"
+      }
+    },
+    {
+      "name": "James Lilja",
+      "slug": "james-lilja",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        212,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-offspring/characters/james-lilja.svg",
+        "webp": "bands/the-offspring/characters/james-lilja.webp",
+        "webpHd": "bands/the-offspring/characters/james-lilja_hd.webp",
+        "parts": "bands/the-offspring/characters/james-lilja_parts.webp",
+        "rig": "bands/the-offspring/characters/james-lilja.rig.json"
+      }
+    },
+    {
+      "name": "Adam Willard",
+      "slug": "adam-willard",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        280,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-offspring/characters/adam-willard.svg",
+        "webp": "bands/the-offspring/characters/adam-willard.webp",
+        "webpHd": "bands/the-offspring/characters/adam-willard_hd.webp",
+        "parts": "bands/the-offspring/characters/adam-willard_parts.webp",
+        "rig": "bands/the-offspring/characters/adam-willard.rig.json"
+      }
+    },
+    {
+      "name": "Josh Freese",
+      "slug": "josh-freese",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        348,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-offspring/characters/josh-freese.svg",
+        "webp": "bands/the-offspring/characters/josh-freese.webp",
+        "webpHd": "bands/the-offspring/characters/josh-freese_hd.webp",
+        "parts": "bands/the-offspring/characters/josh-freese_parts.webp",
+        "rig": "bands/the-offspring/characters/josh-freese.rig.json"
+      }
+    },
+    {
+      "name": "Brandon Pertzborn",
+      "slug": "brandon-pertzborn",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        416,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-offspring/characters/brandon-pertzborn.svg",
+        "webp": "bands/the-offspring/characters/brandon-pertzborn.webp",
+        "webpHd": "bands/the-offspring/characters/brandon-pertzborn_hd.webp",
+        "parts": "bands/the-offspring/characters/brandon-pertzborn_parts.webp",
+        "rig": "bands/the-offspring/characters/brandon-pertzborn.rig.json"
+      }
+    },
+    {
+      "name": "Jonah Nimoy",
+      "slug": "jonah-nimoy",
+      "role": "rhythm_guitar",
+      "roles": [
+        "rhythm_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        484,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-offspring/characters/jonah-nimoy.svg",
+        "webp": "bands/the-offspring/characters/jonah-nimoy.webp",
+        "webpHd": "bands/the-offspring/characters/jonah-nimoy_hd.webp",
+        "parts": "bands/the-offspring/characters/jonah-nimoy_parts.webp",
+        "rig": "bands/the-offspring/characters/jonah-nimoy.rig.json"
+      }
+    },
+    {
+      "name": "Noodles",
+      "slug": "noodles",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        552,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-offspring/characters/noodles.svg",
+        "webp": "bands/the-offspring/characters/noodles.webp",
+        "webpHd": "bands/the-offspring/characters/noodles_hd.webp",
+        "parts": "bands/the-offspring/characters/noodles_parts.webp",
+        "rig": "bands/the-offspring/characters/noodles.rig.json"
+      }
+    },
+    {
+      "name": "Greg Kriesel",
+      "slug": "greg-kriesel",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        620,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-offspring/characters/greg-kriesel.svg",
+        "webp": "bands/the-offspring/characters/greg-kriesel.webp",
+        "webpHd": "bands/the-offspring/characters/greg-kriesel_hd.webp",
+        "parts": "bands/the-offspring/characters/greg-kriesel_parts.webp",
+        "rig": "bands/the-offspring/characters/greg-kriesel.rig.json"
+      }
+    },
+    {
+      "name": "Ron Welty",
+      "slug": "ron-welty",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        688,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-offspring/characters/ron-welty.svg",
+        "webp": "bands/the-offspring/characters/ron-welty.webp",
+        "webpHd": "bands/the-offspring/characters/ron-welty_hd.webp",
+        "parts": "bands/the-offspring/characters/ron-welty_parts.webp",
+        "rig": "bands/the-offspring/characters/ron-welty.rig.json"
+      }
+    },
+    {
+      "name": "Dexter Holland",
+      "slug": "dexter-holland",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        756,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-offspring/characters/dexter-holland.svg",
+        "webp": "bands/the-offspring/characters/dexter-holland.webp",
+        "webpHd": "bands/the-offspring/characters/dexter-holland_hd.webp",
+        "parts": "bands/the-offspring/characters/dexter-holland_parts.webp",
+        "rig": "bands/the-offspring/characters/dexter-holland.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "punk",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ee4d62",
+    "accent": "#47d3bb",
+    "fx": "strobe"
+  },
+  "version": 1
+}

@@ -1,0 +1,141 @@
+{
+  "id": "radiohead",
+  "name": "Radiohead",
+  "altNames": [
+    "On a Friday",
+    "Radio Head"
+  ],
+  "genre": "alt_grunge",
+  "styleId": "grunge",
+  "era": "1997",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Jonny Greenwood",
+      "slug": "jonny-greenwood",
+      "role": "piano",
+      "roles": [
+        "piano",
+        "keyboards"
+      ],
+      "instruments": [
+        "piano_grand"
+      ],
+      "stagePos": [
+        240,
+        216
+      ],
+      "files": {
+        "svg": "bands/radiohead/characters/jonny-greenwood.svg",
+        "webp": "bands/radiohead/characters/jonny-greenwood.webp",
+        "webpHd": "bands/radiohead/characters/jonny-greenwood_hd.webp",
+        "parts": "bands/radiohead/characters/jonny-greenwood_parts.webp",
+        "rig": "bands/radiohead/characters/jonny-greenwood.rig.json"
+      }
+    },
+    {
+      "name": "Thom Yorke",
+      "slug": "thom-yorke",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/radiohead/characters/thom-yorke.svg",
+        "webp": "bands/radiohead/characters/thom-yorke.webp",
+        "webpHd": "bands/radiohead/characters/thom-yorke_hd.webp",
+        "parts": "bands/radiohead/characters/thom-yorke_parts.webp",
+        "rig": "bands/radiohead/characters/thom-yorke.rig.json"
+      }
+    },
+    {
+      "name": "Ed O'Brien",
+      "slug": "ed-o-brien",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/radiohead/characters/ed-o-brien.svg",
+        "webp": "bands/radiohead/characters/ed-o-brien.webp",
+        "webpHd": "bands/radiohead/characters/ed-o-brien_hd.webp",
+        "parts": "bands/radiohead/characters/ed-o-brien_parts.webp",
+        "rig": "bands/radiohead/characters/ed-o-brien.rig.json"
+      }
+    },
+    {
+      "name": "Philip Selway",
+      "slug": "philip-selway",
+      "role": "drums",
+      "roles": [
+        "lead_vocals",
+        "drums",
+        "percussion"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        555,
+        216
+      ],
+      "files": {
+        "svg": "bands/radiohead/characters/philip-selway.svg",
+        "webp": "bands/radiohead/characters/philip-selway.webp",
+        "webpHd": "bands/radiohead/characters/philip-selway_hd.webp",
+        "parts": "bands/radiohead/characters/philip-selway_parts.webp",
+        "rig": "bands/radiohead/characters/philip-selway.rig.json"
+      }
+    },
+    {
+      "name": "Colin Greenwood",
+      "slug": "colin-greenwood",
+      "role": "bass",
+      "roles": [
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        660,
+        258
+      ],
+      "files": {
+        "svg": "bands/radiohead/characters/colin-greenwood.svg",
+        "webp": "bands/radiohead/characters/colin-greenwood.webp",
+        "webpHd": "bands/radiohead/characters/colin-greenwood_hd.webp",
+        "parts": "bands/radiohead/characters/colin-greenwood_parts.webp",
+        "rig": "bands/radiohead/characters/colin-greenwood.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "grunge",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#f5ba40",
+    "accent": "#574e3d",
+    "fx": "warm"
+  },
+  "version": 1
+}

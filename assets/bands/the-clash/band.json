@@ -1,0 +1,92 @@
+{
+  "id": "the-clash",
+  "name": "The Clash",
+  "altNames": [
+    "Clash"
+  ],
+  "genre": "punk_rock",
+  "styleId": "punk",
+  "era": "1979",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Joe Strummer",
+      "slug": "joe-strummer",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-clash/characters/joe-strummer.svg",
+        "webp": "bands/the-clash/characters/joe-strummer.webp",
+        "webpHd": "bands/the-clash/characters/joe-strummer_hd.webp",
+        "parts": "bands/the-clash/characters/joe-strummer_parts.webp",
+        "rig": "bands/the-clash/characters/joe-strummer.rig.json"
+      }
+    },
+    {
+      "name": "Topper Headon",
+      "slug": "topper-headon",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        450,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-clash/characters/topper-headon.svg",
+        "webp": "bands/the-clash/characters/topper-headon.webp",
+        "webpHd": "bands/the-clash/characters/topper-headon_hd.webp",
+        "parts": "bands/the-clash/characters/topper-headon_parts.webp",
+        "rig": "bands/the-clash/characters/topper-headon.rig.json"
+      }
+    },
+    {
+      "name": "Paul Simonon",
+      "slug": "paul-simonon",
+      "role": "bass_vocals",
+      "roles": [
+        "lead_vocals",
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        555,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-clash/characters/paul-simonon.svg",
+        "webp": "bands/the-clash/characters/paul-simonon.webp",
+        "webpHd": "bands/the-clash/characters/paul-simonon_hd.webp",
+        "parts": "bands/the-clash/characters/paul-simonon_parts.webp",
+        "rig": "bands/the-clash/characters/paul-simonon.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "punk",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ee4d62",
+    "accent": "#47d3bb",
+    "fx": "strobe"
+  },
+  "version": 1
+}

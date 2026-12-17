@@ -1,0 +1,112 @@
+{
+  "id": "alice-in-chains",
+  "name": "Alice in Chains",
+  "altNames": [],
+  "genre": "alt_grunge",
+  "styleId": "grunge",
+  "era": "1992",
+  "country": "US",
+  "members": [
+    {
+      "name": "Layne Staley",
+      "slug": "layne-staley",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/alice-in-chains/characters/layne-staley.svg",
+        "webp": "bands/alice-in-chains/characters/layne-staley.webp",
+        "webpHd": "bands/alice-in-chains/characters/layne-staley_hd.webp",
+        "parts": "bands/alice-in-chains/characters/layne-staley_parts.webp",
+        "rig": "bands/alice-in-chains/characters/layne-staley.rig.json"
+      }
+    },
+    {
+      "name": "Jerry Cantrell",
+      "slug": "jerry-cantrell",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/alice-in-chains/characters/jerry-cantrell.svg",
+        "webp": "bands/alice-in-chains/characters/jerry-cantrell.webp",
+        "webpHd": "bands/alice-in-chains/characters/jerry-cantrell_hd.webp",
+        "parts": "bands/alice-in-chains/characters/jerry-cantrell_parts.webp",
+        "rig": "bands/alice-in-chains/characters/jerry-cantrell.rig.json"
+      }
+    },
+    {
+      "name": "Mike Starr",
+      "slug": "mike-starr",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/alice-in-chains/characters/mike-starr.svg",
+        "webp": "bands/alice-in-chains/characters/mike-starr.webp",
+        "webpHd": "bands/alice-in-chains/characters/mike-starr_hd.webp",
+        "parts": "bands/alice-in-chains/characters/mike-starr_parts.webp",
+        "rig": "bands/alice-in-chains/characters/mike-starr.rig.json"
+      }
+    },
+    {
+      "name": "Sean Kinney",
+      "slug": "sean-kinney",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        608,
+        216
+      ],
+      "files": {
+        "svg": "bands/alice-in-chains/characters/sean-kinney.svg",
+        "webp": "bands/alice-in-chains/characters/sean-kinney.webp",
+        "webpHd": "bands/alice-in-chains/characters/sean-kinney_hd.webp",
+        "parts": "bands/alice-in-chains/characters/sean-kinney_parts.webp",
+        "rig": "bands/alice-in-chains/characters/sean-kinney.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "grunge",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#f5ba40",
+    "accent": "#574e3d",
+    "fx": "warm"
+  },
+  "version": 1
+}

@@ -1,0 +1,94 @@
+{
+  "id": "green-day",
+  "name": "Green Day",
+  "altNames": [
+    "Al Sobrante",
+    "John Kiffmeyer",
+    "Greenday",
+    "グリーン・デイ"
+  ],
+  "genre": "punk_rock",
+  "styleId": "punk",
+  "era": "1994",
+  "country": "US",
+  "members": [
+    {
+      "name": "Billie Joe Armstrong",
+      "slug": "billie-joe-armstrong",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_guitar",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/green-day/characters/billie-joe-armstrong.svg",
+        "webp": "bands/green-day/characters/billie-joe-armstrong.webp",
+        "webpHd": "bands/green-day/characters/billie-joe-armstrong_hd.webp",
+        "parts": "bands/green-day/characters/billie-joe-armstrong_parts.webp",
+        "rig": "bands/green-day/characters/billie-joe-armstrong.rig.json"
+      }
+    },
+    {
+      "name": "Mike Dirnt",
+      "slug": "mike-dirnt",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/green-day/characters/mike-dirnt.svg",
+        "webp": "bands/green-day/characters/mike-dirnt.webp",
+        "webpHd": "bands/green-day/characters/mike-dirnt_hd.webp",
+        "parts": "bands/green-day/characters/mike-dirnt_parts.webp",
+        "rig": "bands/green-day/characters/mike-dirnt.rig.json"
+      }
+    },
+    {
+      "name": "Tré Cool",
+      "slug": "tre-cool",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        555,
+        216
+      ],
+      "files": {
+        "svg": "bands/green-day/characters/tre-cool.svg",
+        "webp": "bands/green-day/characters/tre-cool.webp",
+        "webpHd": "bands/green-day/characters/tre-cool_hd.webp",
+        "parts": "bands/green-day/characters/tre-cool_parts.webp",
+        "rig": "bands/green-day/characters/tre-cool.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "punk",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ee4d62",
+    "accent": "#47d3bb",
+    "fx": "strobe"
+  },
+  "version": 1
+}

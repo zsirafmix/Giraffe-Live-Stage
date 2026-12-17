@@ -1,0 +1,76 @@
+{
+  "id": "daft-punk",
+  "name": "Daft Punk",
+  "altNames": [
+    "Da Funk",
+    "DaftPunk",
+    "Duft Punk",
+    "daft punk",
+    "ダフト・パンク"
+  ],
+  "genre": "electronic_synthpop",
+  "styleId": "synthpop",
+  "era": "2001",
+  "country": "FR",
+  "members": [
+    {
+      "name": "Guy‐Manuel de Homem‐Christo",
+      "slug": "guy-manuel-de-homem-christo",
+      "role": "synth",
+      "roles": [
+        "drums",
+        "lead_guitar",
+        "synth"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        390,
+        216
+      ],
+      "files": {
+        "svg": "bands/daft-punk/characters/guy-manuel-de-homem-christo.svg",
+        "webp": "bands/daft-punk/characters/guy-manuel-de-homem-christo.webp",
+        "webpHd": "bands/daft-punk/characters/guy-manuel-de-homem-christo_hd.webp",
+        "parts": "bands/daft-punk/characters/guy-manuel-de-homem-christo_parts.webp",
+        "rig": "bands/daft-punk/characters/guy-manuel-de-homem-christo.rig.json"
+      }
+    },
+    {
+      "name": "Thomas Bangalter",
+      "slug": "thomas-bangalter",
+      "role": "synth",
+      "roles": [
+        "bass",
+        "keyboards",
+        "synth"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        510,
+        216
+      ],
+      "files": {
+        "svg": "bands/daft-punk/characters/thomas-bangalter.svg",
+        "webp": "bands/daft-punk/characters/thomas-bangalter.webp",
+        "webpHd": "bands/daft-punk/characters/thomas-bangalter_hd.webp",
+        "parts": "bands/daft-punk/characters/thomas-bangalter_parts.webp",
+        "rig": "bands/daft-punk/characters/thomas-bangalter.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "synthpop",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_electro.jpg",
+  "recommendedLighting": {
+    "spotColor": "#4cc9f0",
+    "accent": "#c77dff",
+    "fx": "lasers"
+  },
+  "version": 1
+}

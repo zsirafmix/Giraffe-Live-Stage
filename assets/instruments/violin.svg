@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <g id="instrument_violin">
+    <ellipse cx="112.0" cy="128.0" rx="22.0" ry="16.0" fill="#a65e2a" stroke="#161123" stroke-width="4"/>
+    <polyline points="126.0,122.0 176.0,98.0" fill="none" stroke="#3a1e10" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="98.0,96.0 144.0,148.0" fill="none" stroke="#fff5d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

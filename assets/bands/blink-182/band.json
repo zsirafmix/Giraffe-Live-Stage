@@ -1,0 +1,92 @@
+{
+  "id": "blink-182",
+  "name": "Blink-182",
+  "altNames": [
+    "Blink 182"
+  ],
+  "genre": "punk_rock",
+  "styleId": "punk",
+  "era": "1999",
+  "country": "US",
+  "members": [
+    {
+      "name": "Tom DeLonge",
+      "slug": "tom-delonge",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/blink-182/characters/tom-delonge.svg",
+        "webp": "bands/blink-182/characters/tom-delonge.webp",
+        "webpHd": "bands/blink-182/characters/tom-delonge_hd.webp",
+        "parts": "bands/blink-182/characters/tom-delonge_parts.webp",
+        "rig": "bands/blink-182/characters/tom-delonge.rig.json"
+      }
+    },
+    {
+      "name": "Mark Hoppus",
+      "slug": "mark-hoppus",
+      "role": "bass_vocals",
+      "roles": [
+        "lead_vocals",
+        "bass"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/blink-182/characters/mark-hoppus.svg",
+        "webp": "bands/blink-182/characters/mark-hoppus.webp",
+        "webpHd": "bands/blink-182/characters/mark-hoppus_hd.webp",
+        "parts": "bands/blink-182/characters/mark-hoppus_parts.webp",
+        "rig": "bands/blink-182/characters/mark-hoppus.rig.json"
+      }
+    },
+    {
+      "name": "Travis Barker",
+      "slug": "travis-barker",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        555,
+        216
+      ],
+      "files": {
+        "svg": "bands/blink-182/characters/travis-barker.svg",
+        "webp": "bands/blink-182/characters/travis-barker.webp",
+        "webpHd": "bands/blink-182/characters/travis-barker_hd.webp",
+        "parts": "bands/blink-182/characters/travis-barker_parts.webp",
+        "rig": "bands/blink-182/characters/travis-barker.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "punk",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ee4d62",
+    "accent": "#47d3bb",
+    "fx": "strobe"
+  },
+  "version": 1
+}

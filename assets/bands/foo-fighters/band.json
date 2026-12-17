@@ -1,0 +1,161 @@
+{
+  "id": "foo-fighters",
+  "name": "Foo Fighters",
+  "altNames": [
+    "Foofighters",
+    "Foo Fighters",
+    "フー・ファイター"
+  ],
+  "genre": "alt_grunge",
+  "styleId": "grunge",
+  "era": "1997",
+  "country": "US",
+  "members": [
+    {
+      "name": "Dave Grohl",
+      "slug": "dave-grohl",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_guitar",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        188,
+        258
+      ],
+      "files": {
+        "svg": "bands/foo-fighters/characters/dave-grohl.svg",
+        "webp": "bands/foo-fighters/characters/dave-grohl.webp",
+        "webpHd": "bands/foo-fighters/characters/dave-grohl_hd.webp",
+        "parts": "bands/foo-fighters/characters/dave-grohl_parts.webp",
+        "rig": "bands/foo-fighters/characters/dave-grohl.rig.json"
+      }
+    },
+    {
+      "name": "Nate Mendel",
+      "slug": "nate-mendel",
+      "role": "bass",
+      "roles": [
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/foo-fighters/characters/nate-mendel.svg",
+        "webp": "bands/foo-fighters/characters/nate-mendel.webp",
+        "webpHd": "bands/foo-fighters/characters/nate-mendel_hd.webp",
+        "parts": "bands/foo-fighters/characters/nate-mendel_parts.webp",
+        "rig": "bands/foo-fighters/characters/nate-mendel.rig.json"
+      }
+    },
+    {
+      "name": "Taylor Hawkins",
+      "slug": "taylor-hawkins",
+      "role": "drums",
+      "roles": [
+        "backing_vocals",
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        398,
+        216
+      ],
+      "files": {
+        "svg": "bands/foo-fighters/characters/taylor-hawkins.svg",
+        "webp": "bands/foo-fighters/characters/taylor-hawkins.webp",
+        "webpHd": "bands/foo-fighters/characters/taylor-hawkins_hd.webp",
+        "parts": "bands/foo-fighters/characters/taylor-hawkins_parts.webp",
+        "rig": "bands/foo-fighters/characters/taylor-hawkins.rig.json"
+      }
+    },
+    {
+      "name": "Franz Stahl",
+      "slug": "franz-stahl",
+      "role": "guitar_vocals",
+      "roles": [
+        "backing_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/foo-fighters/characters/franz-stahl.svg",
+        "webp": "bands/foo-fighters/characters/franz-stahl.webp",
+        "webpHd": "bands/foo-fighters/characters/franz-stahl_hd.webp",
+        "parts": "bands/foo-fighters/characters/franz-stahl_parts.webp",
+        "rig": "bands/foo-fighters/characters/franz-stahl.rig.json"
+      }
+    },
+    {
+      "name": "Pat Smear",
+      "slug": "pat-smear",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/foo-fighters/characters/pat-smear.svg",
+        "webp": "bands/foo-fighters/characters/pat-smear.webp",
+        "webpHd": "bands/foo-fighters/characters/pat-smear_hd.webp",
+        "parts": "bands/foo-fighters/characters/pat-smear_parts.webp",
+        "rig": "bands/foo-fighters/characters/pat-smear.rig.json"
+      }
+    },
+    {
+      "name": "William Goldsmith",
+      "slug": "william-goldsmith",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        712,
+        216
+      ],
+      "files": {
+        "svg": "bands/foo-fighters/characters/william-goldsmith.svg",
+        "webp": "bands/foo-fighters/characters/william-goldsmith.webp",
+        "webpHd": "bands/foo-fighters/characters/william-goldsmith_hd.webp",
+        "parts": "bands/foo-fighters/characters/william-goldsmith_parts.webp",
+        "rig": "bands/foo-fighters/characters/william-goldsmith.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "grunge",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#f5ba40",
+    "accent": "#574e3d",
+    "fx": "warm"
+  },
+  "version": 1
+}

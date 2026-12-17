@@ -1,0 +1,94 @@
+{
+  "id": "motorhead",
+  "name": "Motörhead",
+  "altNames": [
+    "The Wacken Family Choir Mix",
+    "モーターヘッド",
+    "Moterhead",
+    "Motorhead"
+  ],
+  "genre": "heavy_thrash_metal",
+  "styleId": "heavy_metal",
+  "era": "1980",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Lemmy Kilmister",
+      "slug": "lemmy-kilmister",
+      "role": "bass_vocals",
+      "roles": [
+        "bass",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "bass_rick"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/motorhead/characters/lemmy-kilmister.svg",
+        "webp": "bands/motorhead/characters/lemmy-kilmister.webp",
+        "webpHd": "bands/motorhead/characters/lemmy-kilmister_hd.webp",
+        "parts": "bands/motorhead/characters/lemmy-kilmister_parts.webp",
+        "rig": "bands/motorhead/characters/lemmy-kilmister.rig.json"
+      }
+    },
+    {
+      "name": "Phil “Philthy Animal” Taylor",
+      "slug": "phil-philthy-animal-taylor",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_metal"
+      ],
+      "stagePos": [
+        450,
+        216
+      ],
+      "files": {
+        "svg": "bands/motorhead/characters/phil-philthy-animal-taylor.svg",
+        "webp": "bands/motorhead/characters/phil-philthy-animal-taylor.webp",
+        "webpHd": "bands/motorhead/characters/phil-philthy-animal-taylor_hd.webp",
+        "parts": "bands/motorhead/characters/phil-philthy-animal-taylor_parts.webp",
+        "rig": "bands/motorhead/characters/phil-philthy-animal-taylor.rig.json"
+      }
+    },
+    {
+      "name": "Eddie Clarke",
+      "slug": "eddie-clarke",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        555,
+        258
+      ],
+      "files": {
+        "svg": "bands/motorhead/characters/eddie-clarke.svg",
+        "webp": "bands/motorhead/characters/eddie-clarke.webp",
+        "webpHd": "bands/motorhead/characters/eddie-clarke_hd.webp",
+        "parts": "bands/motorhead/characters/eddie-clarke_parts.webp",
+        "rig": "bands/motorhead/characters/eddie-clarke.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "heavy_metal",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#d90429",
+    "accent": "#a088ff",
+    "fx": "sparks"
+  },
+  "version": 1
+}

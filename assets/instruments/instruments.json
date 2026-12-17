@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "count": 27,
+  "instruments": {
+    "elec_strat": {
+      "id": "elec_strat",
+      "label": "Elektromos gitár (Strat)",
+      "kind": "guitar",
+      "svg": "instruments/elec_strat.svg",
+      "webp": "instruments/elec_strat.webp",
+      "webpHd": "instruments/elec_strat_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "elec_lp": {
+      "id": "elec_lp",
+      "label": "Elektromos gitár (LP)",
+      "kind": "guitar",
+      "svg": "instruments/elec_lp.svg",
+      "webp": "instruments/elec_lp.webp",
+      "webpHd": "instruments/elec_lp_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "elec_v": {
+      "id": "elec_v",
+      "label": "Metál V-gitár",
+      "kind": "guitar",
+      "svg": "instruments/elec_v.svg",
+      "webp": "instruments/elec_v.webp",
+      "webpHd": "instruments/elec_v_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "elec_sg": {
+      "id": "elec_sg",
+      "label": "Duplakivágásos SG gitár",
+      "kind": "guitar",
+      "svg": "instruments/elec_sg.svg",
+      "webp": "instruments/elec_sg.webp",
+      "webpHd": "instruments/elec_sg_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "elec_tele": {
+      "id": "elec_tele",
+      "label": "Klasszikus Telecaster",
+      "kind": "guitar",
+      "svg": "instruments/elec_tele.svg",
+      "webp": "instruments/elec_tele.webp",
+      "webpHd": "instruments/elec_tele_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "acoustic_dread": {
+      "id": "acoustic_dread",
+      "label": "Akusztikus gitár",
+      "kind": "acoustic",
+      "svg": "instruments/acoustic_dread.svg",
+      "webp": "instruments/acoustic_dread.webp",
+      "webpHd": "instruments/acoustic_dread_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "acoustic_folk": {
+      "id": "acoustic_folk",
+      "label": "Klasszikus / Népzenei gitár",
+      "kind": "acoustic",
+      "svg": "instruments/acoustic_folk.svg",
+      "webp": "instruments/acoustic_folk.webp",
+      "webpHd": "instruments/acoustic_folk_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "bass_p": {
+      "id": "bass_p",
+      "label": "Basszusgitár (P-Bass)",
+      "kind": "bass",
+      "svg": "instruments/bass_p.svg",
+      "webp": "instruments/bass_p.webp",
+      "webpHd": "instruments/bass_p_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "bass_jazz": {
+      "id": "bass_jazz",
+      "label": "Basszusgitár (Jazz)",
+      "kind": "bass",
+      "svg": "instruments/bass_jazz.svg",
+      "webp": "instruments/bass_jazz.webp",
+      "webpHd": "instruments/bass_jazz_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "bass_rick": {
+      "id": "bass_rick",
+      "label": "Rock basszusgitár",
+      "kind": "bass",
+      "svg": "instruments/bass_rick.svg",
+      "webp": "instruments/bass_rick.webp",
+      "webpHd": "instruments/bass_rick_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "bass_upright": {
+      "id": "bass_upright",
+      "label": "Nagybőgő",
+      "kind": "upright",
+      "svg": "instruments/bass_upright.svg",
+      "webp": "instruments/bass_upright.webp",
+      "webpHd": "instruments/bass_upright_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "drum_kit": {
+      "id": "drum_kit",
+      "label": "Dobfelszerelés (oli)",
+      "kind": "drums",
+      "svg": "instruments/drum_kit.svg",
+      "webp": "instruments/drum_kit.webp",
+      "webpHd": "instruments/drum_kit_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "drum_metal": {
+      "id": "drum_metal",
+      "label": "Duplázós metál dobszett (oli)",
+      "kind": "drums",
+      "svg": "instruments/drum_metal.svg",
+      "webp": "instruments/drum_metal.webp",
+      "webpHd": "instruments/drum_metal_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "synth_retro": {
+      "id": "synth_retro",
+      "label": "Retró szintetizátor",
+      "kind": "synth",
+      "svg": "instruments/synth_retro.svg",
+      "webp": "instruments/synth_retro.webp",
+      "webpHd": "instruments/synth_retro_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "keyboard_stage": {
+      "id": "keyboard_stage",
+      "label": "Színpadi billentyűs",
+      "kind": "keyboard",
+      "svg": "instruments/keyboard_stage.svg",
+      "webp": "instruments/keyboard_stage.webp",
+      "webpHd": "instruments/keyboard_stage_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "piano_grand": {
+      "id": "piano_grand",
+      "label": "Koncertzongora",
+      "kind": "piano",
+      "svg": "instruments/piano_grand.svg",
+      "webp": "instruments/piano_grand.webp",
+      "webpHd": "instruments/piano_grand_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "keytar": {
+      "id": "keytar",
+      "label": "Keytar",
+      "kind": "keytar",
+      "svg": "instruments/keytar.svg",
+      "webp": "instruments/keytar.webp",
+      "webpHd": "instruments/keytar_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "mic_stand": {
+      "id": "mic_stand",
+      "label": "Mikrofonállvány",
+      "kind": "mic",
+      "svg": "instruments/mic_stand.svg",
+      "webp": "instruments/mic_stand.webp",
+      "webpHd": "instruments/mic_stand_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "mic_handheld": {
+      "id": "mic_handheld",
+      "label": "Kézi mikrofon",
+      "kind": "mic_hand",
+      "svg": "instruments/mic_handheld.svg",
+      "webp": "instruments/mic_handheld.webp",
+      "webpHd": "instruments/mic_handheld_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "sax_tenor": {
+      "id": "sax_tenor",
+      "label": "Tenorszaxofon",
+      "kind": "sax",
+      "svg": "instruments/sax_tenor.svg",
+      "webp": "instruments/sax_tenor.webp",
+      "webpHd": "instruments/sax_tenor_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "trumpet": {
+      "id": "trumpet",
+      "label": "Trombita",
+      "kind": "trumpet",
+      "svg": "instruments/trumpet.svg",
+      "webp": "instruments/trumpet.webp",
+      "webpHd": "instruments/trumpet_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "violin": {
+      "id": "violin",
+      "label": "Hegedű",
+      "kind": "violin",
+      "svg": "instruments/violin.svg",
+      "webp": "instruments/violin.webp",
+      "webpHd": "instruments/violin_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "harmonica": {
+      "id": "harmonica",
+      "label": "Szájharmonika",
+      "kind": "harmonica",
+      "svg": "instruments/harmonica.svg",
+      "webp": "instruments/harmonica.webp",
+      "webpHd": "instruments/harmonica_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "accordion": {
+      "id": "accordion",
+      "label": "Harmonika",
+      "kind": "accordion",
+      "svg": "instruments/accordion.svg",
+      "webp": "instruments/accordion.webp",
+      "webpHd": "instruments/accordion_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "dj_mixer": {
+      "id": "dj_mixer",
+      "label": "DJ-keverőpult",
+      "kind": "dj",
+      "svg": "instruments/dj_mixer.svg",
+      "webp": "instruments/dj_mixer.webp",
+      "webpHd": "instruments/dj_mixer_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "drum_machine": {
+      "id": "drum_machine",
+      "label": "Dobgép",
+      "kind": "drum_machine",
+      "svg": "instruments/drum_machine.svg",
+      "webp": "instruments/drum_machine.webp",
+      "webpHd": "instruments/drum_machine_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    },
+    "sampler_pad": {
+      "id": "sampler_pad",
+      "label": "Elektronikus sampler",
+      "kind": "sampler",
+      "svg": "instruments/sampler_pad.svg",
+      "webp": "instruments/sampler_pad.webp",
+      "webpHd": "instruments/sampler_pad_hd.webp",
+      "pivot": [
+        120,
+        120
+      ]
+    }
+  }
+}

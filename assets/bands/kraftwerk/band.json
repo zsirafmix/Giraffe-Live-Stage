@@ -1,0 +1,113 @@
+{
+  "id": "kraftwerk",
+  "name": "Kraftwerk",
+  "altNames": [],
+  "genre": "electronic_synthpop",
+  "styleId": "synthpop",
+  "era": "1978",
+  "country": "DE",
+  "members": [
+    {
+      "name": "Wolfgang Flür",
+      "slug": "wolfgang-flur",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        292,
+        216
+      ],
+      "files": {
+        "svg": "bands/kraftwerk/characters/wolfgang-flur.svg",
+        "webp": "bands/kraftwerk/characters/wolfgang-flur.webp",
+        "webpHd": "bands/kraftwerk/characters/wolfgang-flur_hd.webp",
+        "parts": "bands/kraftwerk/characters/wolfgang-flur_parts.webp",
+        "rig": "bands/kraftwerk/characters/wolfgang-flur.rig.json"
+      }
+    },
+    {
+      "name": "Ralf Hütter",
+      "slug": "ralf-hutter",
+      "role": "synth",
+      "roles": [
+        "lead_vocals",
+        "keyboards",
+        "synth"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        398,
+        216
+      ],
+      "files": {
+        "svg": "bands/kraftwerk/characters/ralf-hutter.svg",
+        "webp": "bands/kraftwerk/characters/ralf-hutter.webp",
+        "webpHd": "bands/kraftwerk/characters/ralf-hutter_hd.webp",
+        "parts": "bands/kraftwerk/characters/ralf-hutter_parts.webp",
+        "rig": "bands/kraftwerk/characters/ralf-hutter.rig.json"
+      }
+    },
+    {
+      "name": "Karl Bartos",
+      "slug": "karl-bartos",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        502,
+        216
+      ],
+      "files": {
+        "svg": "bands/kraftwerk/characters/karl-bartos.svg",
+        "webp": "bands/kraftwerk/characters/karl-bartos.webp",
+        "webpHd": "bands/kraftwerk/characters/karl-bartos_hd.webp",
+        "parts": "bands/kraftwerk/characters/karl-bartos_parts.webp",
+        "rig": "bands/kraftwerk/characters/karl-bartos.rig.json"
+      }
+    },
+    {
+      "name": "Florian Schneider",
+      "slug": "florian-schneider",
+      "role": "synth",
+      "roles": [
+        "synth",
+        "flute"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        608,
+        216
+      ],
+      "files": {
+        "svg": "bands/kraftwerk/characters/florian-schneider.svg",
+        "webp": "bands/kraftwerk/characters/florian-schneider.webp",
+        "webpHd": "bands/kraftwerk/characters/florian-schneider_hd.webp",
+        "parts": "bands/kraftwerk/characters/florian-schneider_parts.webp",
+        "rig": "bands/kraftwerk/characters/florian-schneider.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "synthpop",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_electro.jpg",
+  "recommendedLighting": {
+    "spotColor": "#4cc9f0",
+    "accent": "#c77dff",
+    "fx": "lasers"
+  },
+  "version": 1
+}

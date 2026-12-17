@@ -1,0 +1,179 @@
+{
+  "id": "p-mobil",
+  "name": "P. Mobil",
+  "altNames": [
+    "Gesarol"
+  ],
+  "genre": "hungarian_rock_punk",
+  "styleId": "hard_rock",
+  "era": "1978",
+  "country": "HU",
+  "members": [
+    {
+      "name": "Schuster Lóránt",
+      "slug": "schuster-lorant",
+      "role": "backing_vocals",
+      "roles": [
+        "backing_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        159,
+        258
+      ],
+      "files": {
+        "svg": "bands/p-mobil/characters/schuster-lorant.svg",
+        "webp": "bands/p-mobil/characters/schuster-lorant.webp",
+        "webpHd": "bands/p-mobil/characters/schuster-lorant_hd.webp",
+        "parts": "bands/p-mobil/characters/schuster-lorant_parts.webp",
+        "rig": "bands/p-mobil/characters/schuster-lorant.rig.json"
+      }
+    },
+    {
+      "name": "Kékesi László",
+      "slug": "kekesi-laszlo",
+      "role": "bass",
+      "roles": [
+        "backing_vocals",
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        256,
+        258
+      ],
+      "files": {
+        "svg": "bands/p-mobil/characters/kekesi-laszlo.svg",
+        "webp": "bands/p-mobil/characters/kekesi-laszlo.webp",
+        "webpHd": "bands/p-mobil/characters/kekesi-laszlo_hd.webp",
+        "parts": "bands/p-mobil/characters/kekesi-laszlo_parts.webp",
+        "rig": "bands/p-mobil/characters/kekesi-laszlo.rig.json"
+      }
+    },
+    {
+      "name": "István Mareczky",
+      "slug": "istvan-mareczky",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        353,
+        258
+      ],
+      "files": {
+        "svg": "bands/p-mobil/characters/istvan-mareczky.svg",
+        "webp": "bands/p-mobil/characters/istvan-mareczky.webp",
+        "webpHd": "bands/p-mobil/characters/istvan-mareczky_hd.webp",
+        "parts": "bands/p-mobil/characters/istvan-mareczky_parts.webp",
+        "rig": "bands/p-mobil/characters/istvan-mareczky.rig.json"
+      }
+    },
+    {
+      "name": "Bencsik Sándor",
+      "slug": "bencsik-sandor",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/p-mobil/characters/bencsik-sandor.svg",
+        "webp": "bands/p-mobil/characters/bencsik-sandor.webp",
+        "webpHd": "bands/p-mobil/characters/bencsik-sandor_hd.webp",
+        "parts": "bands/p-mobil/characters/bencsik-sandor_parts.webp",
+        "rig": "bands/p-mobil/characters/bencsik-sandor.rig.json"
+      }
+    },
+    {
+      "name": "Cserháti István",
+      "slug": "cserhati-istvan",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "keyboard_stage"
+      ],
+      "stagePos": [
+        547,
+        216
+      ],
+      "files": {
+        "svg": "bands/p-mobil/characters/cserhati-istvan.svg",
+        "webp": "bands/p-mobil/characters/cserhati-istvan.webp",
+        "webpHd": "bands/p-mobil/characters/cserhati-istvan_hd.webp",
+        "parts": "bands/p-mobil/characters/cserhati-istvan_parts.webp",
+        "rig": "bands/p-mobil/characters/cserhati-istvan.rig.json"
+      }
+    },
+    {
+      "name": "Vikidál Gyula",
+      "slug": "vikidal-gyula",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        644,
+        258
+      ],
+      "files": {
+        "svg": "bands/p-mobil/characters/vikidal-gyula.svg",
+        "webp": "bands/p-mobil/characters/vikidal-gyula.webp",
+        "webpHd": "bands/p-mobil/characters/vikidal-gyula_hd.webp",
+        "parts": "bands/p-mobil/characters/vikidal-gyula_parts.webp",
+        "rig": "bands/p-mobil/characters/vikidal-gyula.rig.json"
+      }
+    },
+    {
+      "name": "Pálmai Zoltán",
+      "slug": "palmai-zoltan",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        741,
+        216
+      ],
+      "files": {
+        "svg": "bands/p-mobil/characters/palmai-zoltan.svg",
+        "webp": "bands/p-mobil/characters/palmai-zoltan.webp",
+        "webpHd": "bands/p-mobil/characters/palmai-zoltan_hd.webp",
+        "parts": "bands/p-mobil/characters/palmai-zoltan_parts.webp",
+        "rig": "bands/p-mobil/characters/palmai-zoltan.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#47d3bb",
+    "fx": "spots"
+  },
+  "version": 1
+}

@@ -1,0 +1,118 @@
+{
+  "id": "metallica",
+  "name": "Metallica",
+  "altNames": [
+    "Metalica",
+    "メタリカ",
+    "메탈리카"
+  ],
+  "genre": "heavy_thrash_metal",
+  "styleId": "heavy_metal",
+  "era": "1988",
+  "country": "US",
+  "members": [
+    {
+      "name": "James Hetfield",
+      "slug": "james-hetfield",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_guitar",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "elec_v"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/metallica/characters/james-hetfield.svg",
+        "webp": "bands/metallica/characters/james-hetfield.webp",
+        "webpHd": "bands/metallica/characters/james-hetfield_hd.webp",
+        "parts": "bands/metallica/characters/james-hetfield_parts.webp",
+        "rig": "bands/metallica/characters/james-hetfield.rig.json"
+      }
+    },
+    {
+      "name": "Lars Ulrich",
+      "slug": "lars-ulrich",
+      "role": "drums",
+      "roles": [
+        "drums",
+        "percussion"
+      ],
+      "instruments": [
+        "drum_metal"
+      ],
+      "stagePos": [
+        398,
+        216
+      ],
+      "files": {
+        "svg": "bands/metallica/characters/lars-ulrich.svg",
+        "webp": "bands/metallica/characters/lars-ulrich.webp",
+        "webpHd": "bands/metallica/characters/lars-ulrich_hd.webp",
+        "parts": "bands/metallica/characters/lars-ulrich_parts.webp",
+        "rig": "bands/metallica/characters/lars-ulrich.rig.json"
+      }
+    },
+    {
+      "name": "Kirk Hammett",
+      "slug": "kirk-hammett",
+      "role": "guitar_vocals",
+      "roles": [
+        "backing_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_v"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/metallica/characters/kirk-hammett.svg",
+        "webp": "bands/metallica/characters/kirk-hammett.webp",
+        "webpHd": "bands/metallica/characters/kirk-hammett_hd.webp",
+        "parts": "bands/metallica/characters/kirk-hammett_parts.webp",
+        "rig": "bands/metallica/characters/kirk-hammett.rig.json"
+      }
+    },
+    {
+      "name": "Jason Newsted",
+      "slug": "jason-newsted",
+      "role": "bass_vocals",
+      "roles": [
+        "backing_vocals",
+        "bass"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/metallica/characters/jason-newsted.svg",
+        "webp": "bands/metallica/characters/jason-newsted.webp",
+        "webpHd": "bands/metallica/characters/jason-newsted_hd.webp",
+        "parts": "bands/metallica/characters/jason-newsted_parts.webp",
+        "rig": "bands/metallica/characters/jason-newsted.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "heavy_metal",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#d90429",
+    "accent": "#a088ff",
+    "fx": "sparks"
+  },
+  "version": 1
+}

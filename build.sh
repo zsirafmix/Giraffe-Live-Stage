@@ -9,8 +9,11 @@ version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xm
 grep -Fq "Frissítés keresése · v$version<" assets/index.html || { echo 'Eltérő felületi verzió';exit 1; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-mkdir -p out "$work/classes"
-"$B/aapt" package -f -M AndroidManifest.xml -I "$A" -A assets -S res -F "$work/raw.apk"
+mkdir -p out "$work/classes" "$work/apk_assets"
+cp -a assets/. "$work/apk_assets/"
+rm -rf "$work/apk_assets/bands" "$work/apk_assets/instruments"
+rm -f "$work/apk_assets/bands-index.json"
+"$B/aapt" package -f -M AndroidManifest.xml -I "$A" -A "$work/apk_assets" -S res -F "$work/raw.apk"
 java -jar "$ECJ" -1.8 -encoding UTF-8 -proc:none -bootclasspath "$A:$B/core-lambda-stubs.jar" -d "$work/classes" src/*.java
 "$B/d8" --min-api 24 --lib "$A" --output "$work" "$work"/classes/hu/giraffeland/livestage/preview/*.class
 (cd "$work"; zip -q raw.apk classes.dex)

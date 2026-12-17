@@ -29,7 +29,11 @@ function makeWav(seconds = 3.0, rate = 22050, freq = 110) {
 const mimeTypes = {
  '.html': 'text/html; charset=utf-8',
  '.js': 'application/javascript; charset=utf-8',
+ '.json': 'application/json; charset=utf-8',
  '.png': 'image/png',
+ '.webp': 'image/webp',
+ '.svg': 'image/svg+xml',
+ '.jpg': 'image/jpeg',
  '.apk': 'application/vnd.android.package-archive'
 };
 
@@ -91,6 +95,56 @@ const mimeTypes = {
 
   await page.click('#toggle');
   assert.equal(await page.evaluate(() => statusNow), 'idle');
+
+  // Verify 50-band trial character pack loading, feat/accent matching, modular layer drawing & LRU eviction
+  const packAudit = await page.evaluate(async () => {
+   const idx = await GLS_PACKS.ensureIndex();
+   const hitFeat = GLS_PACKS.findBandEntry('Metallica (feat. San Francisco Symphony)');
+   const hitMotor = GLS_PACKS.findBandEntry('motorhead');
+   const hitAcdc = GLS_PACKS.findBandEntry('ac/dc');
+   const pack = await GLS_PACKS.loadBandPack('Metallica');
+   const roster = GLS_CHARS.buildRoster({
+    artistName: pack.name,
+    styleId: pack.styleId,
+    style: GLS_STYLES.STYLES[pack.styleId],
+    members: pack.members.map(m => ({ name: m.name, primaryRole: m.role, roles: m.roles, altRoles: [] }))
+   }, 0);
+   const attachedOk = GLS_PACKS.attachPackToRoster(pack, roster);
+   GLS_SKELETON.drawCharacter(g, roster[0], { lFoot: { x: -24, y: 96 }, rFoot: { x: 24, y: 96 } }, 1.0, 0.7, 'high');
+
+   // Verify LRU auto-cleanup evicts oldest entry when over storage limit
+   const prevLimit = GLS_SETTINGS.state.packCacheLimitMb;
+   GLS_SETTINGS.state.packCacheLimitMb = 20;
+   await GLS_PACKS.touchBandLru('old-band-1', 12 * 1024 * 1024, 1);
+   await GLS_PACKS.touchBandLru('old-band-2', 12 * 1024 * 1024, 1);
+   const afterLru = GLS_PACKS.getCacheStats();
+   GLS_SETTINGS.state.packCacheLimitMb = prevLimit;
+   await GLS_PACKS.clearCache();
+
+   return {
+    indexedCount: idx ? idx.count : 0,
+    hitFeat: hitFeat ? hitFeat.id : null,
+    hitMotor: hitMotor ? hitMotor.id : null,
+    hitAcdc: hitAcdc ? hitAcdc.id : null,
+    packMembers: pack && pack.members ? pack.members.length : 0,
+    attachedOk,
+    hasRig: Boolean(roster[0].packRig && roster[0].packRig.layers && roster[0].packRig.layers.long_hair),
+    hasAtlas: Boolean(roster[0].packAtlas && roster[0].packAtlas.naturalWidth === 512),
+    hasInst: Boolean(roster[0].packInstImg && roster[0].packInstImg.naturalWidth >= 240),
+    lruBounded: afterLru.bytes <= 20 * 1024 * 1024
+   };
+  });
+  console.log('WEB PACK AUDIT:', JSON.stringify(packAudit));
+  assert.equal(packAudit.indexedCount, 50);
+  assert.equal(packAudit.hitFeat, 'metallica');
+  assert.equal(packAudit.hitMotor, 'motorhead');
+  assert.equal(packAudit.hitAcdc, 'ac-dc');
+  assert.equal(packAudit.packMembers >= 4, true);
+  assert.equal(packAudit.attachedOk, true);
+  assert.equal(packAudit.hasRig, true);
+  assert.equal(packAudit.hasAtlas, true);
+  assert.equal(packAudit.hasInst, true);
+  assert.equal(packAudit.lruBounded, true);
 
   assert.deepEqual(errors, []);
   console.log('WEB PASS');

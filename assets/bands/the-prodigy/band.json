@@ -1,0 +1,117 @@
+{
+  "id": "the-prodigy",
+  "name": "The Prodigy",
+  "altNames": [
+    "the prodigy",
+    "The Prodigy band",
+    "Prodigy",
+    "The Prodigy vs"
+  ],
+  "genre": "electronic_synthpop",
+  "styleId": "synthpop",
+  "era": "1997",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Liam Howlett",
+      "slug": "liam-howlett",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        292,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-prodigy/characters/liam-howlett.svg",
+        "webp": "bands/the-prodigy/characters/liam-howlett.webp",
+        "webpHd": "bands/the-prodigy/characters/liam-howlett_hd.webp",
+        "parts": "bands/the-prodigy/characters/liam-howlett_parts.webp",
+        "rig": "bands/the-prodigy/characters/liam-howlett.rig.json"
+      }
+    },
+    {
+      "name": "Maxim",
+      "slug": "maxim",
+      "role": "backing_vocals",
+      "roles": [
+        "backing_vocals",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-prodigy/characters/maxim.svg",
+        "webp": "bands/the-prodigy/characters/maxim.webp",
+        "webpHd": "bands/the-prodigy/characters/maxim_hd.webp",
+        "parts": "bands/the-prodigy/characters/maxim_parts.webp",
+        "rig": "bands/the-prodigy/characters/maxim.rig.json"
+      }
+    },
+    {
+      "name": "Keith Flint",
+      "slug": "keith-flint",
+      "role": "backing_vocals",
+      "roles": [
+        "backing_vocals",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-prodigy/characters/keith-flint.svg",
+        "webp": "bands/the-prodigy/characters/keith-flint.webp",
+        "webpHd": "bands/the-prodigy/characters/keith-flint_hd.webp",
+        "parts": "bands/the-prodigy/characters/keith-flint_parts.webp",
+        "rig": "bands/the-prodigy/characters/keith-flint.rig.json"
+      }
+    },
+    {
+      "name": "Leeroy Thornhill",
+      "slug": "leeroy-thornhill",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        608,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-prodigy/characters/leeroy-thornhill.svg",
+        "webp": "bands/the-prodigy/characters/leeroy-thornhill.webp",
+        "webpHd": "bands/the-prodigy/characters/leeroy-thornhill_hd.webp",
+        "parts": "bands/the-prodigy/characters/leeroy-thornhill_parts.webp",
+        "rig": "bands/the-prodigy/characters/leeroy-thornhill.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "synthpop",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_electro.jpg",
+  "recommendedLighting": {
+    "spotColor": "#4cc9f0",
+    "accent": "#c77dff",
+    "fx": "lasers"
+  },
+  "version": 1
+}

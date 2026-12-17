@@ -1,0 +1,184 @@
+{
+  "id": "the-who",
+  "name": "The Who",
+  "altNames": [
+    "Who",
+    "The 'oo",
+    "The Horrible 'oo"
+  ],
+  "genre": "classic_rock",
+  "styleId": "rock_and_roll",
+  "era": "1971",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Roger Daltrey",
+      "slug": "roger-daltrey",
+      "role": "harmonica",
+      "roles": [
+        "lead_vocals",
+        "harmonica",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "harmonica"
+      ],
+      "stagePos": [
+        159,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-who/characters/roger-daltrey.svg",
+        "webp": "bands/the-who/characters/roger-daltrey.webp",
+        "webpHd": "bands/the-who/characters/roger-daltrey_hd.webp",
+        "parts": "bands/the-who/characters/roger-daltrey_parts.webp",
+        "rig": "bands/the-who/characters/roger-daltrey.rig.json"
+      }
+    },
+    {
+      "name": "Zak Starkey",
+      "slug": "zak-starkey",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        256,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-who/characters/zak-starkey.svg",
+        "webp": "bands/the-who/characters/zak-starkey.webp",
+        "webpHd": "bands/the-who/characters/zak-starkey_hd.webp",
+        "parts": "bands/the-who/characters/zak-starkey_parts.webp",
+        "rig": "bands/the-who/characters/zak-starkey.rig.json"
+      }
+    },
+    {
+      "name": "Kenney Jones",
+      "slug": "kenney-jones",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        353,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-who/characters/kenney-jones.svg",
+        "webp": "bands/the-who/characters/kenney-jones.webp",
+        "webpHd": "bands/the-who/characters/kenney-jones_hd.webp",
+        "parts": "bands/the-who/characters/kenney-jones_parts.webp",
+        "rig": "bands/the-who/characters/kenney-jones.rig.json"
+      }
+    },
+    {
+      "name": "Doug Sandom",
+      "slug": "doug-sandom",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        450,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-who/characters/doug-sandom.svg",
+        "webp": "bands/the-who/characters/doug-sandom.webp",
+        "webpHd": "bands/the-who/characters/doug-sandom_hd.webp",
+        "parts": "bands/the-who/characters/doug-sandom_parts.webp",
+        "rig": "bands/the-who/characters/doug-sandom.rig.json"
+      }
+    },
+    {
+      "name": "Pete Townshend",
+      "slug": "pete-townshend",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        547,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-who/characters/pete-townshend.svg",
+        "webp": "bands/the-who/characters/pete-townshend.webp",
+        "webpHd": "bands/the-who/characters/pete-townshend_hd.webp",
+        "parts": "bands/the-who/characters/pete-townshend_parts.webp",
+        "rig": "bands/the-who/characters/pete-townshend.rig.json"
+      }
+    },
+    {
+      "name": "Keith Moon",
+      "slug": "keith-moon",
+      "role": "drums",
+      "roles": [
+        "lead_vocals",
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        644,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-who/characters/keith-moon.svg",
+        "webp": "bands/the-who/characters/keith-moon.webp",
+        "webpHd": "bands/the-who/characters/keith-moon_hd.webp",
+        "parts": "bands/the-who/characters/keith-moon_parts.webp",
+        "rig": "bands/the-who/characters/keith-moon.rig.json"
+      }
+    },
+    {
+      "name": "John Entwistle",
+      "slug": "john-entwistle",
+      "role": "piano",
+      "roles": [
+        "lead_vocals",
+        "piano"
+      ],
+      "instruments": [
+        "piano_grand"
+      ],
+      "stagePos": [
+        741,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-who/characters/john-entwistle.svg",
+        "webp": "bands/the-who/characters/john-entwistle.webp",
+        "webpHd": "bands/the-who/characters/john-entwistle_hd.webp",
+        "parts": "bands/the-who/characters/john-entwistle_parts.webp",
+        "rig": "bands/the-who/characters/john-entwistle.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "rock_and_roll",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_club.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ffba67",
+    "accent": "#8c3b32",
+    "fx": "warm"
+  },
+  "version": 1
+}

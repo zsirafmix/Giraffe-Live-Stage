@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "maxChangeIntervalSongs": 3,
+  "studio": {
+    "id": "giraffe_radio_studio",
+    "neonSign": "GIRAFFE LIVE STAGE RADIO"
+  },
+  "stages": {
+    "rock": {
+      "file": "stage_bg.jpg",
+      "genres": [
+        "hard_rock",
+        "heavy_metal",
+        "thrash_metal",
+        "black_metal",
+        "punk",
+        "grunge"
+      ]
+    },
+    "electro": {
+      "file": "stage_bg_electro.jpg",
+      "genres": [
+        "techno",
+        "trance",
+        "dnb",
+        "synthpop",
+        "disco"
+      ]
+    },
+    "club": {
+      "file": "stage_bg_club.jpg",
+      "genres": [
+        "jazz",
+        "blues",
+        "classical",
+        "acoustic",
+        "country",
+        "rock_and_roll"
+      ]
+    },
+    "fest": {
+      "file": "stage_bg_fest.jpg",
+      "genres": [
+        "pop",
+        "reggae",
+        "latin",
+        "hiphop",
+        "hungarian_folk",
+        "mulatos",
+        "ska"
+      ]
+    }
+  }
+}

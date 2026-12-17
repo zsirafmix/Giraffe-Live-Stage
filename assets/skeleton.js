@@ -401,7 +401,109 @@
   return { l: { x: -35, y: 40 }, r: { x: 35, y: 40 } };
  }
 
+ function drawPartFromAtlas(g, img, layer, destX, destY, rot, scaleX, scaleY) {
+  if (!layer || !img || !layer.rect || !layer.pivot) return;
+  const [rx, ry, rw, rh] = layer.rect;
+  const [px, py] = layer.pivot;
+  g.save();
+  g.translate(destX, destY);
+  if (rot) g.rotate(rot);
+  if (scaleX !== 1 || scaleY !== 1) g.scale(scaleX, scaleY);
+  g.drawImage(img, rx, ry, rw, rh, rx - px, ry - py, rw, rh);
+  g.restore();
+ }
+
+ function drawPackCharacter(g, c, pose, t, e, detail) {
+  const rig = c.packRig;
+  const img = c.packAtlas;
+  const L = rig.layers || {};
+  const scale = c.height || 1;
+  const wScale = c.width || 1;
+  const px = c.x + (pose.pelvisX || 0);
+  const py = c.y + (pose.pelvisY || 0);
+  const jump = Math.max(0, pose.jump || 0);
+  const shadowScale = clamp(1 - jump / 160, 0.35, 1);
+
+  g.save();
+  g.translate(px, py);
+  ell(g, 0, 104 * scale, 68 * shadowScale * wScale, 12 * shadowScale, '#100d20');
+
+  g.translate(0, -jump);
+  g.scale(scale * (pose.flipX || 1) * 0.78, scale * 0.78);
+  if (pose.fullRot) g.rotate(pose.fullRot);
+
+  // Legs (driven by real-time 2-bone IK foot targets; atlas hip pivot is at +56 in local coords)
+  const lFoot = pose.lFoot || (c.seated ? { x: -24, y: 94 } : { x: -30, y: 96 });
+  const rFoot = pose.rFoot || (c.seated ? { x: 24, y: 94 } : { x: 30, y: 96 });
+  const lAng = clamp(Math.atan2(lFoot.x / 0.78 + 20, Math.max(20, lFoot.y / 0.78 - 56)) * 0.75, -0.7, 0.7);
+  const rAng = clamp(Math.atan2(rFoot.x / 0.78 - 20, Math.max(20, rFoot.y / 0.78 - 56)) * 0.75, -0.7, 0.7);
+  drawPartFromAtlas(g, img, L.l_leg, -20, 56, -lAng, 1, 1);
+  drawPartFromAtlas(g, img, L.r_leg, 20, 56, -rAng, 1, 1);
+
+  // Torso group with beat bounce & lean (exact generator coordinates: torso +8, head -96, shoulders -24)
+  g.save();
+  g.translate(0, -e * 9);
+  g.rotate(pose.torsoLean || 0);
+  drawPartFromAtlas(g, img, L.torso, 0, 8, 0, wScale, 1);
+
+  // Head + independent spring long_hair + eyes + singing mouth + accessories
+  const swing = clamp((c.hairAngle || 0) * 0.65 + Math.sin(t * 7 + c.id) * e * 0.14, -0.75, 0.75);
+  const headRot = (pose.headRoll || 0) + Math.sin(t * 10 + c.id) * e * 0.09;
+  g.save();
+  g.translate(0, -96);
+  g.rotate(headRot);
+  drawPartFromAtlas(g, img, L.long_hair, 0, 0, swing, 1, 1);
+  drawPartFromAtlas(g, img, L.head, 0, 0, 0, 1, 1);
+  drawPartFromAtlas(g, img, L.hair, 0, 0, 0, 1, 1);
+  drawPartFromAtlas(g, img, L.eyes, 0, 0, 0, 1, 1);
+  const isSinger = (c.activeRole || c.role).includes('vocal');
+  const mouthOpenY = isSinger ? 1 + e * 1.15 : 1 + e * 0.25;
+  drawPartFromAtlas(g, img, L.mouth, 0, 32, 0, 1, mouthOpenY);
+  drawPartFromAtlas(g, img, L.accessories, 0, -42, 0, 1, 1);
+  g.restore();
+
+  // Shared instrument layer (anchored in performer space or drum kit riser)
+  if (c.packInstImg && c.packInstImg.complete && c.packInstImg.naturalWidth > 0) {
+   const io = pose.instOffset || { x: 0, y: 0, rot: 0 };
+   g.save();
+   g.translate(io.x || 0, 36 + (io.y || 0));
+   if (io.rot) g.rotate(io.rot);
+   g.drawImage(c.packInstImg, -102, -102, 204, 204);
+   g.restore();
+  } else {
+   drawInstrument(g, c, pose, t, e, detail);
+  }
+
+  // Arms via real-time 2-bone IK (shoulders at +-34 * wScale, -24)
+  const defHands = defaultHandTargets(c, t, e);
+  const lh = pose.lHand || defHands.l;
+  const rh = pose.rHand || defHands.r;
+  const sx = 34 * wScale;
+  const lArm = solveIK(-sx, -24, lh.x / 0.78, lh.y / 0.78 - 10, 31, 29, -1);
+  const rArm = solveIK(sx, -24, rh.x / 0.78, rh.y / 0.78 - 10, 31, 29, 1);
+  const la1 = Math.atan2(lArm.jy + 24, lArm.jx + sx) - 2.26;
+  const la2 = Math.atan2(lArm.ey - lArm.jy, lArm.ex - lArm.jx) - 1.14;
+  const ra1 = Math.atan2(rArm.jy + 24, rArm.jx - sx) - 0.88;
+  const ra2 = Math.atan2(rArm.ey - rArm.jy, rArm.ex - rArm.jx) - 2.00;
+  drawPartFromAtlas(g, img, L.l_arm_up, -sx, -24, la1, 1, 1);
+  drawPartFromAtlas(g, img, L.l_arm_low, lArm.jx, lArm.jy, la2, 1, 1);
+  drawPartFromAtlas(g, img, L.r_arm_up, sx, -24, ra1, 1, 1);
+  drawPartFromAtlas(g, img, L.r_arm_low, rArm.jx, rArm.jy, ra2, 1, 1);
+
+  if (defHands.sticks && !pose.hideSticks) {
+   seg(g, lArm.ex, lArm.ey, lArm.ex - 32, lArm.ey - 40, CREAM, 4.5);
+   seg(g, rArm.ex, rArm.ey, rArm.ex + 32, rArm.ey - 40, CREAM, 4.5);
+  }
+
+  g.restore();
+  g.restore();
+ }
+
  function drawCharacter(g, c, pose, t, e, detail) {
+  if (c && c.packRig && c.packAtlas && c.packAtlas.complete && c.packAtlas.naturalWidth > 0 && detail !== 'low') {
+   drawPackCharacter(g, c, pose, t, e, detail);
+   return;
+  }
   const scale = c.height || 1;
   const wScale = c.width || 1;
   const px = c.x + (pose.pelvisX || 0);

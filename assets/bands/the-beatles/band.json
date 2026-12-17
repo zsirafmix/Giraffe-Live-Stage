@@ -1,0 +1,120 @@
+{
+  "id": "the-beatles",
+  "name": "The Beatles",
+  "altNames": [
+    "The Beetles",
+    "John, Paul, George, and Ringo",
+    "The Lads from Liverpool",
+    "The Silver Beetles",
+    "The Silver Beatles",
+    "Beatals"
+  ],
+  "genre": "classic_rock",
+  "styleId": "rock_and_roll",
+  "era": "1967",
+  "country": "GB",
+  "members": [
+    {
+      "name": "George Harrison",
+      "slug": "george-harrison",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_guitar",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-beatles/characters/george-harrison.svg",
+        "webp": "bands/the-beatles/characters/george-harrison.webp",
+        "webpHd": "bands/the-beatles/characters/george-harrison_hd.webp",
+        "parts": "bands/the-beatles/characters/george-harrison_parts.webp",
+        "rig": "bands/the-beatles/characters/george-harrison.rig.json"
+      }
+    },
+    {
+      "name": "Paul McCartney",
+      "slug": "paul-mccartney",
+      "role": "bass_vocals",
+      "roles": [
+        "bass",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        398,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-beatles/characters/paul-mccartney.svg",
+        "webp": "bands/the-beatles/characters/paul-mccartney.webp",
+        "webpHd": "bands/the-beatles/characters/paul-mccartney_hd.webp",
+        "parts": "bands/the-beatles/characters/paul-mccartney_parts.webp",
+        "rig": "bands/the-beatles/characters/paul-mccartney.rig.json"
+      }
+    },
+    {
+      "name": "Ringo Starr",
+      "slug": "ringo-starr",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        502,
+        216
+      ],
+      "files": {
+        "svg": "bands/the-beatles/characters/ringo-starr.svg",
+        "webp": "bands/the-beatles/characters/ringo-starr.webp",
+        "webpHd": "bands/the-beatles/characters/ringo-starr_hd.webp",
+        "parts": "bands/the-beatles/characters/ringo-starr_parts.webp",
+        "rig": "bands/the-beatles/characters/ringo-starr.rig.json"
+      }
+    },
+    {
+      "name": "John Lennon",
+      "slug": "john-lennon",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_guitar",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        608,
+        258
+      ],
+      "files": {
+        "svg": "bands/the-beatles/characters/john-lennon.svg",
+        "webp": "bands/the-beatles/characters/john-lennon.webp",
+        "webpHd": "bands/the-beatles/characters/john-lennon_hd.webp",
+        "parts": "bands/the-beatles/characters/john-lennon_parts.webp",
+        "rig": "bands/the-beatles/characters/john-lennon.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "rock_and_roll",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_club.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ffba67",
+    "accent": "#8c3b32",
+    "fx": "warm"
+  },
+  "version": 1
+}

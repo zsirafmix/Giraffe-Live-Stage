@@ -1,0 +1,112 @@
+{
+  "id": "beatrice",
+  "name": "Beatrice",
+  "altNames": [
+    "Nagy Feró és a Beatrice"
+  ],
+  "genre": "hungarian_rock_punk",
+  "styleId": "hard_rock",
+  "era": "1980",
+  "country": "HU",
+  "members": [
+    {
+      "name": "Nagy Feró",
+      "slug": "nagy-fero",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        292,
+        258
+      ],
+      "files": {
+        "svg": "bands/beatrice/characters/nagy-fero.svg",
+        "webp": "bands/beatrice/characters/nagy-fero.webp",
+        "webpHd": "bands/beatrice/characters/nagy-fero_hd.webp",
+        "parts": "bands/beatrice/characters/nagy-fero_parts.webp",
+        "rig": "bands/beatrice/characters/nagy-fero.rig.json"
+      }
+    },
+    {
+      "name": "Donászy Tibor",
+      "slug": "donaszy-tibor",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        398,
+        216
+      ],
+      "files": {
+        "svg": "bands/beatrice/characters/donaszy-tibor.svg",
+        "webp": "bands/beatrice/characters/donaszy-tibor.webp",
+        "webpHd": "bands/beatrice/characters/donaszy-tibor_hd.webp",
+        "parts": "bands/beatrice/characters/donaszy-tibor_parts.webp",
+        "rig": "bands/beatrice/characters/donaszy-tibor.rig.json"
+      }
+    },
+    {
+      "name": "Vedres József",
+      "slug": "vedres-jozsef",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        502,
+        258
+      ],
+      "files": {
+        "svg": "bands/beatrice/characters/vedres-jozsef.svg",
+        "webp": "bands/beatrice/characters/vedres-jozsef.webp",
+        "webpHd": "bands/beatrice/characters/vedres-jozsef_hd.webp",
+        "parts": "bands/beatrice/characters/vedres-jozsef_parts.webp",
+        "rig": "bands/beatrice/characters/vedres-jozsef.rig.json"
+      }
+    },
+    {
+      "name": "Waszlavik László",
+      "slug": "waszlavik-laszlo",
+      "role": "keyboards",
+      "roles": [
+        "keyboards"
+      ],
+      "instruments": [
+        "keyboard_stage"
+      ],
+      "stagePos": [
+        608,
+        216
+      ],
+      "files": {
+        "svg": "bands/beatrice/characters/waszlavik-laszlo.svg",
+        "webp": "bands/beatrice/characters/waszlavik-laszlo.webp",
+        "webpHd": "bands/beatrice/characters/waszlavik-laszlo_hd.webp",
+        "parts": "bands/beatrice/characters/waszlavik-laszlo_parts.webp",
+        "rig": "bands/beatrice/characters/waszlavik-laszlo.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#47d3bb",
+    "fx": "spots"
+  },
+  "version": 1
+}

@@ -1,0 +1,181 @@
+{
+  "id": "kiss",
+  "name": "Kiss",
+  "altNames": [
+    "KIϟϟ"
+  ],
+  "genre": "hard_rock",
+  "styleId": "hard_rock",
+  "era": "1976",
+  "country": "US",
+  "members": [
+    {
+      "name": "Tommy Thayer",
+      "slug": "tommy-thayer",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        159,
+        258
+      ],
+      "files": {
+        "svg": "bands/kiss/characters/tommy-thayer.svg",
+        "webp": "bands/kiss/characters/tommy-thayer.webp",
+        "webpHd": "bands/kiss/characters/tommy-thayer_hd.webp",
+        "parts": "bands/kiss/characters/tommy-thayer_parts.webp",
+        "rig": "bands/kiss/characters/tommy-thayer.rig.json"
+      }
+    },
+    {
+      "name": "Peter Criss",
+      "slug": "peter-criss",
+      "role": "drums",
+      "roles": [
+        "lead_vocals",
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        256,
+        216
+      ],
+      "files": {
+        "svg": "bands/kiss/characters/peter-criss.svg",
+        "webp": "bands/kiss/characters/peter-criss.webp",
+        "webpHd": "bands/kiss/characters/peter-criss_hd.webp",
+        "parts": "bands/kiss/characters/peter-criss_parts.webp",
+        "rig": "bands/kiss/characters/peter-criss.rig.json"
+      }
+    },
+    {
+      "name": "Paul Stanley",
+      "slug": "paul-stanley",
+      "role": "guitar_vocals",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        353,
+        258
+      ],
+      "files": {
+        "svg": "bands/kiss/characters/paul-stanley.svg",
+        "webp": "bands/kiss/characters/paul-stanley.webp",
+        "webpHd": "bands/kiss/characters/paul-stanley_hd.webp",
+        "parts": "bands/kiss/characters/paul-stanley_parts.webp",
+        "rig": "bands/kiss/characters/paul-stanley.rig.json"
+      }
+    },
+    {
+      "name": "Gene Simmons",
+      "slug": "gene-simmons",
+      "role": "bass_vocals",
+      "roles": [
+        "lead_vocals",
+        "bass"
+      ],
+      "instruments": [
+        "bass_rick"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/kiss/characters/gene-simmons.svg",
+        "webp": "bands/kiss/characters/gene-simmons.webp",
+        "webpHd": "bands/kiss/characters/gene-simmons_hd.webp",
+        "parts": "bands/kiss/characters/gene-simmons_parts.webp",
+        "rig": "bands/kiss/characters/gene-simmons.rig.json"
+      }
+    },
+    {
+      "name": "Ace Frehley",
+      "slug": "ace-frehley",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        547,
+        258
+      ],
+      "files": {
+        "svg": "bands/kiss/characters/ace-frehley.svg",
+        "webp": "bands/kiss/characters/ace-frehley.webp",
+        "webpHd": "bands/kiss/characters/ace-frehley_hd.webp",
+        "parts": "bands/kiss/characters/ace-frehley_parts.webp",
+        "rig": "bands/kiss/characters/ace-frehley.rig.json"
+      }
+    },
+    {
+      "name": "Eric Carr",
+      "slug": "eric-carr",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        644,
+        216
+      ],
+      "files": {
+        "svg": "bands/kiss/characters/eric-carr.svg",
+        "webp": "bands/kiss/characters/eric-carr.webp",
+        "webpHd": "bands/kiss/characters/eric-carr_hd.webp",
+        "parts": "bands/kiss/characters/eric-carr_parts.webp",
+        "rig": "bands/kiss/characters/eric-carr.rig.json"
+      }
+    },
+    {
+      "name": "Bruce Kulick",
+      "slug": "bruce-kulick",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        741,
+        258
+      ],
+      "files": {
+        "svg": "bands/kiss/characters/bruce-kulick.svg",
+        "webp": "bands/kiss/characters/bruce-kulick.webp",
+        "webpHd": "bands/kiss/characters/bruce-kulick_hd.webp",
+        "parts": "bands/kiss/characters/bruce-kulick_parts.webp",
+        "rig": "bands/kiss/characters/bruce-kulick.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#f5ba40",
+    "fx": "spots"
+  },
+  "version": 1
+}

@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "realtime": true,
+  "prerenderedVideo": false,
+  "moveCountTarget": 315,
+  "supportedAnimations": [
+    {
+      "id": "guitar_play",
+      "label": "Gitározás",
+      "roles": [
+        "lead_guitar",
+        "rhythm_guitar",
+        "guitar_vocals",
+        "acoustic_guitar"
+      ]
+    },
+    {
+      "id": "bass_play",
+      "label": "Basszusgitározás",
+      "roles": [
+        "bass",
+        "bass_vocals",
+        "upright_bass"
+      ]
+    },
+    {
+      "id": "drums_play",
+      "label": "Dobolás",
+      "roles": [
+        "drums",
+        "percussion"
+      ]
+    },
+    {
+      "id": "sing_mouth",
+      "label": "Éneklés és szájmozgás",
+      "roles": [
+        "lead_vocals",
+        "backing_vocals",
+        "guitar_vocals",
+        "bass_vocals",
+        "key_vocals",
+        "mc"
+      ]
+    },
+    {
+      "id": "keys_play",
+      "label": "Billentyűzés",
+      "roles": [
+        "keyboards",
+        "piano",
+        "synth",
+        "keytar"
+      ]
+    },
+    {
+      "id": "headbang",
+      "label": "Fejrázás",
+      "roles": [
+        "all"
+      ]
+    },
+    {
+      "id": "long_hair_flow",
+      "label": "Hosszú haj lobogása",
+      "layer": "long_hair",
+      "physics": "spring_pendulum"
+    },
+    {
+      "id": "jump",
+      "label": "Ugrálás",
+      "roles": [
+        "all"
+      ]
+    },
+    {
+      "id": "dance",
+      "label": "Táncolás",
+      "roles": [
+        "all"
+      ]
+    },
+    {
+      "id": "stage_striding",
+      "label": "Jobbra-balra mozgás",
+      "roles": [
+        "all"
+      ]
+    },
+    {
+      "id": "kneel_guitar",
+      "label": "Térdelve gitározás",
+      "roles": [
+        "lead_guitar",
+        "rhythm_guitar",
+        "guitar_vocals"
+      ]
+    },
+    {
+      "id": "flip",
+      "label": "Szaltó",
+      "roles": [
+        "all"
+      ]
+    },
+    {
+      "id": "crowd_dive",
+      "label": "Közönségbe ugrás",
+      "roles": [
+        "lead_vocals",
+        "guitar_vocals"
+      ]
+    },
+    {
+      "id": "random_humor",
+      "label": "Véletlenszerű humoros színpadi mozgások",
+      "roles": [
+        "all"
+      ]
+    }
+  ]
+}

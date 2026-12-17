@@ -1,0 +1,135 @@
+{
+  "id": "hobo-blues-band",
+  "name": "Hobo Blues Band",
+  "altNames": [
+    "HBB"
+  ],
+  "genre": "hungarian_rock_punk",
+  "styleId": "hard_rock",
+  "era": "1981",
+  "country": "HU",
+  "members": [
+    {
+      "name": "Hobo",
+      "slug": "hobo",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        240,
+        258
+      ],
+      "files": {
+        "svg": "bands/hobo-blues-band/characters/hobo.svg",
+        "webp": "bands/hobo-blues-band/characters/hobo.webp",
+        "webpHd": "bands/hobo-blues-band/characters/hobo_hd.webp",
+        "parts": "bands/hobo-blues-band/characters/hobo_parts.webp",
+        "rig": "bands/hobo-blues-band/characters/hobo.rig.json"
+      }
+    },
+    {
+      "name": "Kőrös József",
+      "slug": "koros-jozsef",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/hobo-blues-band/characters/koros-jozsef.svg",
+        "webp": "bands/hobo-blues-band/characters/koros-jozsef.webp",
+        "webpHd": "bands/hobo-blues-band/characters/koros-jozsef_hd.webp",
+        "parts": "bands/hobo-blues-band/characters/koros-jozsef_parts.webp",
+        "rig": "bands/hobo-blues-band/characters/koros-jozsef.rig.json"
+      }
+    },
+    {
+      "name": "Póka Egon",
+      "slug": "poka-egon",
+      "role": "bass",
+      "roles": [
+        "backing_vocals",
+        "bass"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/hobo-blues-band/characters/poka-egon.svg",
+        "webp": "bands/hobo-blues-band/characters/poka-egon.webp",
+        "webpHd": "bands/hobo-blues-band/characters/poka-egon_hd.webp",
+        "parts": "bands/hobo-blues-band/characters/poka-egon_parts.webp",
+        "rig": "bands/hobo-blues-band/characters/poka-egon.rig.json"
+      }
+    },
+    {
+      "name": "Deák Bill Gyula",
+      "slug": "deak-bill-gyula",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        555,
+        258
+      ],
+      "files": {
+        "svg": "bands/hobo-blues-band/characters/deak-bill-gyula.svg",
+        "webp": "bands/hobo-blues-band/characters/deak-bill-gyula.webp",
+        "webpHd": "bands/hobo-blues-band/characters/deak-bill-gyula_hd.webp",
+        "parts": "bands/hobo-blues-band/characters/deak-bill-gyula_parts.webp",
+        "rig": "bands/hobo-blues-band/characters/deak-bill-gyula.rig.json"
+      }
+    },
+    {
+      "name": "Pálmai Zoltán",
+      "slug": "palmai-zoltan",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        660,
+        216
+      ],
+      "files": {
+        "svg": "bands/hobo-blues-band/characters/palmai-zoltan.svg",
+        "webp": "bands/hobo-blues-band/characters/palmai-zoltan.webp",
+        "webpHd": "bands/hobo-blues-band/characters/palmai-zoltan_hd.webp",
+        "parts": "bands/hobo-blues-band/characters/palmai-zoltan_parts.webp",
+        "rig": "bands/hobo-blues-band/characters/palmai-zoltan.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#47d3bb",
+    "fx": "spots"
+  },
+  "version": 1
+}

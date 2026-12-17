@@ -337,6 +337,11 @@ public class Main extends Activity {
   @JavascriptInterface public void syncBands(){bandStore.syncRemoteDbAsync(true);}
   @JavascriptInterface public String cachedBands(){return bandStore.readCachedRemoteDb();}
   @JavascriptInterface public String cachedLookups(){return bandStore.readLookupCache();}
+  @JavascriptInterface public String getPackAsset(String rel){return packCache!=null?packCache.getCachedText(rel):"";}
+  @JavascriptInterface public String getPackFileUri(String rel){return packCache!=null?packCache.getCachedFileUri(rel):"";}
+  @JavascriptInterface public void fetchPackAsync(int reqId,String rel,String baseUrl,int limitMb,boolean asText){if(packCache!=null)packCache.downloadAsync(reqId,rel,baseUrl,limitMb,asText);}
+  @JavascriptInterface public String getPackCacheStats(){return packCache!=null?packCache.getStatsJson():"{}";}
+  @JavascriptInterface public void clearPackCache(){if(packCache!=null)packCache.clear();}
   @JavascriptInterface public String localTime(){return new java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.US).format(new java.util.Date());}
  }
 
@@ -370,12 +375,13 @@ public class Main extends Activity {
   return super.dispatchKeyEvent(e);
  }
 
- Updates updates; BandStore bandStore;
+ Updates updates; BandStore bandStore; PackCache packCache;
  public void onCreate(Bundle b){
   super.onCreate(b);
   detectHardwareProfile();
   updates=new Updates(this);updates.check(false);
   bandStore=new BandStore(this);bandStore.syncRemoteDbAsync(false);
+  packCache=new PackCache(this);
   am=(AudioManager)getSystemService(AUDIO_SERVICE);
   w=new WebView(this);setContentView(w);
   w.setBackgroundColor(0xff101218);
@@ -401,5 +407,5 @@ public class Main extends Activity {
   else moveTaskToBack(true);
  }
 
- protected void onDestroy(){release();am.abandonAudioFocus(focus);h.removeCallbacksAndMessages(null);w.destroy();w=null;super.onDestroy();}
+ protected void onDestroy(){release();am.abandonAudioFocus(focus);if(packCache!=null)packCache.pool.shutdownNow();h.removeCallbacksAndMessages(null);w.destroy();w=null;super.onDestroy();}
 }

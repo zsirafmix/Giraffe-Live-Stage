@@ -1,0 +1,121 @@
+{
+  "id": "new-order",
+  "name": "New Order",
+  "altNames": [
+    "England New Order",
+    "EnglandNewOrder",
+    "Englandneworder",
+    "NewOrder"
+  ],
+  "genre": "electronic_synthpop",
+  "styleId": "synthpop",
+  "era": "1987",
+  "country": "GB",
+  "members": [
+    {
+      "name": "Gillian Gilbert",
+      "slug": "gillian-gilbert",
+      "role": "synth",
+      "roles": [
+        "lead_guitar",
+        "synth"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        292,
+        216
+      ],
+      "files": {
+        "svg": "bands/new-order/characters/gillian-gilbert.svg",
+        "webp": "bands/new-order/characters/gillian-gilbert.webp",
+        "webpHd": "bands/new-order/characters/gillian-gilbert_hd.webp",
+        "parts": "bands/new-order/characters/gillian-gilbert_parts.webp",
+        "rig": "bands/new-order/characters/gillian-gilbert.rig.json"
+      }
+    },
+    {
+      "name": "Peter Hook",
+      "slug": "peter-hook",
+      "role": "synth",
+      "roles": [
+        "bass",
+        "synth"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        398,
+        216
+      ],
+      "files": {
+        "svg": "bands/new-order/characters/peter-hook.svg",
+        "webp": "bands/new-order/characters/peter-hook.webp",
+        "webpHd": "bands/new-order/characters/peter-hook_hd.webp",
+        "parts": "bands/new-order/characters/peter-hook_parts.webp",
+        "rig": "bands/new-order/characters/peter-hook.rig.json"
+      }
+    },
+    {
+      "name": "Stephen Morris",
+      "slug": "stephen-morris",
+      "role": "synth",
+      "roles": [
+        "drums",
+        "percussion",
+        "synth"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        502,
+        216
+      ],
+      "files": {
+        "svg": "bands/new-order/characters/stephen-morris.svg",
+        "webp": "bands/new-order/characters/stephen-morris.webp",
+        "webpHd": "bands/new-order/characters/stephen-morris_hd.webp",
+        "parts": "bands/new-order/characters/stephen-morris_parts.webp",
+        "rig": "bands/new-order/characters/stephen-morris.rig.json"
+      }
+    },
+    {
+      "name": "Bernard Sumner",
+      "slug": "bernard-sumner",
+      "role": "synth",
+      "roles": [
+        "lead_guitar",
+        "lead_vocals",
+        "synth"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        608,
+        216
+      ],
+      "files": {
+        "svg": "bands/new-order/characters/bernard-sumner.svg",
+        "webp": "bands/new-order/characters/bernard-sumner.webp",
+        "webpHd": "bands/new-order/characters/bernard-sumner_hd.webp",
+        "parts": "bands/new-order/characters/bernard-sumner_parts.webp",
+        "rig": "bands/new-order/characters/bernard-sumner.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "synthpop",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg_electro.jpg",
+  "recommendedLighting": {
+    "spotColor": "#4cc9f0",
+    "accent": "#c77dff",
+    "fx": "lasers"
+  },
+  "version": 1
+}

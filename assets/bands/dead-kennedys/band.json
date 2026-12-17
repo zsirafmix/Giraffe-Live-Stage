@@ -1,0 +1,180 @@
+{
+  "id": "dead-kennedys",
+  "name": "Dead Kennedys",
+  "altNames": [
+    "DK Kennedys",
+    "The Dead Kennedys"
+  ],
+  "genre": "punk_rock",
+  "styleId": "punk",
+  "era": "1980",
+  "country": "US",
+  "members": [
+    {
+      "name": "Klaus Flouride",
+      "slug": "klaus-flouride",
+      "role": "bass",
+      "roles": [
+        "bass",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "bass_jazz"
+      ],
+      "stagePos": [
+        159,
+        258
+      ],
+      "files": {
+        "svg": "bands/dead-kennedys/characters/klaus-flouride.svg",
+        "webp": "bands/dead-kennedys/characters/klaus-flouride.webp",
+        "webpHd": "bands/dead-kennedys/characters/klaus-flouride_hd.webp",
+        "parts": "bands/dead-kennedys/characters/klaus-flouride_parts.webp",
+        "rig": "bands/dead-kennedys/characters/klaus-flouride.rig.json"
+      }
+    },
+    {
+      "name": "Brandon Cruz",
+      "slug": "brandon-cruz",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        256,
+        258
+      ],
+      "files": {
+        "svg": "bands/dead-kennedys/characters/brandon-cruz.svg",
+        "webp": "bands/dead-kennedys/characters/brandon-cruz.webp",
+        "webpHd": "bands/dead-kennedys/characters/brandon-cruz_hd.webp",
+        "parts": "bands/dead-kennedys/characters/brandon-cruz_parts.webp",
+        "rig": "bands/dead-kennedys/characters/brandon-cruz.rig.json"
+      }
+    },
+    {
+      "name": "East Bay Ray",
+      "slug": "east-bay-ray",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        353,
+        258
+      ],
+      "files": {
+        "svg": "bands/dead-kennedys/characters/east-bay-ray.svg",
+        "webp": "bands/dead-kennedys/characters/east-bay-ray.webp",
+        "webpHd": "bands/dead-kennedys/characters/east-bay-ray_hd.webp",
+        "parts": "bands/dead-kennedys/characters/east-bay-ray_parts.webp",
+        "rig": "bands/dead-kennedys/characters/east-bay-ray.rig.json"
+      }
+    },
+    {
+      "name": "Carlos Cadona",
+      "slug": "carlos-cadona",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_strat"
+      ],
+      "stagePos": [
+        450,
+        258
+      ],
+      "files": {
+        "svg": "bands/dead-kennedys/characters/carlos-cadona.svg",
+        "webp": "bands/dead-kennedys/characters/carlos-cadona.webp",
+        "webpHd": "bands/dead-kennedys/characters/carlos-cadona_hd.webp",
+        "parts": "bands/dead-kennedys/characters/carlos-cadona_parts.webp",
+        "rig": "bands/dead-kennedys/characters/carlos-cadona.rig.json"
+      }
+    },
+    {
+      "name": "Jello Biafra",
+      "slug": "jello-biafra",
+      "role": "lead_vocals",
+      "roles": [
+        "lead_vocals"
+      ],
+      "instruments": [
+        "mic_stand"
+      ],
+      "stagePos": [
+        547,
+        258
+      ],
+      "files": {
+        "svg": "bands/dead-kennedys/characters/jello-biafra.svg",
+        "webp": "bands/dead-kennedys/characters/jello-biafra.webp",
+        "webpHd": "bands/dead-kennedys/characters/jello-biafra_hd.webp",
+        "parts": "bands/dead-kennedys/characters/jello-biafra_parts.webp",
+        "rig": "bands/dead-kennedys/characters/jello-biafra.rig.json"
+      }
+    },
+    {
+      "name": "D.H. Peligro",
+      "slug": "d-h-peligro",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        644,
+        216
+      ],
+      "files": {
+        "svg": "bands/dead-kennedys/characters/d-h-peligro.svg",
+        "webp": "bands/dead-kennedys/characters/d-h-peligro.webp",
+        "webpHd": "bands/dead-kennedys/characters/d-h-peligro_hd.webp",
+        "parts": "bands/dead-kennedys/characters/d-h-peligro_parts.webp",
+        "rig": "bands/dead-kennedys/characters/d-h-peligro.rig.json"
+      }
+    },
+    {
+      "name": "Bruce Slesinger",
+      "slug": "bruce-slesinger",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        741,
+        216
+      ],
+      "files": {
+        "svg": "bands/dead-kennedys/characters/bruce-slesinger.svg",
+        "webp": "bands/dead-kennedys/characters/bruce-slesinger.webp",
+        "webpHd": "bands/dead-kennedys/characters/bruce-slesinger_hd.webp",
+        "parts": "bands/dead-kennedys/characters/bruce-slesinger_parts.webp",
+        "rig": "bands/dead-kennedys/characters/bruce-slesinger.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "punk",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#ee4d62",
+    "accent": "#47d3bb",
+    "fx": "strobe"
+  },
+  "version": 1
+}

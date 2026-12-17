@@ -1,0 +1,291 @@
+{
+  "id": "guns-n-roses",
+  "name": "Guns N' Roses",
+  "altNames": [
+    "Guns 'N' Roses",
+    "Guns N Roses"
+  ],
+  "genre": "hard_rock",
+  "styleId": "hard_rock",
+  "era": "1988",
+  "country": "US",
+  "members": [
+    {
+      "name": "DJ Ashba",
+      "slug": "dj-ashba",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        138,
+        258
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/dj-ashba.svg",
+        "webp": "bands/guns-n-roses/characters/dj-ashba.webp",
+        "webpHd": "bands/guns-n-roses/characters/dj-ashba_hd.webp",
+        "parts": "bands/guns-n-roses/characters/dj-ashba_parts.webp",
+        "rig": "bands/guns-n-roses/characters/dj-ashba.rig.json"
+      }
+    },
+    {
+      "name": "Frank Ferrer",
+      "slug": "frank-ferrer",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        195,
+        216
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/frank-ferrer.svg",
+        "webp": "bands/guns-n-roses/characters/frank-ferrer.webp",
+        "webpHd": "bands/guns-n-roses/characters/frank-ferrer_hd.webp",
+        "parts": "bands/guns-n-roses/characters/frank-ferrer_parts.webp",
+        "rig": "bands/guns-n-roses/characters/frank-ferrer.rig.json"
+      }
+    },
+    {
+      "name": "Bryan Mantia",
+      "slug": "bryan-mantia",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        252,
+        216
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/bryan-mantia.svg",
+        "webp": "bands/guns-n-roses/characters/bryan-mantia.webp",
+        "webpHd": "bands/guns-n-roses/characters/bryan-mantia_hd.webp",
+        "parts": "bands/guns-n-roses/characters/bryan-mantia_parts.webp",
+        "rig": "bands/guns-n-roses/characters/bryan-mantia.rig.json"
+      }
+    },
+    {
+      "name": "Dizzy Reed",
+      "slug": "dizzy-reed",
+      "role": "piano",
+      "roles": [
+        "piano"
+      ],
+      "instruments": [
+        "piano_grand"
+      ],
+      "stagePos": [
+        308,
+        216
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/dizzy-reed.svg",
+        "webp": "bands/guns-n-roses/characters/dizzy-reed.webp",
+        "webpHd": "bands/guns-n-roses/characters/dizzy-reed_hd.webp",
+        "parts": "bands/guns-n-roses/characters/dizzy-reed_parts.webp",
+        "rig": "bands/guns-n-roses/characters/dizzy-reed.rig.json"
+      }
+    },
+    {
+      "name": "Tracii Guns",
+      "slug": "tracii-guns",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_sg"
+      ],
+      "stagePos": [
+        365,
+        258
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/tracii-guns.svg",
+        "webp": "bands/guns-n-roses/characters/tracii-guns.webp",
+        "webpHd": "bands/guns-n-roses/characters/tracii-guns_hd.webp",
+        "parts": "bands/guns-n-roses/characters/tracii-guns_parts.webp",
+        "rig": "bands/guns-n-roses/characters/tracii-guns.rig.json"
+      }
+    },
+    {
+      "name": "Melissa Reese",
+      "slug": "melissa-reese",
+      "role": "synth",
+      "roles": [
+        "synth"
+      ],
+      "instruments": [
+        "synth_retro"
+      ],
+      "stagePos": [
+        422,
+        216
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/melissa-reese.svg",
+        "webp": "bands/guns-n-roses/characters/melissa-reese.webp",
+        "webpHd": "bands/guns-n-roses/characters/melissa-reese_hd.webp",
+        "parts": "bands/guns-n-roses/characters/melissa-reese_parts.webp",
+        "rig": "bands/guns-n-roses/characters/melissa-reese.rig.json"
+      }
+    },
+    {
+      "name": "Axl Rose",
+      "slug": "axl-rose",
+      "role": "piano",
+      "roles": [
+        "lead_vocals",
+        "piano"
+      ],
+      "instruments": [
+        "piano_grand"
+      ],
+      "stagePos": [
+        478,
+        216
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/axl-rose.svg",
+        "webp": "bands/guns-n-roses/characters/axl-rose.webp",
+        "webpHd": "bands/guns-n-roses/characters/axl-rose_hd.webp",
+        "parts": "bands/guns-n-roses/characters/axl-rose_parts.webp",
+        "rig": "bands/guns-n-roses/characters/axl-rose.rig.json"
+      }
+    },
+    {
+      "name": "Dave Navarro",
+      "slug": "dave-navarro",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        535,
+        258
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/dave-navarro.svg",
+        "webp": "bands/guns-n-roses/characters/dave-navarro.webp",
+        "webpHd": "bands/guns-n-roses/characters/dave-navarro_hd.webp",
+        "parts": "bands/guns-n-roses/characters/dave-navarro_parts.webp",
+        "rig": "bands/guns-n-roses/characters/dave-navarro.rig.json"
+      }
+    },
+    {
+      "name": "Gilby Clarke",
+      "slug": "gilby-clarke",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_vocals",
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        592,
+        258
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/gilby-clarke.svg",
+        "webp": "bands/guns-n-roses/characters/gilby-clarke.webp",
+        "webpHd": "bands/guns-n-roses/characters/gilby-clarke_hd.webp",
+        "parts": "bands/guns-n-roses/characters/gilby-clarke_parts.webp",
+        "rig": "bands/guns-n-roses/characters/gilby-clarke.rig.json"
+      }
+    },
+    {
+      "name": "Slash",
+      "slug": "slash",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_lp"
+      ],
+      "stagePos": [
+        648,
+        258
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/slash.svg",
+        "webp": "bands/guns-n-roses/characters/slash.webp",
+        "webpHd": "bands/guns-n-roses/characters/slash_hd.webp",
+        "parts": "bands/guns-n-roses/characters/slash_parts.webp",
+        "rig": "bands/guns-n-roses/characters/slash.rig.json"
+      }
+    },
+    {
+      "name": "Steven Adler",
+      "slug": "steven-adler",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        705,
+        216
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/steven-adler.svg",
+        "webp": "bands/guns-n-roses/characters/steven-adler.webp",
+        "webpHd": "bands/guns-n-roses/characters/steven-adler_hd.webp",
+        "parts": "bands/guns-n-roses/characters/steven-adler_parts.webp",
+        "rig": "bands/guns-n-roses/characters/steven-adler.rig.json"
+      }
+    },
+    {
+      "name": "Matt Sorum",
+      "slug": "matt-sorum",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        762,
+        216
+      ],
+      "files": {
+        "svg": "bands/guns-n-roses/characters/matt-sorum.svg",
+        "webp": "bands/guns-n-roses/characters/matt-sorum.webp",
+        "webpHd": "bands/guns-n-roses/characters/matt-sorum_hd.webp",
+        "parts": "bands/guns-n-roses/characters/matt-sorum_parts.webp",
+        "rig": "bands/guns-n-roses/characters/matt-sorum.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 0.9
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#f5ba40",
+    "fx": "spots"
+  },
+  "version": 1
+}

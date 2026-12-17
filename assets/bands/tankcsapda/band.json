@@ -1,0 +1,91 @@
+{
+  "id": "tankcsapda",
+  "name": "Tankcsapda",
+  "altNames": [
+    "Tanktrap"
+  ],
+  "genre": "hungarian_rock_punk",
+  "styleId": "hard_rock",
+  "era": "2001",
+  "country": "HU",
+  "members": [
+    {
+      "name": "Lukács László",
+      "slug": "lukacs-laszlo",
+      "role": "bass_vocals",
+      "roles": [
+        "bass",
+        "lead_vocals"
+      ],
+      "instruments": [
+        "bass_p"
+      ],
+      "stagePos": [
+        345,
+        258
+      ],
+      "files": {
+        "svg": "bands/tankcsapda/characters/lukacs-laszlo.svg",
+        "webp": "bands/tankcsapda/characters/lukacs-laszlo.webp",
+        "webpHd": "bands/tankcsapda/characters/lukacs-laszlo_hd.webp",
+        "parts": "bands/tankcsapda/characters/lukacs-laszlo_parts.webp",
+        "rig": "bands/tankcsapda/characters/lukacs-laszlo.rig.json"
+      }
+    },
+    {
+      "name": "Fejes Tamás",
+      "slug": "fejes-tamas",
+      "role": "drums",
+      "roles": [
+        "drums"
+      ],
+      "instruments": [
+        "drum_kit"
+      ],
+      "stagePos": [
+        450,
+        216
+      ],
+      "files": {
+        "svg": "bands/tankcsapda/characters/fejes-tamas.svg",
+        "webp": "bands/tankcsapda/characters/fejes-tamas.webp",
+        "webpHd": "bands/tankcsapda/characters/fejes-tamas_hd.webp",
+        "parts": "bands/tankcsapda/characters/fejes-tamas_parts.webp",
+        "rig": "bands/tankcsapda/characters/fejes-tamas.rig.json"
+      }
+    },
+    {
+      "name": "Molnár Levente",
+      "slug": "molnar-levente",
+      "role": "lead_guitar",
+      "roles": [
+        "lead_guitar"
+      ],
+      "instruments": [
+        "elec_tele"
+      ],
+      "stagePos": [
+        555,
+        258
+      ],
+      "files": {
+        "svg": "bands/tankcsapda/characters/molnar-levente.svg",
+        "webp": "bands/tankcsapda/characters/molnar-levente.webp",
+        "webpHd": "bands/tankcsapda/characters/molnar-levente_hd.webp",
+        "parts": "bands/tankcsapda/characters/molnar-levente_parts.webp",
+        "rig": "bands/tankcsapda/characters/molnar-levente.rig.json"
+      }
+    }
+  ],
+  "animationPreset": {
+    "styleId": "hard_rock",
+    "intensity": 1.1
+  },
+  "recommendedBackground": "backgrounds/stage_bg.jpg",
+  "recommendedLighting": {
+    "spotColor": "#fa604e",
+    "accent": "#47d3bb",
+    "fx": "spots"
+  },
+  "version": 1
+}
