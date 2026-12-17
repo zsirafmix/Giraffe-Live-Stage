@@ -20,10 +20,27 @@
  defEvent({ id: 'giraffe_carries_guitarist', label: 'A zsiráf elviszi a gitárost!', duration: 3.8, minHumor: 0.3, kind: 'char', rolePref: ['lead_guitar', 'rhythm_guitar', 'guitar_vocals'] });
  defEvent({ id: 'speaker_falls_over', label: 'Eldőlt a hangfal!', duration: 3.0, minHumor: 0.2, kind: 'stage' });
  defEvent({ id: 'runaway_mic_stand', label: 'Elszabadult mikrofonállvány!', duration: 3.4, minHumor: 0.3, kind: 'stage' });
- defEvent({ id: 'ufo_abduction', label: 'UFO látogatás!', duration: 4.0, minHumor: 0.4, kind: 'char', rolePref: ['lead_guitar', 'bass', 'lead_vocals', 'keytar'] });
- defEvent({ id: 'instrument_swap', label: 'Hangszercsere!', duration: 4.6, minHumor: 0.3, kind: 'swap' });
- defEvent({ id: 'flying_stick_bonk', label: 'Repülő dobverő!', duration: 2.5, minHumor: 0.2, kind: 'char', rolePref: ['lead_guitar', 'bass', 'lead_vocals'] });
- defEvent({ id: 'crowd_surf_kick', label: 'Rajongó a színpadon!', duration: 2.65, minHumor: 0.1, kind: 'fansurf' });
+ defEvent({ id: 'ufo_abduction', label: 'UFO elrablás!', duration: 4.5, minHumor: 0.2, minCrazy: 2, kind: 'char', rolePref: ['lead_guitar', 'bass', 'lead_vocals', 'keytar'] });
+ defEvent({ id: 'instrument_swap', label: 'Hangszercsere!', duration: 4.6, minHumor: 0.3, minCrazy: 1, kind: 'swap' });
+ defEvent({ id: 'flying_stick_bonk', label: 'Repülő dobverő!', duration: 2.5, minHumor: 0.2, minCrazy: 1, kind: 'char', rolePref: ['lead_guitar', 'bass', 'lead_vocals'] });
+ defEvent({ id: 'crowd_surf_kick', label: 'Rajongó a színpadon!', duration: 2.65, minHumor: 0.1, minCrazy: 1, kind: 'fansurf' });
+
+ // 16 Explicitly Requested Signature Crazy Events (playable across levels 1-5)
+ defEvent({ id: 'runaway_drum', label: 'Elszabadult dob!', duration: 3.8, minHumor: 0.1, minCrazy: 1, kind: 'char', rolePref: ['drums'] });
+ defEvent({ id: 'power_blackout', label: 'Áramszünet! Zseblámpa keresés!', duration: 4.0, minHumor: 0.1, minCrazy: 1, kind: 'stage' });
+ defEvent({ id: 'cleaning_lady', label: 'Takarítónő felmos a koncert közepén!', duration: 4.2, minHumor: 0.1, minCrazy: 2, kind: 'stage' });
+ defEvent({ id: 'pizza_courier', label: 'Pizzafutár meghozta a rendelést!', duration: 4.0, minHumor: 0.1, minCrazy: 1, kind: 'stage' });
+ defEvent({ id: 'police_interrupt', label: 'Rendőr próbálja leállítani a koncertet!', duration: 4.0, minHumor: 0.1, minCrazy: 2, kind: 'stage' });
+ defEvent({ id: 'headbanging_grandma', label: 'Nagymama headbangel a színpadon!', duration: 4.2, minHumor: 0.1, minCrazy: 2, kind: 'stage' });
+ defEvent({ id: 'giant_fan', label: 'Óriási ventilátor!', duration: 3.8, minHumor: 0.1, minCrazy: 1, kind: 'char', rolePref: ['lead_vocals', 'lead_guitar', 'bass'] });
+ defEvent({ id: 'giant_chicken', label: 'Óriáscsirke táncol a zenekarral!', duration: 4.2, minHumor: 0.2, minCrazy: 3, kind: 'stage' });
+ defEvent({ id: 'background_dinosaur', label: 'Dinoszaurusz a háttérből!', duration: 4.4, minHumor: 0.2, minCrazy: 4, kind: 'stage' });
+ defEvent({ id: 'time_travel', label: 'Időutazás! Korabeli jelmezek!', duration: 4.8, minHumor: 0.2, minCrazy: 4, kind: 'stage' });
+ defEvent({ id: 'robot_invasion', label: 'Robotinvázió a színpadon!', duration: 4.5, minHumor: 0.2, minCrazy: 4, kind: 'stage' });
+ defEvent({ id: 'firefighters_smoke', label: 'Tűzoltók a túl sok füst miatt!', duration: 4.0, minHumor: 0.1, minCrazy: 2, kind: 'stage' });
+ defEvent({ id: 'giant_giraffe', label: 'Óriási zsiráf néz be a színpad fölött!', duration: 4.4, minHumor: 0.1, minCrazy: 2, kind: 'stage' });
+ defEvent({ id: 'stage_ghost', label: 'Kísértet sétál át a zenészek között!', duration: 4.0, minHumor: 0.1, minCrazy: 3, kind: 'stage' });
+ defEvent({ id: 'plush_giraffe_gift', label: 'Hatalmas plüsszsiráf a rajongóktól!', duration: 3.6, minHumor: 0.1, minCrazy: 1, kind: 'stage' });
 
  // 90 Additional Distinct Cartoon Stage Gags across 6 animated gag engines
  const PROP_TOSS_GAGS = [
@@ -155,7 +172,7 @@
   nextEventAt = performance.now() / 1000 + 9 + Math.random() * 6;
  }
 
- function triggerEvent(t, roster, audio, settings) {
+ function triggerEvent(t, roster, audio, settings, venue) {
   if (activeEvent && t >= activeEvent.end) {
    if (activeEvent.spec.kind === 'swap' && activeEvent.swapPair) {
     const [a, b] = activeEvent.swapPair;
@@ -166,19 +183,29 @@
    activeEvent = null;
   }
   const st = settings || (window.GLS_SETTINGS ? window.GLS_SETTINGS.state : {});
+  const crazy = st.crazyLevel !== undefined ? Number(st.crazyLevel) : 1;
   const freq = st.eventFreq !== undefined ? st.eventFreq : 1.0;
   const humor = st.humorLevel !== undefined ? st.humorLevel : 1.0;
-  if (freq <= 0.05 || humor <= 0.05) return;
+  // Level 0 = Realistic concert -> zero absurd/crazy stage interruptions
+  if (crazy <= 0 || freq <= 0.05 || humor <= 0.05) return;
   if (activeEvent || t < nextEventAt || !roster.length) return;
 
+  const maxAllowedCrazy = crazy >= 5 ? 5 : crazy;
   const pool = EVENTS.filter(ev => {
-   if (ev.minHumor > humor) return false;
-   if (ev.maxIntensity !== undefined && audio.intensity > ev.maxIntensity) return false;
+   if ((ev.minCrazy || 1) > maxAllowedCrazy && crazy < 3) return false;
+   if (ev.minHumor > humor * (1 + crazy * 0.25)) return false;
+   if (ev.maxIntensity !== undefined && audio.intensity > ev.maxIntensity && crazy < 4) return false;
    if (ev.kind === 'swap' && roster.length < 2) return false;
    if (ev.kind === 'fansurf' && !roster.some(c => (c.activeRole || c.role).includes('vocal') || c.id === 1)) return false;
    return true;
   });
-  const spec = pool[Math.floor(Math.random() * pool.length)] || EVENTS[0];
+
+  // Weight venue-preferred events and the 16 signature crazy events
+  let spec = pool[Math.floor(Math.random() * pool.length)] || EVENTS[0];
+  if (venue && Array.isArray(venue.preferredEvents) && Math.random() < 0.45) {
+   const prefPool = pool.filter(ev => venue.preferredEvents.includes(ev.id));
+   if (prefPool.length) spec = prefPool[Math.floor(Math.random() * prefPool.length)];
+  }
 
   let target = roster[Math.floor(Math.random() * roster.length)];
   if (spec.rolePref) {
@@ -207,7 +234,8 @@
    dir: Math.random() < 0.5 ? -1 : 1,
    x: 120 + Math.random() * 660
   };
-  const baseGap = 14 + Math.random() * 14;
+  const crazyGaps = [999, 14, 9, 4.5, 2.2, 0.7];
+  const baseGap = (crazyGaps[Math.min(5, Math.max(1, crazy))] || 12) + Math.random() * Math.max(1, 10 - crazy * 1.6);
   nextEventAt = t + baseGap / Math.max(0.25, freq);
  }
 
@@ -215,9 +243,26 @@
   if (!activeEvent) return pose;
   const ev = activeEvent;
   const spec = ev.spec;
-  if (c.id !== ev.targetId) return pose;
   const u = Math.max(0, Math.min(1, (t - ev.start) / spec.duration));
   const bell = Math.sin(u * Math.PI);
+
+  // Stage-wide character reactions
+  if (spec.id === 'giant_fan') {
+   c.hairAngle = (ev.dir > 0 ? 1.35 : -1.35) * bell;
+   pose.torsoLean = (ev.dir > 0 ? 0.25 : -0.25) * bell;
+   pose.headRoll = (ev.dir > 0 ? 0.22 : -0.22) * bell;
+   return pose;
+  }
+  if (spec.id === 'power_blackout') {
+   pose.exprOverride = 'shock';
+   return pose;
+  }
+  if (spec.id === 'time_travel') {
+   pose.timeTravel = bell > 0.12;
+   return pose;
+  }
+
+  if (c.id !== ev.targetId) return pose;
 
   if (spec.id === 'cable_tangle') {
    pose.pelvisY = (pose.pelvisY || 0) + 14 * bell;
@@ -256,9 +301,20 @@
     pose.exprOverride = 'shock';
    }
   } else if (spec.id === 'ufo_abduction') {
-   const beam = Math.sin(u * Math.PI);
-   pose.jump = beam * 130;
-   pose.fullRot = beam * 0.4 * Math.sin(u * 16);
+   // Beam up off top of screen, vanish briefly, then beam back down cleanly
+   if (u < 0.35) {
+    pose.jump = (u / 0.35) * 320;
+    pose.fullRot = (u / 0.35) * 0.6;
+   } else if (u < 0.65) {
+    pose.pelvisX = -9999; // Inside UFO!
+   } else {
+    pose.jump = ((1 - u) / 0.35) * 320;
+    pose.fullRot = ((1 - u) / 0.35) * -0.4;
+   }
+   pose.exprOverride = 'shock';
+  } else if (spec.id === 'runaway_drum') {
+   pose.rHand = { x: 48 * bell, y: -12 };
+   pose.torsoLean = ev.dir * 0.25 * bell;
    pose.exprOverride = 'shock';
   } else if (spec.id === 'flying_stick_bonk') {
    if (u > 0.45 && u < 0.8) {
@@ -359,6 +415,156 @@
    g.globalAlpha = 1;
    ell(g, ux, uy, 56, 14, '#adb3c6');
    ell(g, ux, uy - 10, 26, 14, '#47d3bb');
+   g.restore();
+  } else if (spec.id === 'runaway_drum') {
+   const dx = 450 + ev.dir * (u - 0.35) * 840;
+   g.save();
+   g.translate(dx, 326);
+   g.rotate(u * ev.dir * 18);
+   ell(g, 0, 0, 44, 44, CREAM);
+   ell(g, 0, 0, 38, 38, INK);
+   g.fillStyle = '#fa604e'; g.textAlign = 'center'; g.font = '900 24px sans-serif'; g.fillText('oli', 0, 8);
+   g.restore();
+  } else if (spec.id === 'power_blackout') {
+   g.fillStyle = 'rgba(4,4,10,0.88)';
+   g.fillRect(0, 0, 900, 430);
+   for (const m of roster) {
+    ell(g, m.x - 10, m.y - 68, 7, 8, CREAM); ell(g, m.x - 10, m.y - 68, 3, 4, INK);
+    ell(g, m.x + 10, m.y - 68, 7, 8, CREAM); ell(g, m.x + 10, m.y - 68, 3, 4, INK);
+    const fx = m.x + Math.sin(u * 14 + m.id) * 90;
+    g.save(); g.globalAlpha = 0.25;
+    poly(g, [m.x, m.y + 8, fx - 38, 375, fx + 38, 375], '#ffd659');
+    g.restore();
+   }
+  } else if (spec.id === 'cleaning_lady') {
+   const cx = ev.dir > 0 ? -40 + u * 980 : 940 - u * 980;
+   g.save();
+   g.translate(cx, 326);
+   g.scale(ev.dir, 1);
+   ell(g, 0, -2, 22, 26, '#3a86ff');
+   ell(g, 0, -34, 17, 17, '#fdd1ac');
+   ell(g, 0, -44, 18, 9, '#ee4d62');
+   seg(g, 14, -4, 34 + Math.sin(u * 20) * 14, 42, '#b5651d', 5);
+   ell(g, 34 + Math.sin(u * 20) * 14, 44, 18, 7, '#cfd6e6');
+   g.restore();
+  } else if (spec.id === 'pizza_courier') {
+   const px = ev.dir > 0 ? -40 + u * 520 : 940 - u * 520;
+   g.save();
+   g.translate(px, 328 - Math.abs(Math.sin(u * 16)) * 6);
+   ell(g, 0, 0, 18, 22, '#e63946');
+   ell(g, 0, -30, 16, 16, '#ffba82');
+   ell(g, 0, -40, 18, 8, '#e63946');
+   g.fillStyle = CREAM; g.fillRect(10, -14, 28, 7); g.fillRect(10, -22, 28, 7);
+   g.fillStyle = INK; g.font = 'bold 9px sans-serif'; g.fillText('PIZZA', 12, -16);
+   g.restore();
+  } else if (spec.id === 'police_interrupt') {
+   const rx = ev.dir > 0 ? -40 + u * 980 : 940 - u * 980;
+   g.save();
+   g.translate(rx, 326);
+   ell(g, 0, 0, 20, 24, '#1d3557');
+   ell(g, 0, -32, 16, 16, '#fdd1ac');
+   g.fillStyle = '#1d3557'; g.fillRect(-16, -48, 32, 10);
+   ell(g, Math.sin(u * 30) > 0 ? -8 : 8, -54, 7, 7, Math.sin(u * 30) > 0 ? '#e63946' : '#4cc9f0');
+   g.fillStyle = CREAM; g.font = '900 15px sans-serif'; g.fillText('STOP!', 0, -64);
+   g.restore();
+  } else if (spec.id === 'headbanging_grandma') {
+   const gx = 160 + bell * 120;
+   g.save();
+   g.translate(gx, 324 - Math.abs(Math.sin(u * 18)) * 12);
+   ell(g, 0, 4, 20, 24, '#9b5de5');
+   g.save(); g.rotate(Math.sin(u * 26) * 0.45);
+   ell(g, 0, -28, 17, 17, '#fdd1ac');
+   ell(g, 0, -44, 14, 10, '#d9d9d9');
+   ell(g, -6, -28, 6, 6, INK); ell(g, 6, -28, 6, 6, INK);
+   g.restore();
+   seg(g, -18, 8, -28, 42, '#6f3022', 4);
+   g.restore();
+  } else if (spec.id === 'giant_fan') {
+   const fx = ev.dir > 0 ? 48 : 852;
+   g.save();
+   g.translate(fx, 290);
+   ell(g, 0, 0, 46, 46, '#383d54');
+   g.save(); g.rotate(t * 24);
+   for (let k = 0; k < 4; k++) { g.rotate(Math.PI / 2); g.fillStyle = '#adb3c6'; g.fillRect(-6, -38, 12, 34); }
+   g.restore();
+   g.restore();
+   g.strokeStyle = '#ffffff44'; g.lineWidth = 3;
+   for (let w = 0; w < 6; w++) {
+    const wy = 190 + w * 28, wx = ((t * 520 + w * 130) % 700) * ev.dir + (ev.dir > 0 ? 90 : 810);
+    g.beginPath(); g.moveTo(wx, wy); g.lineTo(wx + ev.dir * 85, wy); g.stroke();
+   }
+  } else if (spec.id === 'giant_chicken') {
+   const cx = 450 + Math.sin(u * Math.PI * 3) * 240;
+   g.save();
+   g.translate(cx, 310 - Math.abs(Math.sin(u * 22)) * 28);
+   ell(g, 0, 12, 34, 38, CREAM);
+   ell(g, 0, -34, 22, 22, CREAM);
+   ell(g, 0, -56, 10, 12, '#e63946');
+   poly(g, [14, -34, 32, -28, 14, -22], '#ff9f1c', 2, INK);
+   g.restore();
+  } else if (spec.id === 'background_dinosaur') {
+   const dy = 290 - bell * 175;
+   g.save();
+   g.translate(720, dy);
+   seg(g, 20, 180, -10, 10, '#2a9d4f', 44);
+   ell(g, -22, 6, 48, 28, '#2a9d4f');
+   ell(g, -30, -8, 8, 8, CREAM); ell(g, -32, -8, 4, 4, INK);
+   g.restore();
+  } else if (spec.id === 'time_travel') {
+   for (const m of roster) {
+    g.save();
+    g.translate(m.x, m.y - 44);
+    ell(g, -24, -18, 14, 22, '#f5f0e1'); ell(g, 24, -18, 14, 22, '#f5f0e1');
+    ell(g, 0, -32, 26, 14, '#f5f0e1');
+    g.restore();
+   }
+   if (u < 0.2 || u > 0.8) {
+    g.fillStyle = '#4cc9f033'; g.fillRect(0, 0, 900, 430);
+   }
+  } else if (spec.id === 'robot_invasion') {
+   for (let r = 0; r < 3; r++) {
+    const rx = 180 + r * 260 + Math.sin(u * 10 + r) * 35;
+    const ry = 335 - Math.abs(Math.sin(u * 14 + r)) * 16;
+    g.fillStyle = '#8d99ae'; g.strokeStyle = INK; g.lineWidth = 3;
+    g.fillRect(rx - 18, ry - 20, 36, 40); g.strokeRect(rx - 18, ry - 20, 36, 40);
+    g.fillRect(rx - 14, ry - 48, 28, 24); g.strokeRect(rx - 14, ry - 48, 28, 24);
+    ell(g, rx - 6, ry - 36, 4, 4, '#ff6b35'); ell(g, rx + 6, ry - 36, 4, 4, '#ff6b35');
+   }
+  } else if (spec.id === 'firefighters_smoke') {
+   g.fillStyle = 'rgba(205,214,230,0.45)'; g.fillRect(0, 120, 900, 260);
+   const fx = ev.dir > 0 ? 90 : 810;
+   ell(g, fx, 326, 22, 26, '#d90429');
+   ell(g, fx, 294, 17, 17, '#ffba82');
+   ell(g, fx, 282, 22, 9, '#ffd659');
+   g.strokeStyle = '#4cc9f0'; g.lineWidth = 8;
+   g.beginPath(); g.moveTo(fx, 316); g.lineTo(450, 260 + Math.sin(t * 20) * 28); g.stroke();
+  } else if (spec.id === 'giant_giraffe') {
+   const gx = 160, gy = 140 - bell * 60;
+   g.save();
+   g.translate(gx, 0);
+   seg(g, -60, 0, 20, gy, '#ffc552', 36);
+   ell(g, 28, gy, 38, 28, '#ffc552');
+   for (let s = 0; s < 4; s++) ell(g, -10 + s * 10, 30 + s * 22, 7, 7, '#a65e2a');
+   ell(g, 42, gy - 6, 7, 7, CREAM); ell(g, 44, gy - 6, 4, 4, INK);
+   g.restore();
+  } else if (spec.id === 'stage_ghost') {
+   const gx = -40 + u * 980, gy = 250 + Math.sin(u * 12) * 26;
+   g.save();
+   g.globalAlpha = 0.72 * bell;
+   ell(g, gx, gy, 26, 42, '#ffffff');
+   ell(g, gx - 8, gy - 14, 4, 6, INK); ell(g, gx + 8, gy - 14, 4, 6, INK);
+   ell(g, gx, gy + 2, 6, 8, INK);
+   g.restore();
+  } else if (spec.id === 'plush_giraffe_gift') {
+   const px = 450 + (target ? target.x - 450 : 0) * Math.min(1, u * 1.4);
+   const py = u < 0.5 ? 420 - u * 2 * 140 : 280;
+   g.save();
+   g.translate(px, py);
+   ell(g, 0, 12, 22, 26, '#ffc552');
+   seg(g, 6, -4, 14, -46, '#ffc552', 12);
+   ell(g, 16, -50, 14, 12, '#ffc552');
+   ell(g, 19, -52, 3, 3, INK);
+   g.fillStyle = '#e63946'; g.font = 'bold 18px sans-serif'; g.fillText('❤', -18, -32 - ((t * 30) % 24));
    g.restore();
   } else if (spec.id === 'flying_stick_bonk' && target) {
    const sx = 570 + (target.x - 570) * Math.min(1, u * 2);

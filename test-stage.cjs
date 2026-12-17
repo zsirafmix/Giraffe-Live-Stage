@@ -254,6 +254,28 @@ const fs = require('node:fs');
    const projDetail = GLS_SETTINGS.effectiveDetail();
    GLS_SETTINGS.state.projectorMode = false;
 
+   // Verify all 20 themed venues + interactive crowd + 16 signature crazy events + 0-5 crazyLevel
+   const venueList = window.GLS_VENUES ? GLS_VENUES.VENUE_LIST : [];
+   let venuesRendered = 0;
+   for (const v of venueList) {
+    GLS_VENUES.drawBackdrop(g, v, 2.5, 0.7, 'high', GLS_STYLES.STYLES.hard_rock);
+    if (window.GLS_CROWD) GLS_CROWD.draw(g, 2.5, 0.7, true, v, 3, 'high');
+    venuesRendered++;
+   }
+   const crazyEventIds = [
+    'ufo_abduction', 'runaway_drum', 'power_blackout', 'cleaning_lady', 'pizza_courier',
+    'police_interrupt', 'headbanging_grandma', 'giant_fan', 'giant_chicken', 'background_dinosaur',
+    'time_travel', 'robot_invasion', 'firefighters_smoke', 'giant_giraffe', 'stage_ghost', 'plush_giraffe_gift'
+   ];
+   const all16EventsPresent = crazyEventIds.every(id => GLS_EVENTS.BY_ID.has(id));
+   GLS_EVENTS.reset();
+   const testRoster = activeRoster.length ? activeRoster : [{ id: 0, x: 300, y: 250, slotX: 300, slotY: 250, role: 'lead_vocals', activeRole: 'lead_vocals', moveCooldowns: {} }];
+   GLS_EVENTS.update(999, testRoster, GLS_AUDIO.state, { crazyLevel: 0, eventFreq: 1, humorLevel: 1 }, venueList[0]);
+   const zeroBlockedEvents = GLS_EVENTS.current() === null;
+   GLS_EVENTS.update(999, testRoster, GLS_AUDIO.state, { crazyLevel: 5, eventFreq: 1, humorLevel: 1 }, venueList[0]);
+   const chaosStartedEvent = GLS_EVENTS.current() !== null;
+   GLS_EVENTS.reset();
+
    return {
     roleCount,
     moveCount,
@@ -261,6 +283,11 @@ const fs = require('node:fs');
     choreoCount,
     eventCount,
     animalCount,
+    venueCount: venueList.length,
+    venuesRendered,
+    all16EventsPresent,
+    zeroBlockedEvents,
+    chaosStartedEvent,
     styleCount: styleKeys.length,
     allStylesRendered: styleRendered.every(Boolean),
     switchedToStudio,
@@ -299,6 +326,11 @@ const fs = require('node:fs');
   assert.equal(audit.choreoCount >= 30, true, 'Need >= 30 choreos');
   assert.equal(audit.eventCount >= 100, true, 'Need >= 100 events');
   assert.equal(audit.animalCount >= 20, true, 'Need >= 20 animals');
+  assert.equal(audit.venueCount, 20, 'Need all 20 concert venues');
+  assert.equal(audit.venuesRendered, 20, 'All 20 venues must render cleanly');
+  assert.equal(audit.all16EventsPresent, true, 'All 16 crazy events must exist');
+  assert.equal(audit.zeroBlockedEvents, true, 'crazyLevel=0 must keep stage realistic');
+  assert.equal(audit.chaosStartedEvent, true, 'crazyLevel=5 must trigger crazy events');
   assert.equal(audit.styleCount >= 24, true, 'Need all 24 styles');
   assert.equal(audit.allStylesRendered, true);
   assert.equal(audit.switchedToStudio, true, 'Should switch to studio after 5s speech');

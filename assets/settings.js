@@ -16,7 +16,9 @@
   gfxDetail: 'high',
   fpsMode: 60,
   batterySaver: false,
-  packCacheLimitMb: 100
+  packCacheLimitMb: 100,
+  crazyLevel: 1,
+  venueId: 'auto'
  };
 
  function readDeviceProfile() {
@@ -123,6 +125,41 @@
        <option value="500">500 MB</option>
       </select>
      </label>
+     <label class="range"><span>Őrültségi szint</span>
+      <select data-k="crazyLevel">
+       <option value="0">0 – Realistic</option>
+       <option value="1">1 – Normal</option>
+       <option value="2">2 – Party</option>
+       <option value="3">3 – Crazy</option>
+       <option value="4">4 – Madness</option>
+       <option value="5">5 – Total Chaos</option>
+      </select>
+     </label>
+     <label class="range"><span>Koncerthelyszín</span>
+      <select data-k="venueId">
+       <option value="auto">Automatikus (műfajhoz)</option>
+       <option value="festival">Óriási rockfesztivál</option>
+       <option value="punk_club">Földalatti punkklub</option>
+       <option value="pub">Kocsma</option>
+       <option value="castle">Középkori vár</option>
+       <option value="saloon">Vadnyugati szalon</option>
+       <option value="space_station">Űrállomás</option>
+       <option value="moon">Holdfelszín</option>
+       <option value="desert">Sivatag</option>
+       <option value="beach">Tengerpart</option>
+       <option value="ship">Hajó</option>
+       <option value="jungle">Dzsungel</option>
+       <option value="snow_peak">Havas hegycsúcs</option>
+       <option value="garage">Garázs</option>
+       <option value="rooftop">Panelház teteje</option>
+       <option value="village_fair">Falunap</option>
+       <option value="circus">Bolondos cirkusz</option>
+       <option value="volcano">Vulkán</option>
+       <option value="train">Vonat</option>
+       <option value="opera">Operaház</option>
+       <option value="underwater">Víz alatti világ</option>
+      </select>
+     </label>
     </div>
     <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
      <button type="button" id="clearPackBtn" style="padding:5px 10px;border-radius:6px;background:#262b3b;color:#fff5d8;border:1px solid #3c425a;cursor:pointer">Cache törlése</button>
@@ -163,7 +200,7 @@
    } else {
     el.value = String(state[k]);
     el.onchange = () => {
-     state[k] = (k === 'fpsMode' || k === 'packCacheLimitMb') ? parseInt(el.value, 10) : el.value;
+     state[k] = (k === 'fpsMode' || k === 'packCacheLimitMb' || k === 'crazyLevel') ? parseInt(el.value, 10) : el.value;
      save();
      if (k === 'packCacheLimitMb' && wrap._refreshCacheLine) wrap._refreshCacheLine();
     };

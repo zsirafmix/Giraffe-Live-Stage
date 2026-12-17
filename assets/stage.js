@@ -237,6 +237,25 @@ function computeMemberPose(c, idx, total, t, e, active, audio, intensityScale, t
 
  if (window.GLS_EVENTS) pose = window.GLS_EVENTS.applyCharOverride(c, pose, t);
  if (window.GLS_TRANSITION) pose = window.GLS_TRANSITION.applyPose(c, pose, tr);
+
+ const stNow = window.GLS_SETTINGS ? window.GLS_SETTINGS.state : {};
+ const vId = stNow.venueId || 'auto';
+ const curStyle = bgStyleId || (activeLineup && activeLineup.styleId) || 'hard_rock';
+ const activeVenue = window.GLS_VENUES ? window.GLS_VENUES.pickVenueForSong(curStyle, lastBgSongKey, vId) : null;
+ if (activeVenue && active) {
+  if (activeVenue.zeroGravity) {
+   pose.jump = (pose.jump || 0) + 28 + Math.sin(t * 2.1 + idx) * 18;
+   pose.torsoLean += Math.sin(t * 1.4 + idx) * 0.14;
+  } else if (activeVenue.lowGravity && pose.jump) {
+   pose.jump *= 1.4;
+  } else if (activeVenue.underwater) {
+   pose.jump = (pose.jump || 0) + 10 + Math.sin(t * 2.3 + idx) * 8;
+   pose.torsoLean += Math.sin(t * 1.6 + idx) * 0.08;
+  }
+  if (activeVenue.shipRoll) {
+   pose.pelvisY = (pose.pelvisY || 0) + (c.slotX - 450) * Math.sin(t * 1.4) * 0.025;
+  }
+ }
  return pose;
 }
 
@@ -269,15 +288,26 @@ function frame(ms) {
  else if (m === 2) studioBlend = 0;
  else studioBlend += (wantStudio - studioBlend) * Math.min(1, dtFrame * 2.5);
 
+ const bgId = bgStyleId || (activeLineup && activeLineup.styleId) || 'hard_rock';
+ const bgSpec = (window.GLS_STYLES && window.GLS_STYLES.STYLES[bgId]) || styleSpec;
+ const activeVenue = window.GLS_VENUES ? window.GLS_VENUES.pickVenueForSong(bgId, lastBgSongKey, st.venueId) : null;
+
  if (m === 0 && studioBlend < 0.98) {
-  // Genre-adaptive professional concert stage backdrop (updates at most every 3 songs)
-  const bgId = bgStyleId || (activeLineup && activeLineup.styleId) || 'hard_rock';
-  const bgSpec = (window.GLS_STYLES && window.GLS_STYLES.STYLES[bgId]) || styleSpec;
+  // Genre- & venue-adaptive concert stage backdrop (updates at most every 3 songs)
   const dj = typeof current !== 'undefined' && current && /house|techno|dance|trance|electro/i.test(current.t) && !current.r;
   const topCol = bgSpec ? bgSpec.bgTop : '#1c1738';
   const botCol = bgSpec ? bgSpec.bgBot : (dj ? '#0c7379' : '#863765');
   const bgEntry = getBackdrop(backdropFamily(bgId));
-  if (bgEntry && bgEntry.ready && bgEntry.img.naturalWidth > 0) {
+
+  if (activeVenue && window.GLS_VENUES) {
+   window.GLS_VENUES.drawBackdrop(g, activeVenue, t, e, detail, bgSpec);
+   if (activeVenue.id === 'festival' && bgEntry && bgEntry.ready && bgEntry.img.naturalWidth > 0 && detail !== 'low') {
+    g.save();
+    g.globalAlpha = 0.24;
+    g.drawImage(bgEntry.img, 0, -46, 900, 476);
+    g.restore();
+   }
+  } else if (bgEntry && bgEntry.ready && bgEntry.img.naturalWidth > 0) {
    g.drawImage(bgEntry.img, 0, -46, 900, 476);
    g.save();
    g.globalAlpha = detail === 'low' ? 0.22 : 0.28;
@@ -328,7 +358,7 @@ function frame(ms) {
   if (active) {
    surprise(t);
    fanCue(t);
-   if (window.GLS_EVENTS) window.GLS_EVENTS.update(t, activeRoster, audio, st);
+   if (window.GLS_EVENTS) window.GLS_EVENTS.update(t, activeRoster, audio, st, activeVenue);
    if (st.syncChoreo !== false && window.GLS_CHOREO) {
     if (activeChoreo && t >= activeChoreo.end) activeChoreo = null;
     if (!activeChoreo && t >= nextChoreoAt && tr.phase === 'live') {
@@ -385,13 +415,17 @@ function frame(ms) {
    if (window.GLS_EVENTS) window.GLS_EVENTS.drawOverlay(g, t, activeRoster);
   }
 
-  const crowdCount = detail === 'low' ? 14 : 32;
-  const step = 960 / crowdCount;
-  for (let i = 0; i < crowdCount; i++) {
-   const x = i * step, y = 419 + 13 * Math.sin(i * 17 + t * 4) - e * 10;
-   if (i % 4 === 0 && detail !== 'low') path([x, y, x - 13, y - 44 - e * 19], ink, 12);
-   oval(x, y, 22, 26, ink);
-   box(x - 20, y, 40, 46, ink);
+  if (window.GLS_CROWD) {
+   window.GLS_CROWD.draw(g, t, e, active, activeVenue, st.crazyLevel, detail);
+  } else {
+   const crowdCount = detail === 'low' ? 14 : 32;
+   const step = 960 / crowdCount;
+   for (let i = 0; i < crowdCount; i++) {
+    const x = i * step, y = 419 + 13 * Math.sin(i * 17 + t * 4) - e * 10;
+    if (i % 4 === 0 && detail !== 'low') path([x, y, x - 13, y - 44 - e * 19], ink, 12);
+    oval(x, y, 22, 26, ink);
+    box(x - 20, y, 40, 46, ink);
+   }
   }
  }
 

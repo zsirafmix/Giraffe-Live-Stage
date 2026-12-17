@@ -72,6 +72,7 @@ function resetShow() {
  nextTrick = now + 6 + Math.random() * 5;
  if (window.GLS_EVENTS) window.GLS_EVENTS.reset();
  if (window.GLS_TRANSITION) window.GLS_TRANSITION.reset();
+ if (window.GLS_CROWD) window.GLS_CROWD.reset();
 }
 
 function marquee(t) {
@@ -106,7 +107,8 @@ function marquee(t) {
 
 function surprise(t) {
  const st = window.GLS_SETTINGS ? window.GLS_SETTINGS.state : {};
- const afreq = st.animalFreq !== undefined ? st.animalFreq : 1;
+ const crazy = st.crazyLevel !== undefined ? Number(st.crazyLevel) : 1;
+ const afreq = (st.animalFreq !== undefined ? st.animalFreq : 1) * (crazy === 0 ? 0 : 0.65 + crazy * 0.3);
  if (t >= nextGuest && afreq > 0.05 && !fan) {
   if (!bag.length) bag = animals.slice();
   const kind = bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
@@ -114,7 +116,7 @@ function surprise(t) {
   const duration = 2.6 + Math.random() * 1.7;
   const humor = st.humorLevel !== undefined ? st.humorLevel : 1.0;
   let kickerId = null, kickTime = Infinity, kickX = 450;
-  if (humor > 0.1 && (t - lastAnimalKickAt >= 55) && Math.random() < 0.22) {
+  if (crazy > 0 && humor > 0.1 && (t - lastAnimalKickAt >= (crazy >= 4 ? 22 : 55)) && Math.random() < (0.20 + crazy * 0.05)) {
    const pool = (typeof activeRoster !== 'undefined' && activeRoster.length)
     ? activeRoster.filter(c => (c.activeRole || c.role) !== 'drums' && c.slotX >= 140 && c.slotX <= 760)
     : [];
@@ -245,8 +247,10 @@ function crossing(t) {
 
 let nextFan = Infinity, fan = null;
 function fanCue(t) {
+ const st = window.GLS_SETTINGS ? window.GLS_SETTINGS.state : {};
+ const crazy = st.crazyLevel !== undefined ? Number(st.crazyLevel) : 1;
  if (fan && t - fan.start > 2.65) fan = null;
- if (!fan && t >= nextFan && !guest && !trick && (!moves[1] || moves[1].end < t)) {
+ if (crazy > 0 && !fan && t >= nextFan && !guest && !trick && (!moves[1] || moves[1].end < t)) {
   const singer = (activeRoster && activeRoster.find(c => (c.activeRole || c.role).includes('vocal'))) || (activeRoster && activeRoster[1]);
   const sx = singer ? singer.x : 363 + 38 * Math.sin(phase + 1);
   fan = { start: t, shirt: pick(colors), x: sx, kickerId: singer ? singer.id : 1 };
