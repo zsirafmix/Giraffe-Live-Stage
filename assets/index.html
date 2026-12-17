@@ -22,7 +22,7 @@ body.full #return{display:block;position:absolute;top:10px;left:14px;background:
 <main><section><canvas width=900 height=430 id=c></canvas><button id=return onclick="showList()">☰ Rádiók</button>
 <div class=row style="margin-top:10px"><div class=grow><small id=statusText>Válassz rádiót</small><h2 id=titleText>Rock FM 103.9</h2></div><button onclick="step(-1)">❮</button><button id=toggle onclick="togglePlay()">▶</button><button onclick="step(1)">❯</button></div>
 <div class="row tools"><button onclick="shuffle()">⤨ Új banda</button><select id=mode><option>Koncert</option><option>Stúdió</option><option>Szünet</option></select><button id=sync onclick="Native.allow()">Hangreakció</button><button onclick="GLS_SETTINGS&&GLS_SETTINGS.toggle()" title="Beállítások">⚙</button><button onclick="enterShow()">⛶</button></div></section>
-<aside><button style="width:100%;margin-bottom:8px" onclick="Native.update()">↻ Frissítés keresése · v0.2.1</button><nav><button type="button">Rock</button><button type="button">Összes</button><button type="button">★ Kedvencek</button></nav>
+<aside><button style="width:100%;margin-bottom:8px" onclick="Native.update()">↻ Frissítés keresése · v0.2.2</button><nav><button type="button">Rock</button><button type="button">Összes</button><button type="button">★ Kedvencek</button></nav>
 <div class=row><input class=grow placeholder="Rádió vagy műfaj keresése" id=q type=search><button onclick="add()">＋ URL</button></div>
 <small id=count></small><div id=list></div></aside></main>
 <script src="stations.js"></script><script src="web.js"></script><script>

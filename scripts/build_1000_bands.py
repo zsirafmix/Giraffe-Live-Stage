@@ -332,7 +332,7 @@ def sparql_cached(name, query):
         with open(p, "r", encoding="utf-8") as f:
             return json.load(f)
     url = SPARQL_URL + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
-    data = http_json(url, delay=0.5)
+    data = http_json(url, retries=1, delay=0.4)
     rows = data.get("results", {}).get("bindings", [])
     with open(p, "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False)
@@ -647,7 +647,7 @@ def enrich_empty_members_wikidata(bands, band_mb_map=None):
 
     need_mbids = set()
     need_member_names = set()
-    for b in bands[:120]:
+    for b in bands:
         for m in b.get("members") or []:
             if not m.get("instruments"):
                 nk = norm_key(m["name"])
@@ -659,7 +659,7 @@ def enrich_empty_members_wikidata(bands, band_mb_map=None):
     # Also pull member MBIDs from cached MB band rels if available
     name_to_mbid = {}
     if need_member_names and band_mb_map:
-        for b in bands[:120]:
+        for b in bands:
             bmb = band_mb_map.get(norm_key(b["name"]), "")
             if not bmb:
                 continue
@@ -704,7 +704,7 @@ SELECT ?pLabel ?mbid (GROUP_CONCAT(DISTINCT ?oLabel; separator="|") AS ?occs) (G
             pass
 
     # Query Wikidata human musicians directly by label (@hu/@en) for any still-missing member
-    rem_names = sorted({m["name"] for b in bands[:120] for m in (b.get("members") or []) if not m.get("instruments") and norm_key(m["name"]) not in wcache})
+    rem_names = sorted({m["name"] for b in bands for m in (b.get("members") or []) if not m.get("instruments") and norm_key(m["name"]) not in wcache})
     if rem_names:
         vals = " ".join(f'"{n}"@hu "{n}"@en' for n in rem_names[:25] if '"' not in n)
         if vals:
@@ -733,7 +733,7 @@ SELECT ?lbl (GROUP_CONCAT(DISTINCT ?oLabel; separator="|") AS ?occs) (GROUP_CONC
         with open(cache_path, "w", encoding="utf-8") as f:
             json.dump(wcache, f, ensure_ascii=False)
 
-    for b in bands[:120]:
+    for b in bands:
         changed = False
         for m in b.get("members") or []:
             if not m.get("instruments"):

@@ -18,7 +18,8 @@
       "slug": "chris-lowe",
       "role": "lead_vocals",
       "roles": [
-        "lead_vocals"
+        "lead_vocals",
+        "keyboards"
       ],
       "instruments": [
         "mic_stand"
@@ -38,12 +39,14 @@
     {
       "name": "Neil Tennant",
       "slug": "neil-tennant",
-      "role": "lead_vocals",
+      "role": "lead_guitar",
       "roles": [
-        "lead_vocals"
+        "lead_guitar",
+        "lead_vocals",
+        "keyboards"
       ],
       "instruments": [
-        "mic_stand"
+        "elec_tele"
       ],
       "stagePos": [
         510,

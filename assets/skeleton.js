@@ -459,7 +459,9 @@
   const isSinger = (c.activeRole || c.role).includes('vocal');
   const mouthOpenY = isSinger ? 1 + e * 1.15 : 1 + e * 0.25;
   drawPartFromAtlas(g, img, L.mouth, 0, 32, 0, 1, mouthOpenY);
-  drawPartFromAtlas(g, img, L.accessories, 0, -42, 0, 1, 1);
+  const hatType = rig.traits && rig.traits.hat;
+  const accY = (hatType === 'helmet_silver' || hatType === 'helmet_gold') ? 0 : -42;
+  drawPartFromAtlas(g, img, L.accessories, 0, accY, 0, 1, 1);
   g.restore();
 
   // Shared instrument layer (anchored in performer space or drum kit riser)

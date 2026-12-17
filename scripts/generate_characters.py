@@ -48,8 +48,12 @@ BUCKET_STYLE = {
     "hungarian_rock_punk": ("hard_rock", "stage_bg.jpg", {"spotColor": "#fa604e", "accent": "#47d3bb", "fx": "spots"}),
 }
 
-ICONIC_PRESETS = {
+_RAW_ICONIC_PRESETS = {
     "angus young": {"skin": "#ffba82", "hair": "short", "longHair": False, "hairColor": "#3b271a", "hat": "cap", "outfit": "suit", "shirtColor": "#2b2d42", "pantsColor": "#2b2d42", "inst": "elec_sg", "glasses": "none", "beard": "none"},
+    "malcolm young": {"skin": "#ffba82", "hair": "long", "longHair": True, "hairColor": "#3b271a", "hat": "none", "outfit": "denim", "shirtColor": "#2b2d42", "pantsColor": "#2c4c7e", "inst": "elec_tele", "glasses": "none", "beard": "none"},
+    "cliff williams": {"skin": "#fdd1ac", "hair": "short", "longHair": False, "hairColor": "#6f3022", "hat": "none", "outfit": "tee", "shirtColor": "#1d1c26", "pantsColor": "#2c4c7e", "inst": "bass_p", "glasses": "none", "beard": "goatee"},
+    "phil rudd": {"skin": "#ffba82", "hair": "short", "longHair": False, "hairColor": "#3b271a", "hat": "none", "outfit": "tee", "shirtColor": "#201e28", "pantsColor": "#161123", "inst": "drum_kit", "glasses": "shades", "beard": "none"},
+    "bon scott": {"skin": "#e59c6b", "hair": "curly", "longHair": True, "hairColor": "#3b271a", "hat": "none", "outfit": "denim", "shirtColor": "#2c4c7e", "pantsColor": "#2c4c7e", "inst": "mic_stand", "glasses": "none", "beard": "none"},
     "slash": {"skin": "#e59c6b", "hair": "curly", "hairColor": "#161123", "hat": "tophat", "outfit": "leather", "shirtColor": "#1b1b24", "glasses": "shades", "beard": "none", "inst": "elec_lp", "longHair": True},
     "lemmy kilmister": {"skin": "#ffba82", "hair": "long", "hairColor": "#161123", "hat": "cowboy", "outfit": "leather", "shirtColor": "#161123", "beard": "chops", "glasses": "none", "inst": "bass_rick", "longHair": True},
     "freddie mercury": {"skin": "#fdd1ac", "hair": "slick", "longHair": False, "hairColor": "#161123", "hat": "none", "outfit": "suit", "shirtColor": "#f5ba40", "pantsColor": "#fff5d8", "beard": "mustache", "glasses": "none", "inst": "mic_stand"},
@@ -72,6 +76,8 @@ ICONIC_PRESETS = {
     "hobo": {"skin": "#ffba82", "hair": "short", "longHair": False, "hairColor": "#6f3022", "hat": "hat", "outfit": "vest", "shirtColor": "#2c2838", "glasses": "shades", "beard": "beard", "inst": "mic_stand"},
     "foldes laszlo": {"skin": "#ffba82", "hair": "short", "longHair": False, "hairColor": "#6f3022", "hat": "hat", "outfit": "vest", "shirtColor": "#2c2838", "glasses": "shades", "beard": "beard", "inst": "mic_stand"},
 }
+
+ICONIC_PRESETS = {re.sub(r"[^a-z0-9]+", " ", k.lower()).strip(): v for k, v in _RAW_ICONIC_PRESETS.items()}
 
 INSTRUMENT_SPECS = [
     ("elec_strat", "Elektromos gitár (Strat)", "guitar", "#fa604e", "#fff5d8"),

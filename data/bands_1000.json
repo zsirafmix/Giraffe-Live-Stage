@@ -663,9 +663,9 @@
           "instruments": [
             "guitar",
             "gitár",
-            "keyboard instrument",
             "billentyűs hangszerek",
-            "billentyűs"
+            "keyboard instrument",
+            "keyboardist"
           ],
           "begin": 1972,
           "end": 2019,
@@ -1701,8 +1701,8 @@
             "guitar",
             "gitár",
             "bass instrument",
-            "guitarist",
-            "gitáros"
+            "gitáros",
+            "guitarist"
           ],
           "begin": 1968,
           "end": null,
@@ -19646,11 +19646,11 @@
             "lead_vocals"
           ],
           "instruments": [
-            "énekhang",
             "voice",
-            "singer",
+            "énekhang",
+            "author",
             "szerző",
-            "author"
+            "énekes"
           ],
           "begin": 1980,
           "end": null,
@@ -22222,9 +22222,9 @@
           "instruments": [
             "guitar",
             "gitár",
-            "énekhang",
             "voice",
-            "dalszövegíró"
+            "énekhang",
+            "gitáros"
           ],
           "begin": 1984,
           "end": 1993,
@@ -39433,34 +39433,55 @@
           "name": "Tim Armstrong",
           "mb": "beaecc2d-20c7-4221-8fd2-682c82f0faab",
           "roles": [
+            "lead_guitar",
             "lead_vocals"
           ],
-          "instruments": [],
+          "instruments": [
+            "guitar",
+            "gitár",
+            "voice",
+            "énekhang",
+            "television actor"
+          ],
           "begin": 1991,
           "end": null,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "lead_guitar"
         },
         {
           "name": "Matt Freeman",
           "mb": "dfb5e502-25a3-4ccc-94be-45da1642f689",
           "roles": [
-            "lead_vocals"
+            "lead_vocals",
+            "bass"
           ],
-          "instruments": [],
+          "instruments": [
+            "voice",
+            "énekhang",
+            "basszusgitár",
+            "bass guitar",
+            "basszusgitáros"
+          ],
           "begin": 1991,
           "end": null,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "bass"
         },
         {
           "name": "Lars Frederiksen",
           "mb": "be04e717-683a-46de-a302-33d8ddb47884",
           "roles": [
+            "lead_guitar",
             "lead_vocals"
           ],
-          "instruments": [],
+          "instruments": [
+            "guitar",
+            "gitár",
+            "voice",
+            "énekhang",
+            "gitáros"
+          ],
           "begin": 1994,
           "end": null,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "lead_guitar"
         }
       ],
       "isPriority": true
@@ -39897,45 +39918,67 @@
           "name": "Henry Cluney",
           "mb": "7f5a6a57-6a99-499d-a05e-864a3aa989be",
           "roles": [
-            "lead_vocals"
+            "lead_guitar"
           ],
-          "instruments": [],
+          "instruments": [
+            "guitar",
+            "gitár",
+            "gitáros",
+            "guitarist"
+          ],
           "begin": 1977,
           "end": 1993,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "lead_guitar"
         },
         {
           "name": "Jake Burns",
           "mb": "f71e28b6-57e1-47c8-b398-5602514a130d",
           "roles": [
+            "lead_guitar",
             "lead_vocals"
           ],
-          "instruments": [],
+          "instruments": [
+            "guitar",
+            "gitár",
+            "voice",
+            "énekhang",
+            "gitáros"
+          ],
           "begin": 1977,
           "end": null,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "lead_guitar"
         },
         {
           "name": "Ali McMordie",
           "mb": "486776ba-6487-4814-8173-1cbf8a302e61",
           "roles": [
-            "lead_vocals"
+            "lead_guitar"
           ],
-          "instruments": [],
+          "instruments": [
+            "guitar",
+            "gitár",
+            "gitáros",
+            "guitarist"
+          ],
           "begin": 1977,
           "end": null,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "lead_guitar"
         },
         {
           "name": "Jim Reilly",
           "mb": "97c96834-bc37-458d-94d7-9a17e1a31cc4",
           "roles": [
-            "lead_vocals"
+            "drums"
           ],
-          "instruments": [],
+          "instruments": [
+            "drum kit",
+            "dobfelszerelés",
+            "dobos",
+            "drummer"
+          ],
           "begin": 1979,
           "end": 1981,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "drums"
         }
       ],
       "isPriority": true
@@ -73848,9 +73891,16 @@
           "name": "Chris Lowe",
           "mb": "456163ba-4f9a-489a-bc14-ff7b3616dc9b",
           "roles": [
-            "lead_vocals"
+            "lead_vocals",
+            "keyboards"
           ],
-          "instruments": [],
+          "instruments": [
+            "voice",
+            "énekhang",
+            "musical keyboard",
+            "electronic keyboard",
+            "keyboardist"
+          ],
           "begin": null,
           "end": null,
           "primaryRole": "lead_vocals"
@@ -73859,12 +73909,20 @@
           "name": "Neil Tennant",
           "mb": "8dac8c65-bcb3-4730-b82a-58727ea44e41",
           "roles": [
-            "lead_vocals"
+            "lead_guitar",
+            "lead_vocals",
+            "keyboards"
           ],
-          "instruments": [],
+          "instruments": [
+            "guitar",
+            "gitár",
+            "voice",
+            "énekhang",
+            "billentyűs hangszerek"
+          ],
           "begin": null,
           "end": null,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "lead_guitar"
         }
       ],
       "isPriority": true
@@ -81605,7 +81663,12 @@
           "roles": [
             "lead_vocals"
           ],
-          "instruments": [],
+          "instruments": [
+            "énekes",
+            "singer",
+            "színész",
+            "actor"
+          ],
           "begin": 1979,
           "end": 1985,
           "primaryRole": "lead_vocals"
@@ -81675,12 +81738,17 @@
           "name": "István Mareczky",
           "mb": "",
           "roles": [
-            "lead_vocals"
+            "drums"
           ],
-          "instruments": [],
+          "instruments": [
+            "drum",
+            "dob",
+            "zenész",
+            "musician"
+          ],
           "begin": 1978,
           "end": 1983,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "drums"
         },
         {
           "name": "Bencsik Sándor",
@@ -81764,12 +81832,17 @@
           "name": "György Molnár",
           "mb": "",
           "roles": [
-            "lead_vocals"
+            "lead_guitar"
           ],
-          "instruments": [],
+          "instruments": [
+            "guitar",
+            "gitár",
+            "gitáros",
+            "guitarist"
+          ],
           "begin": 1967,
           "end": null,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "lead_guitar"
         },
         {
           "name": "Debreczeni Ferenc",
@@ -81814,12 +81887,17 @@
           "name": "Mihály Tamás",
           "mb": "",
           "roles": [
-            "lead_vocals"
+            "bass"
           ],
-          "instruments": [],
+          "instruments": [
+            "basszusgitár",
+            "bass guitar",
+            "zeneszerző",
+            "composer"
+          ],
           "begin": 1967,
           "end": 2014,
-          "primaryRole": "lead_vocals"
+          "primaryRole": "bass"
         }
       ],
       "isPriority": true
@@ -82526,7 +82604,12 @@
           "roles": [
             "keyboards"
           ],
-          "instruments": [],
+          "instruments": [
+            "keyboardist",
+            "billentyűs",
+            "zenész",
+            "musician"
+          ],
           "begin": null,
           "end": null,
           "primaryRole": "keyboards"

@@ -13,12 +13,12 @@
     {
       "name": "György Molnár",
       "slug": "gyorgy-molnar",
-      "role": "lead_vocals",
+      "role": "lead_guitar",
       "roles": [
-        "lead_vocals"
+        "lead_guitar"
       ],
       "instruments": [
-        "mic_stand"
+        "elec_sg"
       ],
       "stagePos": [
         240,
@@ -101,12 +101,12 @@
     {
       "name": "Mihály Tamás",
       "slug": "mihaly-tamas",
-      "role": "lead_vocals",
+      "role": "bass",
       "roles": [
-        "lead_vocals"
+        "bass"
       ],
       "instruments": [
-        "mic_stand"
+        "bass_p"
       ],
       "stagePos": [
         660,
