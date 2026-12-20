@@ -515,6 +515,14 @@
    for (let i = 6; i < 46; i++) sum += fftBuf[i];
    return Math.round((sum / 40) * 0.75);
   },
+  spectrum() {
+   if (!analyser || !activeAudio || activeAudio.paused || !fftBuf) return null;
+   analyser.getByteFrequencyData(fftBuf);
+   return fftBuf;
+  },
+  sampleRate() {
+   return (ctx && ctx.sampleRate) ? ctx.sampleRate : 48000;
+  },
   cachedBands() {
    try { return localStorage.getItem('gls_remote_bands') || ''; } catch (e) { return ''; }
   },

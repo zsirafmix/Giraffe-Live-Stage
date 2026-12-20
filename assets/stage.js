@@ -226,6 +226,22 @@ function computeMemberPose(c, idx, total, t, e, active, audio, intensityScale, t
   pose.lFoot = { x: -28, y: 96 - stepLift };
   pose.rFoot = { x: 28, y: 96 - Math.max(0, -Math.cos(phase * 2 + idx)) * 10 };
   pose.headRoll = Math.sin(t * 6 + idx) * (audio.isSpeech ? 0.04 : 0.14 * e * intensityScale);
+  const intel = window.AudioIntelligence;
+  if (intel && !audio.isSpeech) {
+   if (role === 'drums' && intel.drums) {
+    pose.torsoLean += (intel.drums.kick || 0) * 0.14 - (intel.drums.snare || 0) * 0.10;
+    pose.headRoll += (intel.drums.hihat || 0) * 0.10 * Math.sin(t * 14);
+   } else if (role === 'bass' && intel.instruments) {
+    const bAct = intel.instruments.bass || 0;
+    pose.pelvisY = (pose.pelvisY || 0) + bAct * 8 * Math.sin(t * 6);
+   } else if (role.includes('guitar') && intel.soloInstrument === 'guitar') {
+    pose.torsoLean -= 0.18 * (intel.soloConfidence || 0.7);
+    pose.jump = (pose.jump || 0) + 14 * Math.abs(Math.sin(t * 5));
+   } else if (role.includes('vocal')) {
+    const isSinging = ['singing', 'rap', 'opera', 'metalGrowl'].includes(intel.vocalType);
+    if (!isSinging) pose.headRoll *= 0.45;
+   }
+  }
 
   // Crowd surfer or occasional animal kick override
   if (fan && c.id === fan.kickerId) {

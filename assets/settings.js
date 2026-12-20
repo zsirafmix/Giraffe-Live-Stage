@@ -18,7 +18,10 @@
   batterySaver: false,
   packCacheLimitMb: 100,
   crazyLevel: 1,
-  venueId: 'auto'
+  venueId: 'auto',
+  audioProfile: 'auto',
+  avSyncMs: 0,
+  audioDebug: false
  };
 
  function readDeviceProfile() {

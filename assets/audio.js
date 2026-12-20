@@ -70,6 +70,9 @@
   window.lastHit = -Infinity;
   window.intervals = A.intervals;
   window.hit = 0;
+  if (window.GLS_AUDIO_FEATURES) window.GLS_AUDIO_FEATURES.reset();
+  if (window.GLS_AUDIO_RHYTHM) window.GLS_AUDIO_RHYTHM.reset();
+  if (window.GLS_AUDIO_DETECTORS) window.GLS_AUDIO_DETECTORS.reset();
  }
 
  function pulseAudio(t) {
@@ -316,6 +319,91 @@
    A.fast = false;
    window.fast = false;
   }
+  const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
+  const st = window.GLS_SETTINGS ? window.GLS_SETTINGS.state : {};
+  const avOffsetSec = ((st.avSyncMs || 0) / 1000);
+  const tSync = t + avOffsetSec;
+  const prof = window.GLS_AUDIO_PROFILES ? window.GLS_AUDIO_PROFILES.detectAutoProfile() : { id: 'normal', useAutocorr: true };
+  const styleId = (typeof activeLineup !== 'undefined' && activeLineup && activeLineup.styleId) || 'hard_rock';
+  const genrePrior = window.GLS_AUDIO_PROFILES ? window.GLS_AUDIO_PROFILES.getGenrePrior(styleId) : null;
+
+  if (window.GLS_AUDIO_FEATURES && window.GLS_AUDIO_RHYTHM && window.GLS_AUDIO_DETECTORS) {
+   const fftArr = (liveSignal && window.Native && window.Native.spectrum) ? window.Native.spectrum() : null;
+   const sr = (liveSignal && window.Native && window.Native.sampleRate) ? window.Native.sampleRate() : 48000;
+   const leg = {
+    energy: A.volume * 128,
+    low: A.bass * 65,
+    mids: A.mid * 50,
+    highs: A.high * 45,
+    vocal: A.vocal * 55
+   };
+   const feat = window.GLS_AUDIO_FEATURES.update(fftArr, sr, leg, prof, dt);
+   window.GLS_AUDIO_RHYTHM.update(tSync, dt, feat, prof, genrePrior);
+   window.GLS_AUDIO_DETECTORS.updateDrums(tSync, dt, feat, window.GLS_AUDIO_RHYTHM.state, genrePrior, A.isSpeech);
+   window.GLS_AUDIO_DETECTORS.updateInstruments(tSync, dt, feat, A, genrePrior, typeof activeLineup !== 'undefined' ? activeLineup : null);
+   window.GLS_AUDIO_DETECTORS.updateVocalAndStructure(tSync, dt, feat, A, window.GLS_AUDIO_RHYTHM.state);
+
+   const rhy = window.GLS_AUDIO_RHYTHM.state;
+   const det = window.GLS_AUDIO_DETECTORS.state;
+   if (liveSignal && rhy.bpmConfidence > 0.35 && prof.useAutocorr) {
+    A.bpm = rhy.bpm;
+    A.tempoChanged = rhy.tempoChanged;
+   }
+   A.phase = rhy.beatPhase;
+
+   const intel = {
+    bpm: liveSignal ? A.bpm : 0,
+    bpmConfidence: liveSignal ? rhy.bpmConfidence : 0,
+    bpmCandidates: liveSignal ? rhy.bpmCandidates : [],
+    perceivedBpm: liveSignal ? rhy.perceivedBpm : 0,
+    subdivisionRate: liveSignal ? rhy.subdivisionRate : 0,
+    beatPhase: rhy.beatPhase,
+    beatConfidence: liveSignal ? rhy.beatConfidence : 0,
+    nextBeatInSec: rhy.nextBeatInSec,
+    tempoStability: liveSignal ? rhy.tempoStability : 0,
+    tempoAmbiguity: liveSignal ? rhy.tempoAmbiguity : 0,
+    onsetRate: liveSignal ? rhy.onsetRate : 0,
+    analysisRateHz: rhy.analysisRateHz,
+    energy: A.volume,
+    intensity: A.intensity,
+    dynamics: feat.spectralFlux,
+    musicProbability: Math.max(0, Math.min(1, 1 - A.speechLikelihood)),
+    speechProbability: A.speechLikelihood,
+    vocalProbability: det.vocalConfidence,
+    vocalType: det.vocalType,
+    section: det.section || A.section,
+    sectionConfidence: det.sectionConfidence,
+    drums: {
+     kick: det.drums.kick,
+     snare: det.drums.snare,
+     hihat: det.drums.hihat,
+     crash: det.drums.crash,
+     tom: det.drums.tom,
+     doubleKick: det.drums.doubleKick,
+     blastBeat: det.drums.blastBeat
+    },
+    instruments: {
+     guitar: det.instruments.electricGuitar.activity,
+     bass: det.instruments.bass.activity,
+     drums: det.instruments.drums.activity,
+     keyboard: Math.max(det.instruments.piano.activity, det.instruments.synth.activity),
+     vocals: Math.max(det.instruments.maleVocals.activity, det.instruments.femaleVocals.activity)
+    },
+    instrumentDetails: det.instruments,
+    soloInstrument: det.soloInstrument || A.solo,
+    soloConfidence: det.soloConfidence,
+    signalAvailable: Boolean(liveSignal),
+    analysisMode: liveSignal ? 'real' : 'simulated',
+    profile: prof.id,
+    timestamp: tSync
+   };
+   window.AudioIntelligence = intel;
+   if (window.GLS_AUDIO_DEBUG) {
+    const elapsed = (typeof performance !== 'undefined' ? performance.now() : 0) - t0;
+    window.GLS_AUDIO_DEBUG.update(intel, feat, elapsed);
+   }
+  }
+
   A.phase += dt * (A.fast ? 3.5 : 1.85) * Math.min(1, A.beat * 4);
   window.beat = A.beat;
   window.phase = A.phase;
