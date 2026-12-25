@@ -416,7 +416,6 @@ function frame(ms) {
   if (active) {
    surprise(t);
    fanCue(t);
-   if (window.GLS_COVER) window.GLS_COVER.draw(g, t, e);
    if (window.GLS_EVENTS) window.GLS_EVENTS.update(t, activeRoster, audio, st, activeVenue);
    if (st.syncChoreo !== false && window.GLS_CHOREO) {
     if (activeChoreo && t >= activeChoreo.end) activeChoreo = null;
@@ -460,6 +459,7 @@ function frame(ms) {
   } else {
    musician(570, 216, 2, 'drum', t, e); musician(164, 255, 0, 'guitar', t, e); musician(733, 252, 3, 'guitar', t, e); musician(363, 263, 1, 'mic', t, e);
   }
+  if (active && window.GLS_COVER) window.GLS_COVER.draw(g, t, e);
 
   if (tr.dim > 0) {
    g.save();

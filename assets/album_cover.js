@@ -104,9 +104,12 @@
   slide = 1 - Math.pow(1 - slide, 3);
 
   const side = active.side; // -1 left, 1 right
+  const stageH = (g && g.canvas && g.canvas.height) || 430;
+  const stageW = (g && g.canvas && g.canvas.width) || 900;
+  const sz = Math.round(stageH * 0.5); // 50% of stage height (215px on 430px stage)
   const bob = Math.sin(t * 5.2) * (3 + (beat || 0) * 4);
-  const baseX = side < 0 ? (-160 + slide * 255) : (1060 - slide * 255);
-  const baseY = 268 + bob;
+  const baseX = side < 0 ? (-sz + slide * (sz * 1.65)) : (stageW + sz - slide * (sz * 1.65));
+  const baseY = Math.round(stageH * 0.56) + bob;
 
   g.save();
   g.translate(baseX, baseY);
@@ -114,7 +117,7 @@
   // Person leaning in from side
   const lean = side < 0 ? 0.14 : -0.14;
   g.save();
-  g.translate(side * 62, 18);
+  g.translate(side * (sz * 0.52), 24);
   g.rotate(lean);
   // Body / hoodie
   g.fillStyle = '#252a3a';
@@ -149,16 +152,15 @@
   g.strokeStyle = '#2f3447';
   g.lineWidth = 2;
   g.beginPath();
-  g.arc(-side * 46, 0, 52, 0, Math.PI * 2);
+  g.arc(-side * (sz * 0.36), 0, sz * 0.40, 0, Math.PI * 2);
   g.fill();
   g.stroke();
   g.fillStyle = '#ff8059';
   g.beginPath();
-  g.arc(-side * 46, 0, 16, 0, Math.PI * 2);
+  g.arc(-side * (sz * 0.36), 0, sz * 0.12, 0, Math.PI * 2);
   g.fill();
 
-  // Album cover sleeve (128x128 visible size)
-  const sz = 128;
+  // Album cover sleeve (50% of stage height)
   const x0 = -sz / 2, y0 = -sz / 2;
   g.fillStyle = '#1a1d2b';
   g.fillRect(x0 - 4, y0 - 4, sz + 8, sz + 8);
