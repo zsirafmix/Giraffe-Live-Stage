@@ -21,7 +21,8 @@
   venueId: 'auto',
   audioProfile: 'auto',
   avSyncMs: 0,
-  audioDebug: false
+  audioDebug: false,
+  coverDurationSec: 10
  };
 
  function readDeviceProfile() {
@@ -107,6 +108,7 @@
      <label class="range"><span>Humor szintje</span><input type="range" min="0" max="2" step="0.2" data-k="humorLevel"></label>
      <label class="range"><span>Állatok gyakorisága</span><input type="range" min="0" max="2" step="0.2" data-k="animalFreq"></label>
      <label class="range"><span>Őrült események</span><input type="range" min="0" max="2" step="0.2" data-k="eventFreq"></label>
+     <label class="range"><span>Lemezborító ideje (mp)</span><input type="range" min="3" max="30" step="1" data-k="coverDurationSec"></label>
      <label class="range"><span>Grafikai részletesség</span>
       <select data-k="gfxDetail">
        <option value="high">Magas</option>

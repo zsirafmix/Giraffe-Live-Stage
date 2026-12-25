@@ -416,6 +416,7 @@ function frame(ms) {
   if (active) {
    surprise(t);
    fanCue(t);
+   if (window.GLS_COVER) window.GLS_COVER.draw(g, t, e);
    if (window.GLS_EVENTS) window.GLS_EVENTS.update(t, activeRoster, audio, st, activeVenue);
    if (st.syncChoreo !== false && window.GLS_CHOREO) {
     if (activeChoreo && t >= activeChoreo.end) activeChoreo = null;

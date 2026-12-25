@@ -12,6 +12,7 @@ function applyBandLineup(rawTitle, id3Meta) {
  activeLineup = lineup;
  const songKey = (rawTitle && rawTitle.trim()) ? rawTitle.trim() : (typeof current !== 'undefined' && current ? current.n : '');
  if (typeof notifySongForBackdrop === 'function') notifySongForBackdrop(songKey, lineup.styleId);
+ if (window.GLS_COVER && (parsed.artist || parsed.title)) window.GLS_COVER.onTrack(parsed.artist, parsed.title);
 
  if (window.GLS_TRANSITION && activeRoster.length && window.GLS_TRANSITION.state.artistKey && window.GLS_TRANSITION.state.artistKey !== key) {
   const now = performance.now() / 1000;
