@@ -22,7 +22,8 @@
   audioProfile: 'auto',
   avSyncMs: 0,
   audioDebug: false,
-  coverDurationSec: 10
+  coverDurationSec: 10,
+  showLyrics: true
  };
 
  function readDeviceProfile() {
@@ -104,6 +105,7 @@
      <label><input type="checkbox" data-k="stageEffects"> Színpadi effektek</label>
      <label><input type="checkbox" data-k="projectorMode"> Projektor mód (Wanbo Dali 1)</label>
      <label><input type="checkbox" data-k="batterySaver"> Energiatakarékos mód</label>
+     <label><input type="checkbox" data-k="showLyrics"> Dalszöveg a színpadon</label>
      <label class="range"><span>Mozgás intenzitása</span><input type="range" min="0.3" max="1.8" step="0.1" data-k="motionIntensity"></label>
      <label class="range"><span>Humor szintje</span><input type="range" min="0" max="2" step="0.2" data-k="humorLevel"></label>
      <label class="range"><span>Állatok gyakorisága</span><input type="range" min="0" max="2" step="0.2" data-k="animalFreq"></label>

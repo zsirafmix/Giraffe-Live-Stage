@@ -8,6 +8,8 @@ import android.media.*;
 import android.media.audiofx.Visualizer;
 import android.webkit.*;
 import android.net.Uri;
+import java.io.*;
+import java.net.*;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Toast;
@@ -345,6 +347,81 @@ public class Main extends Activity {
   @JavascriptInterface public String getPackCacheStats(){return packCache!=null?packCache.getStatsJson():"{}";}
   @JavascriptInterface public void clearPackCache(){if(packCache!=null)packCache.clear();}
   @JavascriptInterface public String localTime(){return new java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.US).format(new java.util.Date());}
+  @JavascriptInterface public void fetchCover(String artist,String title){
+   new Thread(()->{
+    String url="";
+    try{
+     String q=URLEncoder.encode((artist+" "+title).trim(),"UTF-8");
+     String json=httpGet("https://itunes.apple.com/search?term="+q+"&entity=song&limit=3");
+     if(!json.isEmpty()){
+      JSONObject root=new JSONObject(json);
+      org.json.JSONArray arr=root.optJSONArray("results");
+      if(arr!=null&&arr.length()>0){
+       url=arr.getJSONObject(0).optString("artworkUrl100","").replace("100x100bb","300x300bb");
+      }
+     }
+     if(url.isEmpty()){
+      String dz=httpGet("https://api.deezer.com/search?q="+q+"&limit=3");
+      if(!dz.isEmpty()){
+       org.json.JSONArray arr=new JSONObject(dz).optJSONArray("data");
+       if(arr!=null&&arr.length()>0){
+        JSONObject alb=arr.getJSONObject(0).optJSONObject("album");
+        if(alb!=null)url=alb.optString("cover_medium","");
+       }
+      }
+     }
+    }catch(Exception ignored){}
+    final String out=url;
+    h.post(()->js("if(window.GLS_COVER)GLS_COVER.onCoverResult("+JSONObject.quote(artist)+","+JSONObject.quote(title)+","+JSONObject.quote(out)+")"));
+   },"CoverFetch").start();
+  }
+  @JavascriptInterface public void fetchLyrics(String artist,String title){
+   new Thread(()->{
+    String txt="";
+    try{
+     String aEnc=URLEncoder.encode(artist,"UTF-8"),tEnc=URLEncoder.encode(title,"UTF-8");
+     String j1=httpGet("https://lrclib.net/api/get?artist_name="+aEnc+"&track_name="+tEnc);
+     if(!j1.isEmpty()){
+      JSONObject o=new JSONObject(j1);
+      txt=o.optString("plainLyrics","");
+      if(txt.isEmpty())txt=o.optString("syncedLyrics","").replaceAll("\\[\\d+:\\d+(?:\\.\\d+)?\\]\\s*","");
+     }
+     if(txt.isEmpty()){
+      String qEnc=URLEncoder.encode((artist+" "+title).trim(),"UTF-8");
+      String j2=httpGet("https://lrclib.net/api/search?q="+qEnc);
+      if(j2.startsWith("[")){
+       org.json.JSONArray arr=new org.json.JSONArray(j2);
+       if(arr.length()>0){
+        JSONObject o=arr.getJSONObject(0);
+        txt=o.optString("plainLyrics","");
+        if(txt.isEmpty())txt=o.optString("syncedLyrics","").replaceAll("\\[\\d+:\\d+(?:\\.\\d+)?\\]\\s*","");
+       }
+      }
+     }
+     if(txt.isEmpty()&&!artist.isEmpty()&&!title.isEmpty()){
+      String j3=httpGet("https://api.lyrics.ovh/v1/"+aEnc.replace("+","%20")+"/"+tEnc.replace("+","%20"));
+      if(!j3.isEmpty())txt=new JSONObject(j3).optString("lyrics","");
+     }
+    }catch(Exception ignored){}
+    final String out=txt;
+    h.post(()->js("if(window.GLS_LYRICS)GLS_LYRICS.onLyricsResult("+JSONObject.quote(artist)+","+JSONObject.quote(title)+","+JSONObject.quote(out)+")"));
+   },"LyricsFetch").start();
+  }
+ }
+ static String httpGet(String u){
+  HttpURLConnection c=null;
+  try{
+   c=(HttpURLConnection)new URL(u).openConnection();
+   c.setConnectTimeout(4500);c.setReadTimeout(6000);
+   c.setRequestProperty("User-Agent","Mozilla/5.0");
+   if(c.getResponseCode()!=200)return "";
+   StringBuilder sb=new StringBuilder();
+   try(BufferedReader br=new BufferedReader(new InputStreamReader(c.getInputStream(),"UTF-8"))){
+    String l;while((l=br.readLine())!=null&&sb.length()<131072)sb.append(l).append('\n');
+   }
+   return sb.toString().trim();
+  }catch(Exception e){return "";}
+  finally{if(c!=null)c.disconnect();}
  }
 
  public void onRequestPermissionsResult(int code,String[] a,int[] b){if(b.length>0&&b[0]==0)visual();else js("sync(false)");}

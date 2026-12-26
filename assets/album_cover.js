@@ -71,6 +71,9 @@
    return;
   }
   trigger(a, t, '');
+  if (window.Native && window.Native.fetchCover) {
+   try { window.Native.fetchCover(a, t); return; } catch (e) {}
+  }
   fetchCoverUrl(a, t).then(url => {
    if (url && active && active.artist === a && active.title === t) {
     const img = new Image();
@@ -199,6 +202,19 @@
  window.GLS_COVER = {
   trigger,
   onTrack,
+  onCoverResult: (a, t, url) => {
+   const key = [a, t].filter(Boolean).join(' ').toLowerCase();
+   coverCache.set(key, url || '');
+   if (url && active && active.artist === a && active.title === t) {
+    const img = new Image();
+    img.onload = () => {
+     if (active && active.artist === a && active.title === t) {
+      active.img = img; active.ready = true; active.failed = false;
+     }
+    };
+    img.src = url;
+   }
+  },
   draw,
   isActive: () => Boolean(active),
   clear: () => { active = null; }
