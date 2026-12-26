@@ -106,20 +106,19 @@
  function drawCrowd(g, t, e, active, venue, crazyLevel, detail) {
   updateCrowd(t, active, crazyLevel);
   const style = venue && venue.crowdStyle ? venue.crowdStyle : 'festival';
-  const count = detail === 'low' ? 14 : (style === 'festival' ? 36 : 28);
+  const count = detail === 'low' ? 22 : (style === 'festival' ? 36 : 28);
   const step = 960 / count;
 
-  // Back tier silhouettes (darker depth on high/medium)
-  if (detail !== 'low') {
-   g.fillStyle = '#18142b';
-   for (let i = 0; i < count; i++) {
-    const x = i * step + step * 0.45;
-    const bounce = active ? Math.abs(Math.sin(t * 6.5 + i * 1.3)) * (4 + e * 10) : 2 * Math.sin(t * 2 + i);
-    const y = 404 - bounce;
-    g.beginPath();
-    g.ellipse(x, y, 16, 19, 0, 0, Math.PI * 2);
-    g.fill();
-   }
+  // Back tier silhouettes (darker depth, lightweight on low)
+  g.fillStyle = '#18142b';
+  const backStep = detail === 'low' ? 2 : 1;
+  for (let i = 0; i < count; i += backStep) {
+   const x = i * step + step * 0.45;
+   const bounce = active ? Math.abs(Math.sin(t * 6.5 + i * 1.3)) * (4 + e * 10) : 2 * Math.sin(t * 2 + i);
+   const y = 404 - bounce;
+   g.beginPath();
+   g.ellipse(x, y, 17, 20, 0, 0, Math.PI * 2);
+   g.fill();
   }
 
   // Front interactive audience row
@@ -134,7 +133,7 @@
 
    // Raised waving hands (wave pattern across crowd)
    const wave = Math.sin(t * 3.4 - i * 0.35);
-   const raisingHand = (i % 3 === 0 || (active && wave > 0.35)) && detail !== 'low';
+   const raisingHand = detail === 'low' ? (i % 4 === 0 || (active && wave > 0.55)) : (i % 3 === 0 || (active && wave > 0.35));
    if (raisingHand) {
     const handSide = i % 2 === 0 ? -1 : 1;
     const hx = x + handSide * 13 + Math.sin(t * 8 + i) * 6;
