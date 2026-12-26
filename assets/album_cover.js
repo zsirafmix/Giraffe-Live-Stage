@@ -24,7 +24,6 @@
   };
   if (coverUrl) {
    const img = new Image();
-   img.crossOrigin = 'anonymous';
    img.onload = () => { entry.ready = true; };
    img.onerror = () => { entry.failed = true; };
    img.src = coverUrl;
@@ -75,7 +74,6 @@
   fetchCoverUrl(a, t).then(url => {
    if (url && active && active.artist === a && active.title === t) {
     const img = new Image();
-    img.crossOrigin = 'anonymous';
     img.onload = () => {
      if (active && active.artist === a && active.title === t) {
       active.img = img;
