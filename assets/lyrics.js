@@ -94,7 +94,7 @@
 
  function draw(g) {
   if (!isEnabled() || !currentText) return;
-  const boxX = 626, boxY = 84, boxW = 264, boxH = 336;
+  const boxX = 626, boxY = 10, boxW = 264, boxH = 410;
   g.save();
   g.fillStyle = '#100d20d4';
   g.strokeStyle = '#ff805966';
@@ -141,6 +141,7 @@
   onTrack,
   onLyricsResult,
   draw,
+  hasLyrics: () => !!(isEnabled() && currentText),
   clear: () => { currentKey = ''; currentText = ''; }
  };
 })();

@@ -459,8 +459,6 @@ function frame(ms) {
   } else {
    musician(570, 216, 2, 'drum', t, e); musician(164, 255, 0, 'guitar', t, e); musician(733, 252, 3, 'guitar', t, e); musician(363, 263, 1, 'mic', t, e);
   }
-  if (active && window.GLS_COVER) window.GLS_COVER.draw(g, t, e);
-  if (active && window.GLS_LYRICS) window.GLS_LYRICS.draw(g);
 
   if (tr.dim > 0) {
    g.save();
@@ -487,6 +485,8 @@ function frame(ms) {
     box(x - 20, y, 40, 46, ink);
    }
   }
+  if (active && window.GLS_LYRICS) window.GLS_LYRICS.draw(g);
+  if (active && window.GLS_COVER) window.GLS_COVER.draw(g, t, e);
  }
 
  if (m === 2) {

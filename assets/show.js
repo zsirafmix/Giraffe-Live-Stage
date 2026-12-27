@@ -85,24 +85,31 @@ function marquee(t) {
   ? (title || (statusNow === 'playing' ? 'Élő adás' : $('statusText').textContent))
   : $('titleText').textContent;
 
+ const hasLyrics = !!(window.GLS_LYRICS && window.GLS_LYRICS.hasLyrics && window.GLS_LYRICS.hasLyrics());
+ const boxX = hasLyrics ? 10 : 145;
+ const boxW = hasLyrics ? 606 : 610;
+ const centerX = hasLyrics ? 313 : 450;
+ const maxW = hasLyrics ? 576 : 580;
+ const scrollX0 = hasLyrics ? 24 : 160;
+
  g.save();
  g.beginPath();
- if (g.roundRect) g.roundRect(145, 5, 610, 74, 15);
- else g.rect(145, 5, 610, 74);
+ if (g.roundRect) g.roundRect(boxX, 5, boxW, 74, 15);
+ else g.rect(boxX, 5, boxW, 74);
  g.fillStyle = '#100d20ee';
  g.fill();
  g.clip();
  g.textAlign = 'center';
  g.fillStyle = '#ffba67';
  g.font = '900 25px sans-serif';
- g.fillText(radio, 450, 33, 575);
+ g.fillText(radio, centerX, 33, maxW - 5);
  g.font = 'bold 24px sans-serif';
  g.fillStyle = cream;
  const w = g.measureText(track).width;
- if (w <= 580) g.fillText(track, 450, 65);
+ if (w <= maxW) g.fillText(track, centerX, 65);
  else {
   g.textAlign = 'left';
-  const x = 160 - (t * 48) % (w + 90);
+  const x = scrollX0 - (t * 48) % (w + 90);
   g.fillText(track, x, 65);
   g.fillText(track, x + w + 90, 65);
  }

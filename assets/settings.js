@@ -72,6 +72,12 @@
   if (!dlg) return;
   if (open === undefined) open = !dlg.classList.contains('open');
   dlg.classList.toggle('open', open);
+  const bgEls = [document.querySelector('header'), document.querySelector('main')];
+  for (const el of bgEls) {
+   if (!el) continue;
+   if (open) el.setAttribute('inert', '');
+   else el.removeAttribute('inert');
+  }
   if (open) {
    if (dlg._refreshCacheLine) dlg._refreshCacheLine();
    const first = dlg.querySelector('input,button');
